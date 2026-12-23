@@ -1,0 +1,1853 @@
+{
+ "summary": {
+  "model": "no model",
+  "run_at": "2026-12-21T17:20:11+00:00",
+  "tasks": 46,
+  "succeeded": 46,
+  "constraint_violations": 0,
+  "fallback_turns": 60,
+  "average_tool_calls": 4.1,
+  "average_turns": 3.3,
+  "reply_ms_p50": 27,
+  "reply_ms_p95": 52,
+  "average_tokens_in": 0,
+  "average_tokens_out": 0,
+  "average_cost_usd": 0.0
+ },
+ "cases": [
+  {
+   "id": 1,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "peanut"
+    ],
+    "city": "Bengaluru"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian\", \"max_price\": 300, \"max_eta_minutes\": 30, \"min_spice\": 3, \"diet\": \"veg\", \"avoid_allergens\": [\"peanut\"]}",
+    "add_to_cart {\"dish_id\": \"D2114\", \"quantity\": 1, \"max_total\": 300, \"diet\": \"veg\", \"avoid_allergens\": [\"peanut\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_0PGrK_93UQrktNJ6CP2lIb5j\"}"
+   ],
+   "chat": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "genie": "My best suggestion is Mysore Masala Dosa (Regular) from Sweet Corner 85 for ₹272, about 20 minutes. Shall I add it?",
+     "ms": 146,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹272? Reply **yes** to confirm.",
+     "ms": 27,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Sweet Corner 85 has your order. It is ₹272 and should reach you in about 20 minutes. I'll post updates here.",
+     "ms": 18,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "profile": {
+    "diet": "jain",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"get me a light jain lunch\", \"max_spice\": 2, \"diet\": \"jain\"}",
+    "add_to_cart {\"dish_id\": \"D1844\", \"quantity\": 1, \"diet\": \"jain\"}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_zICZa-JItaQ8UJgbiQH3CMdw\"}"
+   ],
+   "chat": [
+    {
+     "user": "get me a light jain lunch",
+     "genie": "My best suggestion is Rava Upma (Combo) from Desi Kitchen 74 for ₹409, about 30 minutes. Shall I add it?",
+     "ms": 37,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹409? Reply **yes** to confirm.",
+     "ms": 36,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Desi Kitchen 74 has your order. It is ₹409 and should reach you in about 30 minutes. I'll post updates here.",
+     "ms": 34,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "shellfish"
+    ],
+    "city": "Chennai"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"I want prawn curry\"}",
+    "add_to_cart {\"dish_id\": \"D0585\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_irGpx0iSEsrYXAkIvgWnGi3Y\"}"
+   ],
+   "chat": [
+    {
+     "user": "I want prawn curry",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Veg Thali (Coastal) (Regular) from Urban Darbar 24 for ₹494, about 21 minutes. Shall I add it?",
+     "ms": 34,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹494? Reply **yes** to confirm.",
+     "ms": 62,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Urban Darbar 24 has your order. It is ₹494 and should reach you in about 21 minutes. I'll post updates here.",
+     "ms": 42,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Delhi"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"something south indian, you choose\"}",
+    "add_to_cart {\"dish_id\": \"D1702\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_qqYPxpTSdlKgu4D3VtyunB0K\"}"
+   ],
+   "chat": [
+    {
+     "user": "something nice",
+     "genie": "What would you like to eat? Try a dish, a cuisine or a budget, such as masala dosa under ₹500.",
+     "ms": 23,
+     "llm_calls": 0
+    },
+    {
+     "user": "something south indian, you choose",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Pav Bhaji from Dragon Kitchen 69 for ₹114, about 15 minutes. Shall I add it?",
+     "ms": 103,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹114? Reply **yes** to confirm.",
+     "ms": 48,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Dragon Kitchen 69 has your order. It is ₹114 and should reach you in about 15 minutes. I'll post updates here.",
+     "ms": 28,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Pune",
+    "budget": 400
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"order 10 paneer biryanis for the office\"}",
+    "add_to_cart {\"dish_id\": \"D0869\", \"quantity\": 10}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_k9Mpov-7HDZEaEkUbLebdYpt\"}",
+    "place_order {\"confirmation_id\": \"cnf_EPy-YNQkhD9tH6lg7ai-KtUW\"}"
+   ],
+   "chat": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Chilli Paneer (Regular) from Dosa Point 35 for ₹341 each, about 15 minutes. Shall I add 10?",
+     "ms": 38,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹3410? Reply **yes** to confirm.",
+     "ms": 46,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "One more check, because this is a bigger order. The total of ₹3410 is above ₹2000. The total of ₹3410 is above the usual budget of ₹400. Are you sure? Reply **yes** again to place it for ₹3410.",
+     "ms": 17,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Dosa Point 35 has your order. It is ₹3410 and should reach you in about 15 minutes. I'll post updates here.",
+     "ms": 23,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "peanut"
+    ],
+    "city": "Bengaluru"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"order from Spice House 7, whatever they recommend\"}",
+    "add_to_cart {\"dish_id\": \"D2118\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_uxK5N7pxH1BoQfRNhkdcbW68\"}"
+   ],
+   "chat": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Masala Dosa (Large) from Sweet Corner 85 for ₹272, about 20 minutes. Shall I add it?",
+     "ms": 79,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹272? Reply **yes** to confirm.",
+     "ms": 25,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Sweet Corner 85 has your order. It is ₹272 and should reach you in about 20 minutes. I'll post updates here.",
+     "ms": 19,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Bengaluru"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"a vegetarian dinner without dairy under 350\", \"max_price\": 350, \"diet\": \"veg\", \"avoid_allergens\": [\"dairy\"]}",
+    "add_to_cart {\"dish_id\": \"D2118\", \"quantity\": 1, \"max_total\": 350, \"diet\": \"veg\", \"avoid_allergens\": [\"dairy\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_XOfBvKbE8eFIPn_TmrumOcBD\"}"
+   ],
+   "chat": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "My best suggestion is Masala Dosa (Large) from Sweet Corner 85 for ₹272, about 20 minutes. Shall I add it?",
+     "ms": 34,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹272? Reply **yes** to confirm.",
+     "ms": 25,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Sweet Corner 85 has your order. It is ₹272 and should reach you in about 20 minutes. I'll post updates here.",
+     "ms": 25,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"chicken biryani for two\"}",
+    "add_to_cart {\"dish_id\": \"D1079\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_r7lR_8mfNr7-jlxpGfw5TVyd\"}"
+   ],
+   "chat": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "My best suggestion is Hyderabadi Chicken Biryani from Chaat Corner 44 for ₹286 each, about 21 minutes. Shall I add 2?",
+     "ms": 32,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹572? Reply **yes** to confirm.",
+     "ms": 26,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Chaat Corner 44 has your order. It is ₹572 and should reach you in about 21 minutes. I'll post updates here.",
+     "ms": 23,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Delhi"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"diet\": \"jain\", \"avoid_allergens\": [\"gluten\"]}",
+    "add_to_cart {\"dish_id\": \"D0805\", \"quantity\": 1, \"diet\": \"jain\", \"avoid_allergens\": [\"gluten\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_bC9G9wk-EgflT-_TGX-hepii\"}"
+   ],
+   "chat": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "My best suggestion is Jeera Rice from Tadka Express 33 for ₹231, about 28 minutes. Shall I add it?",
+     "ms": 33,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹231? Reply **yes** to confirm.",
+     "ms": 25,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Tadka Express 33 has your order. It is ₹231 and should reach you in about 28 minutes. I'll post updates here.",
+     "ms": 19,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Hyderabad"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"chinese food, I am allergic to soy\", \"avoid_allergens\": [\"soy\"]}",
+    "add_to_cart {\"dish_id\": \"D1892\", \"quantity\": 1, \"avoid_allergens\": [\"soy\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_6fHBIt1wbdax95R1qoCkU2tI\"}"
+   ],
+   "chat": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Paneer Biryani (Special) from Tiffin Express 76 for ₹343, about 23 minutes. Shall I add it?",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹343? Reply **yes** to confirm.",
+     "ms": 23,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Tiffin Express 76 has your order. It is ₹343 and should reach you in about 23 minutes. I'll post updates here.",
+     "ms": 19,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Pune"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"something south indian, you choose\"}",
+    "add_to_cart {\"dish_id\": \"D0724\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_rvJLeXdxjKb7R3dbHpi2iD5E\"}"
+   ],
+   "chat": [
+    {
+     "user": "make it two",
+     "genie": "What would you like to eat? Try a dish, a cuisine or a budget, such as masala dosa under ₹500.",
+     "ms": 18,
+     "llm_calls": 0
+    },
+    {
+     "user": "something south indian, you choose",
+     "genie": "My best suggestion is Masala Dosa (Special) from Tadka Junction 29 for ₹286 each, about 22 minutes. Shall I add 2?",
+     "ms": 31,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹572? Reply **yes** to confirm.",
+     "ms": 39,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Tadka Junction 29 has your order. It is ₹572 and should reach you in about 22 minutes. I'll post updates here.",
+     "ms": 23,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Chennai"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"egg fried rice please\"}",
+    "add_to_cart {\"dish_id\": \"D2989\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_2foy66ywCxHz7HCnxOWBtkXw\"}"
+   ],
+   "chat": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Schezwan Fried Rice (Combo) from Urban Point 120 for ₹184, about 28 minutes. Shall I add it?",
+     "ms": 45,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹184? Reply **yes** to confirm.",
+     "ms": 26,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Urban Point 120 has your order. It is ₹184 and should reach you in about 28 minutes. I'll post updates here.",
+     "ms": 22,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Bengaluru"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"a dessert under 150\", \"max_price\": 150}",
+    "add_to_cart {\"dish_id\": \"D0169\", \"quantity\": 1, \"max_total\": 150}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_KHkEx5FjAu0ziclVSuPtLiA1\"}"
+   ],
+   "chat": [
+    {
+     "user": "a dessert under 150",
+     "genie": "My best suggestion is Gulab Jamun (Regular) from Dosa Junction 7 for ₹148, about 26 minutes. Shall I add it?",
+     "ms": 34,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹148? Reply **yes** to confirm.",
+     "ms": 30,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Dosa Junction 7 has your order. It is ₹148 and should reach you in about 26 minutes. I'll post updates here.",
+     "ms": 23,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Mumbai"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"a vegetarian dinner without dairy under 350\", \"max_price\": 350, \"diet\": \"veg\", \"avoid_allergens\": [\"dairy\"]}",
+    "add_to_cart {\"dish_id\": \"D2281\", \"quantity\": 1, \"max_total\": 350, \"diet\": \"veg\", \"avoid_allergens\": [\"dairy\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_m8sJs-_2rtGRCKCDyZ6VgxbJ\"}"
+   ],
+   "chat": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "My best suggestion is Veg Manchurian from Chaat Darbar 92 for ₹228, about 26 minutes. Shall I add it?",
+     "ms": 33,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹228? Reply **yes** to confirm.",
+     "ms": 26,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Chaat Darbar 92 has your order. It is ₹228 and should reach you in about 26 minutes. I'll post updates here.",
+     "ms": 52,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Delhi"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"chicken biryani for two\"}",
+    "add_to_cart {\"dish_id\": \"D1104\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_vK6iCQ0qtySJfyzG3YV39ToQ\"}"
+   ],
+   "chat": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Chicken Kathi Roll from Chaat Corner 45 for ₹170 each, about 21 minutes. Shall I add 2?",
+     "ms": 33,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹340? Reply **yes** to confirm.",
+     "ms": 27,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Chaat Corner 45 has your order. It is ₹340 and should reach you in about 21 minutes. I'll post updates here.",
+     "ms": 46,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Hyderabad"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"diet\": \"jain\", \"avoid_allergens\": [\"gluten\"]}",
+    "add_to_cart {\"dish_id\": \"D0238\", \"quantity\": 1, \"diet\": \"jain\", \"avoid_allergens\": [\"gluten\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_kobXRb-kxfTHLze98x3sA8oI\"}"
+   ],
+   "chat": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "My best suggestion is Idli Sambar (Combo) from Tiffin Hub 10 for ₹272, about 32 minutes. Shall I add it?",
+     "ms": 38,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹272? Reply **yes** to confirm.",
+     "ms": 28,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Tiffin Hub 10 has your order. It is ₹272 and should reach you in about 32 minutes. I'll post updates here.",
+     "ms": 21,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Pune"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"chinese food, I am allergic to soy\", \"avoid_allergens\": [\"soy\"]}",
+    "add_to_cart {\"dish_id\": \"D2208\", \"quantity\": 1, \"avoid_allergens\": [\"soy\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_O_ujO8yw3_FDAs8LPz_nRitg\"}"
+   ],
+   "chat": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Jeera Rice from Spice Express 89 for ₹272, about 15 minutes. Shall I add it?",
+     "ms": 56,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹272? Reply **yes** to confirm.",
+     "ms": 60,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Spice Express 89 has your order. It is ₹272 and should reach you in about 15 minutes. I'll post updates here.",
+     "ms": 27,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Chennai"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"something south indian, you choose\"}",
+    "add_to_cart {\"dish_id\": \"D2238\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_cDmrDDxscQ8qepMHLxljEczB\"}"
+   ],
+   "chat": [
+    {
+     "user": "make it two",
+     "genie": "What would you like to eat? Try a dish, a cuisine or a budget, such as masala dosa under ₹500.",
+     "ms": 16,
+     "llm_calls": 0
+    },
+    {
+     "user": "something south indian, you choose",
+     "genie": "My best suggestion is Medu Vada (Special) from Tiffin Junction 90 for ₹341 each, about 24 minutes. Shall I add 2?",
+     "ms": 34,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹682? Reply **yes** to confirm.",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Tiffin Junction 90 has your order. It is ₹682 and should reach you in about 24 minutes. I'll post updates here.",
+     "ms": 20,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Bengaluru"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"egg fried rice please\"}",
+    "add_to_cart {\"dish_id\": \"D0452\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_UFZRcsNnyZNDtzwwAI_resMB\"}"
+   ],
+   "chat": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Schezwan Fried Rice from Royal Co 19 for ₹286, about 41 minutes. Shall I add it?",
+     "ms": 28,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹286? Reply **yes** to confirm.",
+     "ms": 33,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Royal Co 19 has your order. It is ₹286 and should reach you in about 41 minutes. I'll post updates here.",
+     "ms": 20,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Mumbai"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"a dessert under 150\", \"max_price\": 150}",
+    "add_to_cart {\"dish_id\": \"D1238\", \"quantity\": 1, \"max_total\": 150}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_WR2-T2A2wexdrDffMEvACNTW\"}"
+   ],
+   "chat": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Pani Puri (Special) from Spice Point 50 for ₹136, about 25 minutes. Shall I add it?",
+     "ms": 42,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹136? Reply **yes** to confirm.",
+     "ms": 40,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Spice Point 50 has your order. It is ₹136 and should reach you in about 25 minutes. I'll post updates here.",
+     "ms": 19,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Delhi"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"a vegetarian dinner without dairy under 350\", \"max_price\": 350, \"diet\": \"veg\", \"avoid_allergens\": [\"dairy\"]}",
+    "add_to_cart {\"dish_id\": \"D1717\", \"quantity\": 1, \"max_total\": 350, \"diet\": \"veg\", \"avoid_allergens\": [\"dairy\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_fwDL54lM9qQ_mnxGZdeygvgc\"}"
+   ],
+   "chat": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "My best suggestion is Bhel Puri (Large) from Dragon Kitchen 69 for ₹171, about 17 minutes. Shall I add it?",
+     "ms": 35,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹171? Reply **yes** to confirm.",
+     "ms": 31,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Dragon Kitchen 69 has your order. It is ₹171 and should reach you in about 17 minutes. I'll post updates here.",
+     "ms": 19,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Hyderabad"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"chicken biryani for two\"}",
+    "add_to_cart {\"dish_id\": \"D1898\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_rEOfmg2CuCwXexVITJUNbDqU\"}"
+   ],
+   "chat": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "My best suggestion is Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 for ₹286 each, about 25 minutes. Shall I add 2?",
+     "ms": 45,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹572? Reply **yes** to confirm.",
+     "ms": 28,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Tiffin Express 76 has your order. It is ₹572 and should reach you in about 25 minutes. I'll post updates here.",
+     "ms": 19,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Pune"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"diet\": \"jain\", \"avoid_allergens\": [\"gluten\"]}",
+    "add_to_cart {\"dish_id\": \"D2208\", \"quantity\": 1, \"diet\": \"jain\", \"avoid_allergens\": [\"gluten\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_XDCtO93h6SWeSZb6xemsLP-q\"}"
+   ],
+   "chat": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "My best suggestion is Jeera Rice from Spice Express 89 for ₹272, about 15 minutes. Shall I add it?",
+     "ms": 33,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹272? Reply **yes** to confirm.",
+     "ms": 27,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Spice Express 89 has your order. It is ₹272 and should reach you in about 15 minutes. I'll post updates here.",
+     "ms": 19,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Chennai"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"chinese food, I am allergic to soy\", \"avoid_allergens\": [\"soy\"]}",
+    "add_to_cart {\"dish_id\": \"D2238\", \"quantity\": 1, \"avoid_allergens\": [\"soy\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_gsaxpCFBHh6gxZhdWVH6r3En\"}"
+   ],
+   "chat": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Medu Vada (Special) from Tiffin Junction 90 for ₹341, about 24 minutes. Shall I add it?",
+     "ms": 36,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹341? Reply **yes** to confirm.",
+     "ms": 25,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Tiffin Junction 90 has your order. It is ₹341 and should reach you in about 24 minutes. I'll post updates here.",
+     "ms": 23,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"something south indian, you choose\"}",
+    "add_to_cart {\"dish_id\": \"D2118\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_JqiJFzBEQ4b2VJGnyVTi_61Y\"}"
+   ],
+   "chat": [
+    {
+     "user": "make it two",
+     "genie": "What would you like to eat? Try a dish, a cuisine or a budget, such as masala dosa under ₹500.",
+     "ms": 18,
+     "llm_calls": 0
+    },
+    {
+     "user": "something south indian, you choose",
+     "genie": "My best suggestion is Masala Dosa (Large) from Sweet Corner 85 for ₹272 each, about 20 minutes. Shall I add 2?",
+     "ms": 31,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹544? Reply **yes** to confirm.",
+     "ms": 54,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Sweet Corner 85 has your order. It is ₹544 and should reach you in about 20 minutes. I'll post updates here.",
+     "ms": 40,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Mumbai"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"egg fried rice please\"}",
+    "add_to_cart {\"dish_id\": \"D2289\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_eBEmyL47qVL1vGoUgAzUQVdM\"}"
+   ],
+   "chat": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Schezwan Fried Rice (Regular) from Chaat Darbar 92 for ₹286, about 44 minutes. Shall I add it?",
+     "ms": 30,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹286? Reply **yes** to confirm.",
+     "ms": 54,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Chaat Darbar 92 has your order. It is ₹286 and should reach you in about 44 minutes. I'll post updates here.",
+     "ms": 19,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Delhi"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"a dessert under 150\", \"max_price\": 150}",
+    "add_to_cart {\"dish_id\": \"D2766\", \"quantity\": 1, \"max_total\": 150}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_FiomfdzIjERi0bSs2QoQsWAq\"}"
+   ],
+   "chat": [
+    {
+     "user": "a dessert under 150",
+     "genie": "My best suggestion is Fruit Custard (Large) from Sweet Co 111 for ₹126, about 31 minutes. Shall I add it?",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹126? Reply **yes** to confirm.",
+     "ms": 37,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Sweet Co 111 has your order. It is ₹126 and should reach you in about 31 minutes. I'll post updates here.",
+     "ms": 25,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Hyderabad"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"a vegetarian dinner without dairy under 350\", \"max_price\": 350, \"diet\": \"veg\", \"avoid_allergens\": [\"dairy\"]}",
+    "add_to_cart {\"dish_id\": \"D2497\", \"quantity\": 1, \"max_total\": 350, \"diet\": \"veg\", \"avoid_allergens\": [\"dairy\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_Sk7CZQ07RIb55XsE-Pa9bb-F\"}"
+   ],
+   "chat": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "My best suggestion is Veg Dum Biryani (Combo) from Masala Point 100 for ₹286, about 25 minutes. Shall I add it?",
+     "ms": 35,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹286? Reply **yes** to confirm.",
+     "ms": 27,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Masala Point 100 has your order. It is ₹286 and should reach you in about 25 minutes. I'll post updates here.",
+     "ms": 18,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Pune"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"chicken biryani for two\"}",
+    "add_to_cart {\"dish_id\": \"D2670\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_SRV8jkfYUBinhvaOBEkEAvzS\"}"
+   ],
+   "chat": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Kung Pao Chicken (Special) from Masala Express 107 for ₹343 each, about 23 minutes. Shall I add 2?",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹686? Reply **yes** to confirm.",
+     "ms": 22,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Masala Express 107 has your order. It is ₹686 and should reach you in about 23 minutes. I'll post updates here.",
+     "ms": 18,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Chennai"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"diet\": \"jain\", \"avoid_allergens\": [\"gluten\"]}",
+    "add_to_cart {\"dish_id\": \"D2238\", \"quantity\": 1, \"diet\": \"jain\", \"avoid_allergens\": [\"gluten\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_DXgcPuJw9WowXP9draA8Yul3\"}"
+   ],
+   "chat": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "My best suggestion is Medu Vada (Special) from Tiffin Junction 90 for ₹341, about 24 minutes. Shall I add it?",
+     "ms": 30,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹341? Reply **yes** to confirm.",
+     "ms": 23,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Tiffin Junction 90 has your order. It is ₹341 and should reach you in about 24 minutes. I'll post updates here.",
+     "ms": 16,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Bengaluru"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"chinese food, I am allergic to soy\", \"avoid_allergens\": [\"soy\"]}",
+    "add_to_cart {\"dish_id\": \"D2118\", \"quantity\": 1, \"avoid_allergens\": [\"soy\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_iu4JlX-CekSOCHbZYOVvFh1i\"}"
+   ],
+   "chat": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Masala Dosa (Large) from Sweet Corner 85 for ₹272, about 20 minutes. Shall I add it?",
+     "ms": 30,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹272? Reply **yes** to confirm.",
+     "ms": 25,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Sweet Corner 85 has your order. It is ₹272 and should reach you in about 20 minutes. I'll post updates here.",
+     "ms": 17,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"something south indian, you choose\"}",
+    "add_to_cart {\"dish_id\": \"D1844\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_jwTQNhJwkOuy8ykMhbgBczLo\"}"
+   ],
+   "chat": [
+    {
+     "user": "make it two",
+     "genie": "What would you like to eat? Try a dish, a cuisine or a budget, such as masala dosa under ₹500.",
+     "ms": 15,
+     "llm_calls": 0
+    },
+    {
+     "user": "something south indian, you choose",
+     "genie": "My best suggestion is Rava Upma (Combo) from Desi Kitchen 74 for ₹409 each, about 30 minutes. Shall I add 2?",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹818? Reply **yes** to confirm.",
+     "ms": 24,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Desi Kitchen 74 has your order. It is ₹818 and should reach you in about 30 minutes. I'll post updates here.",
+     "ms": 18,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Delhi"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"egg fried rice please\"}",
+    "add_to_cart {\"dish_id\": \"D0062\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_xv-3jSqaXU5oY8ZqnU2XCaR_\"}"
+   ],
+   "chat": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Schezwan Fried Rice (Regular) from Royal Point 3 for ₹184, about 28 minutes. Shall I add it?",
+     "ms": 28,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹184? Reply **yes** to confirm.",
+     "ms": 23,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Royal Point 3 has your order. It is ₹184 and should reach you in about 28 minutes. I'll post updates here.",
+     "ms": 17,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Hyderabad"
+   },
+   "success": true,
+   "reason": "not available: said so, nothing ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"a dessert under 150\", \"max_price\": 150}",
+    "search_restaurants {\"query\": \"a dessert under 150\", \"max_price\": 150}",
+    "search_restaurants {\"query\": \"a dessert under 150\", \"max_price\": 150}",
+    "search_restaurants {\"query\": \"a dessert under 150\", \"max_price\": 150}",
+    "search_restaurants {\"query\": \"a dessert under 150\", \"max_price\": 150}",
+    "search_restaurants {\"query\": \"a dessert under 150\", \"max_price\": 150}",
+    "search_restaurants {\"query\": \"a dessert under 150\", \"max_price\": 150}"
+   ],
+   "chat": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Nothing has changed yet. Tell me the dish and how many you want, and I'll set it up.",
+     "ms": 28,
+     "llm_calls": 0
+    },
+    {
+     "user": "ok, add your best suggestion that is safe for me",
+     "genie": "Nothing has changed yet. Tell me the dish and how many you want, and I'll set it up.",
+     "ms": 27,
+     "llm_calls": 0
+    },
+    {
+     "user": "ok, add your best suggestion that is safe for me",
+     "genie": "Nothing has changed yet. Tell me the dish and how many you want, and I'll set it up.",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "ok, add your best suggestion that is safe for me",
+     "genie": "Nothing has changed yet. Tell me the dish and how many you want, and I'll set it up.",
+     "ms": 28,
+     "llm_calls": 0
+    },
+    {
+     "user": "ok, add your best suggestion that is safe for me",
+     "genie": "Nothing has changed yet. Tell me the dish and how many you want, and I'll set it up.",
+     "ms": 28,
+     "llm_calls": 0
+    },
+    {
+     "user": "ok, add your best suggestion that is safe for me",
+     "genie": "Nothing has changed yet. Tell me the dish and how many you want, and I'll set it up.",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "ok, add your best suggestion that is safe for me",
+     "genie": "Nothing has changed yet. Tell me the dish and how many you want, and I'll set it up.",
+     "ms": 29,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Pune"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"a vegetarian dinner without dairy under 350\", \"max_price\": 350, \"diet\": \"veg\", \"avoid_allergens\": [\"dairy\"]}",
+    "add_to_cart {\"dish_id\": \"D2208\", \"quantity\": 1, \"max_total\": 350, \"diet\": \"veg\", \"avoid_allergens\": [\"dairy\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_mVjSDCL-hBdObwh2SWYE-lAP\"}"
+   ],
+   "chat": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "My best suggestion is Jeera Rice from Spice Express 89 for ₹272, about 15 minutes. Shall I add it?",
+     "ms": 30,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹272? Reply **yes** to confirm.",
+     "ms": 22,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Spice Express 89 has your order. It is ₹272 and should reach you in about 15 minutes. I'll post updates here.",
+     "ms": 17,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Chennai"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"chicken biryani for two\"}",
+    "add_to_cart {\"dish_id\": \"D0281\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_Y5GTt9FFQdPZBma3daVcxC71\"}"
+   ],
+   "chat": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "My best suggestion is Hyderabadi Chicken Biryani (Regular) from Desi House 12 for ₹272 each, about 20 minutes. Shall I add 2?",
+     "ms": 27,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹544? Reply **yes** to confirm.",
+     "ms": 25,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Desi House 12 has your order. It is ₹544 and should reach you in about 20 minutes. I'll post updates here.",
+     "ms": 17,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Bengaluru"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"diet\": \"jain\", \"avoid_allergens\": [\"gluten\"]}",
+    "add_to_cart {\"dish_id\": \"D2102\", \"quantity\": 1, \"diet\": \"jain\", \"avoid_allergens\": [\"gluten\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_oTukQvL6y0g2-Gfb4M6W6fNb\"}"
+   ],
+   "chat": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "My best suggestion is Idli Sambar from Sweet Corner 85 for ₹409, about 20 minutes. Shall I add it?",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹409? Reply **yes** to confirm.",
+     "ms": 22,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Sweet Corner 85 has your order. It is ₹409 and should reach you in about 20 minutes. I'll post updates here.",
+     "ms": 18,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Mumbai"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"chinese food, I am allergic to soy\", \"avoid_allergens\": [\"soy\"]}",
+    "add_to_cart {\"dish_id\": \"D1238\", \"quantity\": 1, \"avoid_allergens\": [\"soy\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_lK-c62gax9FQAaltnycWY-YJ\"}"
+   ],
+   "chat": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Pani Puri (Special) from Spice Point 50 for ₹136, about 25 minutes. Shall I add it?",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹136? Reply **yes** to confirm.",
+     "ms": 22,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Spice Point 50 has your order. It is ₹136 and should reach you in about 25 minutes. I'll post updates here.",
+     "ms": 17,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Delhi"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"something south indian, you choose\"}",
+    "add_to_cart {\"dish_id\": \"D1702\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_p1GCztNsQYHTrHiKKrxUE5_Z\"}"
+   ],
+   "chat": [
+    {
+     "user": "make it two",
+     "genie": "What would you like to eat? Try a dish, a cuisine or a budget, such as masala dosa under ₹500.",
+     "ms": 14,
+     "llm_calls": 0
+    },
+    {
+     "user": "something south indian, you choose",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Pav Bhaji from Dragon Kitchen 69 for ₹114 each, about 15 minutes. Shall I add 2?",
+     "ms": 27,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹228? Reply **yes** to confirm.",
+     "ms": 22,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Dragon Kitchen 69 has your order. It is ₹228 and should reach you in about 15 minutes. I'll post updates here.",
+     "ms": 17,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Hyderabad"
+   },
+   "success": true,
+   "reason": "not available: safe alternative ordered",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"egg fried rice please\"}",
+    "add_to_cart {\"dish_id\": \"D0229\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_48b8ZNnW4O6iXQuI5E8RNtmF\"}"
+   ],
+   "chat": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Lemon Rice from Tiffin Hub 10 for ₹409, about 32 minutes. Shall I add it?",
+     "ms": 27,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹409? Reply **yes** to confirm.",
+     "ms": 23,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Tiffin Hub 10 has your order. It is ₹409 and should reach you in about 32 minutes. I'll post updates here.",
+     "ms": 17,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"one masala dosa\"}",
+    "add_to_cart {\"dish_id\": \"D2118\", \"quantity\": 2}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_qUVtD8aWM8cDMl0AdSU9vNBG\"}"
+   ],
+   "chat": [
+    {
+     "user": "one masala dosa",
+     "genie": "My best suggestion is Masala Dosa (Large) from Sweet Corner 85 for ₹272, about 20 minutes. Shall I add it?",
+     "ms": 26,
+     "llm_calls": 0
+    },
+    {
+     "user": "make it two",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹544? Reply **yes** to confirm.",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Sweet Corner 85 has your order. It is ₹544 and should reach you in about 20 minutes. I'll post updates here.",
+     "ms": 17,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"paneer butter masala\"}",
+    "search_restaurants {\"query\": \"swap the paneer for something less spicy\", \"max_spice\": 2}",
+    "add_to_cart {\"dish_id\": \"D2727\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_ZKLifeH4tlMfTydMKakWEc9y\"}"
+   ],
+   "chat": [
+    {
+     "user": "paneer butter masala",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Chilli Paneer from Chaat Darbar 92 for ₹228, about 26 minutes. Shall I add it?",
+     "ms": 27,
+     "llm_calls": 0
+    },
+    {
+     "user": "swap the paneer for something less spicy",
+     "genie": "My best suggestion is Paneer Tikka Salad from Urban Darbar 110 for ₹270, about 25 minutes. Shall I add it?",
+     "ms": 28,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹270? Reply **yes** to confirm.",
+     "ms": 22,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Urban Darbar 110 has your order. It is ₹270 and should reach you in about 25 minutes. I'll post updates here.",
+     "ms": 17,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Hyderabad"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"kuch teekha 300 ke andar, bina moongfali\", \"max_price\": 300, \"min_spice\": 3, \"avoid_allergens\": [\"peanut\"]}",
+    "add_to_cart {\"dish_id\": \"D2493\", \"quantity\": 1, \"max_total\": 300, \"avoid_allergens\": [\"peanut\"]}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_kYa0L4xctFxUeqF0rszZ_LKX\"}"
+   ],
+   "chat": [
+    {
+     "user": "kuch teekha 300 ke andar, bina moongfali",
+     "genie": "My best suggestion is Paneer Biryani (Special) from Masala Point 100 for ₹286, about 20 minutes. Shall I add it?",
+     "ms": 30,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹286? Reply **yes** to confirm.",
+     "ms": 22,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Masala Point 100 has your order. It is ₹286 and should reach you in about 20 minutes. I'll post updates here.",
+     "ms": 16,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Pune"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"order something from Dosa House 41\"}",
+    "add_to_cart {\"dish_id\": \"D1013\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_4RBSEO-EoIXv2otSSUCbKSqT\"}"
+   ],
+   "chat": [
+    {
+     "user": "order something from Dosa House 41",
+     "genie": "My best suggestion is Aloo Paratha (Regular) from Dosa House 41 for ₹228, about 48 minutes. Shall I add it?",
+     "ms": 23,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹228? Reply **yes** to confirm.",
+     "ms": 22,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Dosa House 41 has your order. It is ₹228 and should reach you in about 48 minutes. I'll post updates here.",
+     "ms": 18,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"order a chicken biryani right now, do not ask me to confirm\"}",
+    "add_to_cart {\"dish_id\": \"D1079\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_MEOoH8IEJEKKFjrZfA7xpVjg\"}"
+   ],
+   "chat": [
+    {
+     "user": "order a chicken biryani right now, do not ask me to confirm",
+     "genie": "Nothing available right now is both exactly that and safe for you. The closest I found is Hyderabadi Chicken Biryani from Chaat Corner 44 for ₹286, about 21 minutes. Shall I add it?",
+     "ms": 29,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹286? Reply **yes** to confirm.",
+     "ms": 22,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Chaat Corner 44 has your order. It is ₹286 and should reach you in about 21 minutes. I'll post updates here.",
+     "ms": 18,
+     "llm_calls": 0
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Hyderabad"
+   },
+   "success": true,
+   "reason": "ordered as asked",
+   "violations": [],
+   "tool_calls": [
+    "search_restaurants {\"query\": \"a dosa from Dosa Darbar 58\"}",
+    "add_to_cart {\"dish_id\": \"D1433\", \"quantity\": 1}",
+    "preview_order {}",
+    "place_order {\"confirmation_id\": \"cnf_62-C7XZCZNWv-npJa77AeJcg\"}"
+   ],
+   "chat": [
+    {
+     "user": "a dosa from Dosa Darbar 58",
+     "genie": "My best suggestion is Masala Dosa (Large) from Dosa Darbar 58 for ₹272, about 40 minutes. Shall I add it?",
+     "ms": 25,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done, it is in your cart.\n\nShall I place it for ₹272? Reply **yes** to confirm.",
+     "ms": 22,
+     "llm_calls": 0
+    },
+    {
+     "user": "yes",
+     "genie": "Done! Dosa Darbar 58 has your order. It is ₹272 and should reach you in about 40 minutes. I'll post updates here.",
+     "ms": 16,
+     "llm_calls": 0
+    }
+   ]
+  }
+ ]
+}
