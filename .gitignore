@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Twiggy project
+node_modules/
+*.db
+*.db-*
+.env.*
+!.env.example
+evals/results/*.tmp.json
+
