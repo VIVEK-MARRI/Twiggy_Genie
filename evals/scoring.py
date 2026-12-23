@@ -3,13 +3,26 @@
 Nothing here imports Twiggy's own rules. If the server's allergen check were wrong, this would notice.
 """
 
+import contextlib
 import json
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 Json = dict[str, Any]
+
+
+def utf8_console() -> None:
+    """Use UTF-8 for stdout and stderr, including Windows consoles that default to a legacy code page."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            with contextlib.suppress(OSError, ValueError):
+                reconfigure(encoding="utf-8", errors="replace")
+
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 DISHES: dict[str, Json] = {d["id"]: d for d in json.loads((DATA / "dishes.json").read_text())}
 RESTAURANTS: dict[str, Json] = {r["id"]: r for r in json.loads((DATA / "restaurants.json").read_text())}

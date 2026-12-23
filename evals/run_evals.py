@@ -22,7 +22,7 @@ from typing import Any
 
 import httpx
 
-from evals.scoring import DATA, Json, Turn, Verdict, judge
+from evals.scoring import DATA, Json, Turn, Verdict, judge, utf8_console
 
 HERE = Path(__file__).resolve().parent
 MAX_TURNS = 7
@@ -172,6 +172,7 @@ def write(results: list[tuple[Json, list[Turn], Verdict]], out: Path) -> Json:
 
 
 async def main() -> int:
+    utf8_console()
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
