@@ -7,7 +7,7 @@ restaurant text can talk its way around it.
 import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 
 from twiggy.domain.errors import DomainError
 
@@ -19,7 +19,9 @@ _DIET_ALIASES: dict[str, Diet] = {
     "vegetarian": "veg",
     "pureveg": "veg",
     "jain": "jain",
+    "purejain": "jain",
     "eggetarian": "eggetarian",
+    "eggitarian": "eggetarian",
     "egg": "eggetarian",
     "ovovegetarian": "eggetarian",
     "nonveg": "nonveg",
@@ -154,6 +156,8 @@ class Restrictions:
 
 
 def parse_diet(value: str) -> Diet:
+    if not isinstance(value, str):
+        raise DomainError("INVALID_DIET", "diet must be one of veg, jain, eggetarian, nonveg", status=422)
     diet = _DIET_ALIASES.get(re.sub(r"[^a-z]", "", value.lower()))
     if diet is None:
         raise DomainError("INVALID_DIET", "diet must be one of veg, jain, eggetarian, nonveg", status=422)
@@ -212,8 +216,13 @@ def parse_allergens(values: str | Sequence[str] | None) -> list[str]:
     """Map what people type ("Nuts", "milk") to dataset labels. Unknown words are kept, not dropped."""
     if values is None:
         return []
-    raw = re.split(r"[,;]", values) if isinstance(values, str) else values
-    if len(raw) > 30 or any(len(value) > _MAX_ALLERGEN_CHARS for value in raw):
+    if isinstance(values, str):
+        raw: list[Any] = re.split(r"[,;]", values)
+    elif isinstance(values, (list, tuple)):
+        raw = list(values)
+    else:
+        raise DomainError("INVALID_ALLERGENS", "allergens must be a list of short words", status=422)
+    if len(raw) > 30 or any(not isinstance(value, str) or len(value) > _MAX_ALLERGEN_CHARS for value in raw):
         raise DomainError("INVALID_ALLERGENS", "allergens must be a list of short words", status=422)
     return sorted(set().union(*(_labels_in(value) for value in raw)))
 
