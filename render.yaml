@@ -1,0 +1,30 @@
+# Render blueprint: a free web service and a free Postgres, linked so nobody copies a password by hand.
+# Render deletes its free databases after 30 days. To keep the data longer, create a free Neon database
+# and set DATABASE_URL on the service to its connection string instead (see README).
+databases:
+  - name: twiggy-genie-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    ipAllowList: [] # only services in this workspace can reach it
+
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free # sleeps after 15 idle minutes; .github/workflows/uptime.yml keeps it awake
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: twiggy-genie-db
+          property: connectionString
+      # Keeps us below a free model's per-minute and per-day limits. Beyond them Genie uses its built-in path.
+      - key: LLM_CALLS_PER_MINUTE
+        value: "25"
+      - key: LLM_CALLS_PER_DAY
+        value: "1000"
+      # The public address needs no setting: Render provides it as RENDER_EXTERNAL_URL.
+      # The built-in ordering path needs no model key. To add a free model, set LLM_BASE_URL, LLM_MODEL and
+      # LLM_API_KEY together in the service's Environment page (never in this file).

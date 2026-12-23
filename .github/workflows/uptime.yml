@@ -1,0 +1,17 @@
+# Checks the live site and warns when it is down. It also keeps a free Render service from idling.
+# Set the repository variable PUBLIC_URL to the live address to switch it on.
+name: Uptime
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  health:
+    if: vars.PUBLIC_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 90 "$PUBLIC_URL/api/health"
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
