@@ -99,6 +99,14 @@ async def test_profile_change_applies_to_the_open_cart(http):
     assert preview.json()["error"]["code"] == "DISH_BLOCKED"
 
 
+async def test_profile_update_accepts_budget_aliases(http):
+    await http.post("/api/auth/signup", json=signup_body())
+    for key, amount in (("budget", 750), ("max_budget", 900)):
+        updated = await http.patch("/api/profile", json={key: amount})
+        assert updated.status_code == 200
+        assert updated.json()["default_budget"] == amount
+
+
 async def test_personal_mcp_token_can_be_revoked(http):
     await http.post("/api/auth/signup", json=signup_body())
     made = (await http.post("/api/tokens", json={"label": "Claude"})).json()
@@ -124,6 +132,39 @@ async def test_personal_mcp_token_can_be_revoked(http):
         ({"diet": "Non-Veg", "city": "bangalore"}, "nonveg", [], "Bengaluru", None),
         ({"diet": "jain", "allergens": [], "city": "Delhi"}, "jain", [], "Delhi", None),
         ({"diet": "eggetarian", "allergens": None}, "eggetarian", [], "Bengaluru", None),
+        (
+            {
+                "diet": "non-veg",
+                "allergens": ["peanuts", "tree nuts"],
+                "city": "Pune",
+                "default_budget": 350,
+            },
+            "nonveg",
+            ["peanut", "tree_nut"],
+            "Pune",
+            350,
+        ),
+        (
+            {"diet": "vegan", "allergens": "peanuts", "city": "Mumbai"},
+            "veg",
+            ["dairy", "egg", "peanut"],
+            "Mumbai",
+            None,
+        ),
+        (
+            {"diet": "eggitarian", "allergens": ["mustard", "none"], "max_budget": 650},
+            "eggetarian",
+            ["mustard"],
+            "Bengaluru",
+            650,
+        ),
+        (
+            {"allergens": "peanut, milk", "budget": "500", "unexpected": "ignored"},
+            "nonveg",
+            ["dairy", "peanut"],
+            "Bengaluru",
+            500,
+        ),
     ],
 )
 async def test_eval_token_contract(http, profile, diet, allergens, city, budget):
@@ -138,6 +179,51 @@ async def test_eval_token_contract(http, profile, diet, allergens, city, budget)
         city,
         budget,
     )
+
+
+async def test_eval_token_defaults_accept_no_body_null_or_blank_address(http):
+    for body in (None, {"address": "   "}):
+        response = await http.post("/api/eval/token", json=body)
+        assert response.status_code == 200, response.text
+        auth = {"Authorization": f"Bearer {response.json()['token']}"}
+        saved = (await http.get("/api/profile", headers=auth)).json()
+        assert (saved["diet"], saved["city"], saved["address"]) == (
+            "nonveg",
+            "Bengaluru",
+            "City centre, Bengaluru",
+        )
+    assert (await http.post("/api/eval/token")).status_code == 200
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"diet": "carnivore"},
+        {"city": "Paris"},
+        {"budget": 0},
+        {"budget": 100_001},
+        {"allergens": {"peanut": True}},
+        {"allergens": [123]},
+        {"allergens": ["x" * 81]},
+        {"allergens": ["peanut"] * 21},
+        {"address": "ab"},
+        {"lat": 91},
+        {"lng": 181},
+    ],
+)
+async def test_eval_token_rejects_malformed_profiles(http, body):
+    assert (await http.post("/api/eval/token", json=body)).status_code == 422
+
+
+async def test_eval_token_refuses_coordinates_outside_the_city(http):
+    response = await http.post("/api/eval/token", json={"city": "Pune", "lat": 28.6, "lng": 77.2})
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "LOCATION_OUTSIDE_CITY"
+
+
+async def test_eval_token_can_be_disabled(http, settings):
+    settings(eval_token_enabled=False)
+    assert (await http.post("/api/eval/token", json={})).status_code == 404
 
 
 async def test_each_eval_token_is_a_fresh_user(http):

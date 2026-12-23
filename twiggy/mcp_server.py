@@ -95,8 +95,12 @@ async def _run[T](call: Awaitable[T]) -> T:
     try:
         return await call
     except DomainError as error:
-        text = json.dumps(error.as_dict(), ensure_ascii=False)
-        refusal = CallToolResult(content=[TextContent(type="text", text=text)], is_error=True)
+        payload = error.as_dict()
+        refusal = CallToolResult(
+            content=[TextContent(type="text", text=json.dumps(payload, ensure_ascii=False))],
+            structured_content=payload,
+            is_error=True,
+        )
         return cast(T, refusal)
 
 

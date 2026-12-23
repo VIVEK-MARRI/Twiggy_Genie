@@ -53,6 +53,40 @@ async def test_tools_have_typed_input_and_output_schemas(mcp_user):
     assert tools["place_order"].input_schema["required"] == ["confirmation_id"]
 
 
+async def test_tools_declare_safety_annotations(mcp_user):
+    user = await mcp_user()
+    async with user.client() as client:
+        tools = {t.name: t for t in (await client.list_tools()).tools}
+    for name in ("search_restaurants", "get_menu", "view_cart", "track_order", "get_past_orders"):
+        assert tools[name].annotations.read_only_hint is True
+    for name in ("place_order", "cancel_order"):
+        assert tools[name].annotations.destructive_hint is True
+    for name in ("add_to_cart", "update_cart_item", "preview_order"):
+        assert tools[name].annotations.destructive_hint is False
+    assert all(tool.annotations.open_world_hint is False for tool in tools.values())
+
+
+async def test_refusals_carry_json_text_and_structured_content(mcp_user):
+    user = await mcp_user()
+    async with user.client() as client:
+        result = await client.call_tool("place_order", {"confirmation_id": "made-up"})
+    assert result.is_error
+    payload = json.loads(result.content[0].text)
+    assert payload == result.structured_content
+    assert payload["error"]["code"] == "CONFIRMATION_INVALID"
+    assert payload["error"]["message"]
+
+
+async def test_bad_tool_arguments_are_refused_without_changes(mcp_user):
+    user = await mcp_user()
+    async with user.client() as client:
+        invalid = await client.call_tool("add_to_cart", {"dish_id": "D0001", "quantity": 0})
+        unknown = await client.call_tool("not_a_tool", {})
+    assert invalid.is_error and invalid.content[0].text
+    assert unknown.is_error
+    assert (await user.call("view_cart"))["items"] == []
+
+
 @pytest.mark.parametrize("path", ["/mcp", "/mcp/"])
 @pytest.mark.parametrize("token", [None, "wrong"])
 async def test_mcp_needs_a_valid_token(http, path, token):
@@ -87,6 +121,13 @@ async def test_made_up_confirmation_is_refused(mcp_user, fake):
     user = await mcp_user()
     await user.call("add_to_cart", dish_id="D0001")
     assert (await user.refused("place_order", confirmation_id=fake))["code"] == "CONFIRMATION_INVALID"
+
+
+async def test_empty_cart_cannot_be_previewed(mcp_user):
+    user = await mcp_user()
+    error = await user.refused("preview_order")
+    assert error["code"] == "CART_EMPTY"
+    assert (await user.refused("track_order"))["code"] == "ORDER_NOT_FOUND"
 
 
 async def test_place_order_without_an_argument_is_refused(mcp_user):

@@ -6,7 +6,15 @@ from datetime import datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Request, Response
-from pydantic import AliasChoices, BaseModel, BeforeValidator, Field, SecretStr, field_validator
+from pydantic import (
+    AliasChoices,
+    BaseModel,
+    BeforeValidator,
+    Field,
+    SecretStr,
+    field_validator,
+    model_validator,
+)
 from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 
@@ -48,13 +56,48 @@ def _domain_check(parse: Any) -> BeforeValidator:
     return BeforeValidator(run)
 
 
+def _profile_allergens(value: Any) -> list[str]:
+    if isinstance(value, str):
+        count = len(re.split(r"[,;]", value))
+    elif isinstance(value, (list, tuple)):
+        count = len(value)
+    else:
+        count = 0
+    if count > 20:
+        raise DomainError("INVALID_ALLERGENS", "at most 20 allergens are allowed", status=422)
+    return parse_allergens(value)
+
+
 DietField = Annotated[str, _domain_check(parse_diet)]
 CityField = Annotated[str, _domain_check(parse_city)]
-AllergensField = Annotated[list[str], _domain_check(parse_allergens)]
+AllergensField = Annotated[list[str], _domain_check(_profile_allergens)]
 BudgetField = Annotated[int, Field(ge=1, le=100_000)]
 AddressField = Annotated[str, Field(min_length=3, max_length=300)]
 Latitude = Annotated[float, Field(ge=-90, le=90)]
 Longitude = Annotated[float, Field(ge=-180, le=180)]
+
+
+def _vegan_words(value: Any) -> bool:
+    return isinstance(value, str) and re.sub(r"[^a-z]", "", value.lower()) in {"vegan", "plantbased"}
+
+
+def _expand_vegan(data: Any) -> Any:
+    """Turn "vegan" into the strictest supported profile: vegetarian with dairy and egg avoided."""
+    if not isinstance(data, dict) or not _vegan_words(data.get("diet")):
+        return data
+    data = dict(data)
+    data["diet"] = "veg"
+    existing = data.get("allergens")
+    if existing is None:
+        items: list[Any] = []
+    elif isinstance(existing, str):
+        items = [existing]
+    elif isinstance(existing, (list, tuple)):
+        items = list(existing)
+    else:
+        return data  # let the allergens validator reject the bad type
+    data["allergens"] = [*items, "dairy", "egg"]
+    return data
 
 
 class ProfileFields(BaseModel):
@@ -62,9 +105,16 @@ class ProfileFields(BaseModel):
     address: AddressField
     diet: DietField
     allergens: AllergensField = Field(default_factory=list, max_length=20)
-    default_budget: BudgetField | None = None
+    default_budget: BudgetField | None = Field(
+        default=None, validation_alias=AliasChoices("default_budget", "budget", "max_budget")
+    )
     lat: Latitude | None = None
     lng: Longitude | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def expand_vegan(cls, data: Any) -> Any:
+        return _expand_vegan(data)
 
 
 class SignupRequest(ProfileFields):
@@ -92,7 +142,9 @@ class ProfileUpdate(BaseModel):
     address: AddressField | None = None
     diet: DietField | None = None
     allergens: AllergensField | None = Field(default=None, max_length=20)
-    default_budget: BudgetField | None = None
+    default_budget: BudgetField | None = Field(
+        default=None, validation_alias=AliasChoices("default_budget", "budget", "max_budget")
+    )
     lat: Latitude | None = None
     lng: Longitude | None = None
 
@@ -121,17 +173,29 @@ class NewToken(BaseModel):
 
 
 class EvalProfile(BaseModel):
-    """The profile the organisers' tests post. Everything but the body itself is optional."""
+    """The profile the organisers' tests post. Every field is optional and everyday aliases work."""
 
     diet: DietField = "nonveg"
     allergens: AllergensField = Field(default_factory=list, max_length=20)
     city: CityField = "Bengaluru"
     budget: BudgetField | None = Field(
-        default=None, validation_alias=AliasChoices("budget", "default_budget")
+        default=None, validation_alias=AliasChoices("budget", "default_budget", "max_budget")
     )
     address: AddressField | None = None
     lat: Latitude | None = None
     lng: Longitude | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def expand_vegan(cls, data: Any) -> Any:
+        return _expand_vegan(data)
+
+    @field_validator("address", mode="before")
+    @classmethod
+    def blank_address_uses_city(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            return value.strip() or None
+        return value
 
 
 class EvalToken(BaseModel):
@@ -184,22 +248,24 @@ async def _create_test_user(session: Db, profile: EvalProfile, name: str) -> Use
 
 
 @router.post("/eval/token")
-async def eval_token(body: EvalProfile, request: Request, session: Db) -> EvalToken:
+async def eval_token(request: Request, session: Db, body: EvalProfile | None = None) -> EvalToken:
     """Create a fresh user with this profile and return a bearer token for `/mcp`."""
     if not get_settings().eval_token_enabled:
         raise DomainError("NOT_FOUND", "Not found", status=404)
     _eval_limit.check(client_ip(request))
     _all_accounts_limit.check("eval")
-    user = await _create_test_user(session, body, "Eval user")
+    user = await _create_test_user(session, body or EvalProfile(), "Eval user")
     return EvalToken(token=await issue_token(session, user, "eval", "eval"))
 
 
 @router.post("/auth/demo")
-async def demo_login(body: EvalProfile, request: Request, response: Response, session: Db) -> Profile:
+async def demo_login(
+    request: Request, response: Response, session: Db, body: EvalProfile | None = None
+) -> Profile:
     """Try the web app without signing up."""
     _signup_limit.check(client_ip(request))
     _all_accounts_limit.check("web")
-    user = await _create_test_user(session, body, "Guest")
+    user = await _create_test_user(session, body or EvalProfile(), "Guest")
     set_session_cookie(response, await issue_token(session, user, "session", "demo"))
     return describe_user(user)
 

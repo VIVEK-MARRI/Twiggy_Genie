@@ -55,9 +55,12 @@ curl -X POST https://twiggy-genie-rbpu.onrender.com/api/eval/token -H 'Content-T
 
 The answer is `{"token": "..."}`. Each call creates a new user. For a copy on your own machine, use `http://localhost:8000` instead. Send the token to `/mcp` as `Authorization: Bearer <token>`.
 
-- `diet`: `veg`, `jain`, `eggetarian` or `nonveg`
-- `allergens`: any of `peanut`, `tree_nut`, `dairy`, `gluten`, `egg`, `soy`, `shellfish`. Everyday words such as "prawns" work too.
-- `city`: `Bengaluru`, `Chennai`, `Delhi`, `Hyderabad`, `Mumbai` or `Pune`
+Every field is optional, so `{}` or an empty request body works. Unknown fields are ignored, and `budget` or `max_budget` work in place of `default_budget`.
+
+- `diet`: `veg`, `jain`, `eggetarian` or `nonveg`. Everyday forms such as `non-veg` and `eggitarian` work too. `vegan` is treated as vegetarian with dairy and egg avoided.
+- `allergens`: a list or a comma-separated string. Any of `peanut`, `tree_nut`, `dairy`, `gluten`, `egg`, `soy`, `shellfish`, plus everyday words such as "prawns", "nuts" and "milk". Words the menu data cannot verify, such as "mustard", are kept and trigger a warning rather than being dropped. Up to 20 entries.
+- `city`: `Bengaluru`, `Chennai`, `Delhi`, `Hyderabad`, `Mumbai` or `Pune`. Common aliases such as `Bangalore`, `Bombay` and `New Delhi` work.
+- `budget`: whole rupees, 1 to 100,000. Optional `address`, `lat` and `lng` are also accepted; coordinates outside the delivery area are refused with `LOCATION_OUTSIDE_CITY`.
 
 ## Setup
 
@@ -166,7 +169,7 @@ npx @modelcontextprotocol/inspector --cli https://twiggy-genie-rbpu.onrender.com
 | `track_order`, `cancel_order` | Follow or cancel an order |
 | `get_past_orders` | Order history and the user's usual |
 
-Inputs and outputs are typed. A refusal is `{"error": {"code": ..., "message": ...}}`, written so that an assistant can recover from it.
+Inputs and outputs are typed. A refusal sets `is_error: true` and carries `{"error": {"code": ..., "message": ...}}` in both the JSON text content and `structuredContent`, written so that an assistant can recover from it.
 
 ## Feature status
 
