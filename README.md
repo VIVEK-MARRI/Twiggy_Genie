@@ -2,16 +2,6 @@
 
 Tell Genie what you feel like eating. It finds dishes that are safe for you, fills the cart, shows you the order and places it when you say yes.
 
-**Try it: https://twiggy-ai-order-assistant.vercel.app**
-
-| | Address |
-| --- | --- |
-| Web app | https://twiggy-ai-order-assistant.vercel.app |
-| MCP server | `https://twiggy-genie-rbpu.onrender.com/mcp` |
-| API docs | https://twiggy-genie-rbpu.onrender.com/api/docs |
-
-It runs on a free plan that sleeps when idle, so the first visit can take about a minute.
-
 Jump to: [test logins](#test-logins) · [test token](#get-a-test-token) · [setup](#setup) · [MCP](#connect-an-assistant) · [feature status](#feature-status) · [evals](#evals) · [AI usage log](#ai-usage-log) · [architecture](ARCHITECTURE.md)
 
 Three pieces run as one service:
@@ -45,15 +35,15 @@ The four bonus features, each marked with a yellow **Bonus** tag on the landing 
 | `veg@twiggy.example` | `twiggy-test-2026` | Vegetarian, peanut allergy, Bengaluru, ₹500 budget |
 | `nonveg@twiggy.example` | `twiggy-test-2026` | Eats everything, no allergies, Mumbai, ₹1,000 budget |
 
-Log in at https://twiggy-ai-order-assistant.vercel.app/login. Everyone shares these two accounts, including their cart, chats and orders, so do not put a real address in them. For a private one, choose "Try it without an account" or sign up. The server creates both accounts at start and puts their profiles back. `TEST_LOGINS_ENABLED=false` stops it doing that.
+Log in at `/login` on your running app, for example http://localhost:8000/login. Everyone shares these two accounts, including their cart, chats and orders, so do not put a real address in them. For a private one, choose "Try it without an account" or sign up. The server creates both accounts at start and puts their profiles back. `TEST_LOGINS_ENABLED=false` stops it doing that.
 
 ## Get a test token
 
 ```bash
-curl -X POST https://twiggy-genie-rbpu.onrender.com/api/eval/token -H 'Content-Type: application/json' -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+curl -X POST http://localhost:8000/api/eval/token -H 'Content-Type: application/json' -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
-The answer is `{"token": "..."}`. Each call creates a new user. For a copy on your own machine, use `http://localhost:8000` instead. Send the token to `/mcp` as `Authorization: Bearer <token>`.
+The answer is `{"token": "..."}`. Each call creates a new user. Use your deployed address instead of `http://localhost:8000` when calling a hosted copy. Send the token to `/mcp` as `Authorization: Bearer <token>`.
 
 Every field is optional, so `{}` or an empty request body works. Unknown fields are ignored, and `budget` or `max_budget` work in place of `default_budget`.
 
@@ -101,16 +91,16 @@ Menus are loaded again whenever the app starts on an empty database. On Neon, fr
 
 ## Connect an assistant
 
-First get a token: log in to the [web app](https://twiggy-ai-order-assistant.vercel.app), open **Connect** and press **Create a token**. It is shown once. Treat it like a password, and revoke it on the same page if it leaks.
+First get a token: log in to the web app, open **Connect** and press **Create a token**. It is shown once. Treat it like a password, and revoke it on the same page if it leaks.
 
-For a copy on your own machine, use `http://localhost:8000/mcp` as the address in every setting below.
+The settings below use `http://localhost:8000/mcp`. Use your deployed address instead if you are connecting to a hosted copy.
 
 ### Claude Code
 
 Run these in a terminal, not inside a Claude chat. The first one asks for the token, and nothing shows while you paste it:
 
 ```bash
-printf 'Paste your Twiggy token: '; read -rs T; echo; claude mcp add --transport http --scope user twiggy https://twiggy-genie-rbpu.onrender.com/mcp --header "Authorization: Bearer $T"; unset T
+printf 'Paste your Twiggy token: '; read -rs T; echo; claude mcp add --transport http --scope user twiggy http://localhost:8000/mcp --header "Authorization: Bearer $T"; unset T
 ```
 
 Check that `twiggy` says Connected:
@@ -132,19 +122,19 @@ claude mcp remove --scope user twiggy
 In `.cursor/mcp.json`, with your token in place of `YOUR_TOKEN`:
 
 ```json
-{"mcpServers": {"twiggy": {"url": "https://twiggy-genie-rbpu.onrender.com/mcp", "headers": {"Authorization": "Bearer YOUR_TOKEN"}}}}
+{"mcpServers": {"twiggy": {"url": "http://localhost:8000/mcp", "headers": {"Authorization": "Bearer YOUR_TOKEN"}}}}
 ```
 
 ### Claude Desktop
 
-In Settings, Developer, Edit Config, with your token in place of `YOUR_TOKEN`. This needs Node. For a localhost address, add `"--allow-http"` to the end of `args`.
+In Settings, Developer, Edit Config, with your token in place of `YOUR_TOKEN`. This needs Node. The example uses `http://localhost:8000/mcp`, so it passes `"--allow-http"`; remove that flag for an HTTPS address.
 
 ```json
 {
   "mcpServers": {
     "twiggy": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://twiggy-genie-rbpu.onrender.com/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
+      "args": ["-y", "mcp-remote", "http://localhost:8000/mcp", "--header", "Authorization:${TWIGGY_AUTH}", "--allow-http"],
       "env": {"TWIGGY_AUTH": "Bearer YOUR_TOKEN"}
     }
   }
@@ -154,7 +144,7 @@ In Settings, Developer, Edit Config, with your token in place of `YOUR_TOKEN`. T
 ### MCP Inspector
 
 ```bash
-npx @modelcontextprotocol/inspector --cli https://twiggy-genie-rbpu.onrender.com/mcp --transport http --header "Authorization: Bearer YOUR_TOKEN" --method tools/list
+npx @modelcontextprotocol/inspector --cli http://localhost:8000/mcp --transport http --header "Authorization: Bearer YOUR_TOKEN" --method tools/list
 ```
 
 ### Tools
