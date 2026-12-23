@@ -10,7 +10,7 @@
   "rating": 4.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R002",
@@ -36,7 +36,7 @@
   "rating": 4.2,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R004",
@@ -62,7 +62,7 @@
   "rating": 4.5,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R006",
@@ -75,7 +75,7 @@
   "rating": 4.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R007",
@@ -88,7 +88,7 @@
   "rating": 3.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 1
  },
  {
   "id": "R008",
@@ -101,7 +101,7 @@
   "rating": 4.2,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R009",
@@ -114,7 +114,7 @@
   "rating": 4.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R010",
@@ -127,7 +127,7 @@
   "rating": 4.6,
   "open_hours": "18:00-02:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R011",
@@ -166,7 +166,7 @@
   "rating": 3.6,
   "open_hours": "10:00-23:00",
   "is_open": false,
-  "price_band": 3
+  "price_band": 1
  },
  {
   "id": "R014",
@@ -179,7 +179,7 @@
   "rating": 3.4,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R015",
@@ -192,7 +192,7 @@
   "rating": 4.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R016",
@@ -205,7 +205,7 @@
   "rating": 4.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R017",
@@ -231,7 +231,7 @@
   "rating": 4.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R019",
@@ -257,7 +257,7 @@
   "rating": 3.4,
   "open_hours": "18:00-02:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R021",
@@ -283,7 +283,7 @@
   "rating": 4.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R023",
@@ -309,7 +309,7 @@
   "rating": 3.4,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R025",
@@ -335,7 +335,7 @@
   "rating": 3.2,
   "open_hours": "10:00-23:00",
   "is_open": false,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R027",
@@ -348,7 +348,7 @@
   "rating": 3.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R028",
@@ -387,7 +387,7 @@
   "rating": 4.4,
   "open_hours": "18:00-02:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R031",
@@ -400,7 +400,7 @@
   "rating": 4.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R032",
@@ -413,7 +413,7 @@
   "rating": 3.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R033",
@@ -426,7 +426,7 @@
   "rating": 4.3,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R034",
@@ -465,7 +465,7 @@
   "rating": 3.5,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R037",
@@ -478,7 +478,7 @@
   "rating": 3.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 1
  },
  {
   "id": "R038",
@@ -491,7 +491,7 @@
   "rating": 4.0,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R039",
@@ -504,7 +504,7 @@
   "rating": 3.7,
   "open_hours": "10:00-23:00",
   "is_open": false,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R040",
@@ -517,7 +517,7 @@
   "rating": 4.8,
   "open_hours": "18:00-02:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 4
  },
  {
   "id": "R041",
@@ -543,7 +543,7 @@
   "rating": 3.4,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R043",
@@ -556,7 +556,7 @@
   "rating": 3.5,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R044",
@@ -569,7 +569,7 @@
   "rating": 3.2,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R045",
@@ -582,7 +582,7 @@
   "rating": 4.4,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 1
  },
  {
   "id": "R046",
@@ -595,7 +595,7 @@
   "rating": 3.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R047",
@@ -621,7 +621,7 @@
   "rating": 3.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 4
  },
  {
   "id": "R049",
@@ -647,7 +647,7 @@
   "rating": 4.4,
   "open_hours": "18:00-02:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 1
  },
  {
   "id": "R051",
@@ -673,7 +673,7 @@
   "rating": 3.5,
   "open_hours": "10:00-23:00",
   "is_open": false,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R053",
@@ -686,7 +686,7 @@
   "rating": 3.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 1
  },
  {
   "id": "R054",
@@ -699,7 +699,7 @@
   "rating": 3.3,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R055",
@@ -725,7 +725,7 @@
   "rating": 4.3,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R057",
@@ -738,7 +738,7 @@
   "rating": 3.3,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R058",
@@ -751,7 +751,7 @@
   "rating": 4.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R059",
@@ -764,7 +764,7 @@
   "rating": 4.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R060",
@@ -777,7 +777,7 @@
   "rating": 4.2,
   "open_hours": "18:00-02:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R061",
@@ -790,7 +790,7 @@
   "rating": 3.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R062",
@@ -803,7 +803,7 @@
   "rating": 3.4,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R063",
@@ -816,7 +816,7 @@
   "rating": 3.3,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R064",
@@ -868,7 +868,7 @@
   "rating": 3.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R068",
@@ -881,7 +881,7 @@
   "rating": 4.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R069",
@@ -894,7 +894,7 @@
   "rating": 4.0,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R070",
@@ -907,7 +907,7 @@
   "rating": 4.7,
   "open_hours": "18:00-02:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R071",
@@ -933,7 +933,7 @@
   "rating": 4.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R073",
@@ -972,7 +972,7 @@
   "rating": 3.4,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R076",
@@ -998,7 +998,7 @@
   "rating": 4.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R078",
@@ -1011,7 +1011,7 @@
   "rating": 4.0,
   "open_hours": "10:00-23:00",
   "is_open": false,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R079",
@@ -1024,7 +1024,7 @@
   "rating": 3.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 1
  },
  {
   "id": "R080",
@@ -1037,7 +1037,7 @@
   "rating": 3.6,
   "open_hours": "18:00-02:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R081",
@@ -1050,7 +1050,7 @@
   "rating": 3.3,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R082",
@@ -1076,7 +1076,7 @@
   "rating": 3.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R084",
@@ -1089,7 +1089,7 @@
   "rating": 3.5,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R085",
@@ -1115,7 +1115,7 @@
   "rating": 3.2,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R087",
@@ -1141,7 +1141,7 @@
   "rating": 4.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 4
  },
  {
   "id": "R089",
@@ -1219,7 +1219,7 @@
   "rating": 4.0,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R095",
@@ -1232,7 +1232,7 @@
   "rating": 3.9,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R096",
@@ -1245,7 +1245,7 @@
   "rating": 3.2,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R097",
@@ -1271,7 +1271,7 @@
   "rating": 3.7,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R099",
@@ -1284,7 +1284,7 @@
   "rating": 3.5,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R100",
@@ -1323,7 +1323,7 @@
   "rating": 3.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  },
  {
   "id": "R103",
@@ -1336,7 +1336,7 @@
   "rating": 3.4,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 1
  },
  {
   "id": "R104",
@@ -1349,7 +1349,7 @@
   "rating": 4.1,
   "open_hours": "10:00-23:00",
   "is_open": false,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R105",
@@ -1362,7 +1362,7 @@
   "rating": 3.5,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R106",
@@ -1375,7 +1375,7 @@
   "rating": 4.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 3
+  "price_band": 4
  },
  {
   "id": "R107",
@@ -1388,7 +1388,7 @@
   "rating": 4.4,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R108",
@@ -1427,7 +1427,7 @@
   "rating": 3.8,
   "open_hours": "18:00-02:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R111",
@@ -1453,7 +1453,7 @@
   "rating": 3.5,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 4
  },
  {
   "id": "R113",
@@ -1466,7 +1466,7 @@
   "rating": 3.6,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R114",
@@ -1479,7 +1479,7 @@
   "rating": 3.5,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R115",
@@ -1518,7 +1518,7 @@
   "rating": 3.8,
   "open_hours": "10:00-23:00",
   "is_open": false,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R118",
@@ -1531,7 +1531,7 @@
   "rating": 4.3,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 3
  },
  {
   "id": "R119",
@@ -1544,7 +1544,7 @@
   "rating": 3.5,
   "open_hours": "10:00-23:00",
   "is_open": true,
-  "price_band": 2
+  "price_band": 1
  },
  {
   "id": "R120",
@@ -1557,6 +1557,6 @@
   "rating": 3.4,
   "open_hours": "18:00-02:00",
   "is_open": true,
-  "price_band": 1
+  "price_band": 2
  }
 ]

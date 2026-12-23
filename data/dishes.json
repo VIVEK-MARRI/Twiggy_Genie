@@ -160,7 +160,7 @@
   "name": "Idli Sambar (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 286,
   "prep_minutes": 12,
@@ -358,7 +358,7 @@
   "name": "Medu Vada",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 25,
@@ -486,7 +486,7 @@
   "name": "Rava Upma (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "gluten",
    "tree_nut"
@@ -525,7 +525,7 @@
   "name": "Lemon Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -551,7 +551,7 @@
   "name": "Medu Vada (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 409,
   "prep_minutes": 30,
@@ -563,7 +563,7 @@
   "name": "Idli Sambar (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 341,
   "prep_minutes": 25,
@@ -623,7 +623,7 @@
   "name": "Medu Vada (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 10,
@@ -1348,8 +1348,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 10,
@@ -1392,8 +1392,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 18,
@@ -1407,8 +1407,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 25,
@@ -1436,8 +1436,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 15,
@@ -1451,8 +1451,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 171,
   "prep_minutes": 12,
@@ -1509,8 +1509,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 25,
@@ -1538,8 +1538,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 30,
@@ -1553,8 +1553,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 171,
   "prep_minutes": 20,
@@ -1596,8 +1596,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 30,
@@ -1625,8 +1625,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 20,
@@ -1655,8 +1655,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 25,
@@ -1685,8 +1685,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 25,
@@ -1700,8 +1700,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 25,
@@ -1877,7 +1877,7 @@
   "name": "Millet Khichdi (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 405,
   "prep_minutes": 20,
@@ -1915,7 +1915,7 @@
   "name": "Grilled Chicken Bowl (Large)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 338,
   "prep_minutes": 10,
@@ -1927,7 +1927,7 @@
   "name": "Quinoa Salad (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -1941,7 +1941,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -1955,7 +1955,7 @@
   "name": "Quinoa Salad (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -2033,7 +2033,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -2048,7 +2048,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -2063,7 +2063,7 @@
   "name": "Fruit Custard",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -2077,7 +2077,7 @@
   "name": "Fruit Custard",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -2091,7 +2091,7 @@
   "name": "Fruit Custard",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -2105,7 +2105,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -2119,7 +2119,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -2134,7 +2134,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -2151,9 +2151,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 223,
   "prep_minutes": 15,
@@ -2165,7 +2165,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -2180,11 +2180,11 @@
   "name": "Chocolate Brownie (Combo)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 223,
   "prep_minutes": 20,
@@ -2196,7 +2196,7 @@
   "name": "Gulab Jamun (Large)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -2225,7 +2225,7 @@
   "name": "Peanut Chikki (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -2239,11 +2239,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 186,
   "prep_minutes": 25,
@@ -2255,7 +2255,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -2284,7 +2284,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -2313,11 +2313,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 186,
   "prep_minutes": 20,
@@ -2329,7 +2329,7 @@
   "name": "Rasmalai (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -2344,7 +2344,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -2359,7 +2359,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -2373,7 +2373,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -2387,7 +2387,7 @@
   "name": "Fruit Custard (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -2417,8 +2417,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 20,
@@ -2446,8 +2446,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 30,
@@ -2461,8 +2461,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 30,
@@ -2491,8 +2491,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 20,
@@ -2521,8 +2521,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 20,
@@ -2536,8 +2536,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 171,
   "prep_minutes": 12,
@@ -2565,8 +2565,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 25,
@@ -2594,8 +2594,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 30,
@@ -2609,8 +2609,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 18,
@@ -2624,8 +2624,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 20,
@@ -2639,8 +2639,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 12,
@@ -2711,8 +2711,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 10,
@@ -2793,7 +2793,7 @@
   "name": "Dal Makhani",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -2809,8 +2809,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 341,
   "prep_minutes": 18,
@@ -2822,7 +2822,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 409,
   "prep_minutes": 12,
@@ -2860,7 +2860,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 341,
   "prep_minutes": 12,
@@ -2902,8 +2902,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 272,
   "prep_minutes": 20,
@@ -2915,7 +2915,7 @@
   "name": "Jeera Rice (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 409,
   "prep_minutes": 25,
@@ -3039,8 +3039,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 272,
   "prep_minutes": 10,
@@ -3082,8 +3082,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 341,
   "prep_minutes": 25,
@@ -3186,7 +3186,7 @@
   "name": "Medu Vada",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 341,
   "prep_minutes": 15,
@@ -3341,7 +3341,7 @@
   "name": "Idli Sambar (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 409,
   "prep_minutes": 18,
@@ -3353,7 +3353,7 @@
   "name": "Lemon Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -3391,7 +3391,7 @@
   "name": "Idli Sambar (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 409,
   "prep_minutes": 15,
@@ -4134,8 +4134,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 136,
   "prep_minutes": 12,
@@ -4149,8 +4149,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 30,
@@ -4164,8 +4164,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 25,
@@ -4237,8 +4237,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 204,
   "prep_minutes": 10,
@@ -4252,8 +4252,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 12,
@@ -4267,8 +4267,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 12,
@@ -4282,8 +4282,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 30,
@@ -4297,8 +4297,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 170,
   "prep_minutes": 10,
@@ -4398,8 +4398,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 170,
   "prep_minutes": 18,
@@ -4413,8 +4413,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 12,
@@ -4428,8 +4428,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 30,
@@ -4471,8 +4471,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 136,
   "prep_minutes": 20,
@@ -4486,8 +4486,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 204,
   "prep_minutes": 20,
@@ -4583,7 +4583,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -4609,7 +4609,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -4651,7 +4651,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -4729,7 +4729,7 @@
   "name": "Quinoa Salad (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -4779,7 +4779,7 @@
   "name": "Grilled Chicken Bowl (Special)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 327,
   "prep_minutes": 10,
@@ -4830,7 +4830,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 25,
   "rating": 3.4
@@ -4856,7 +4858,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 15,
   "rating": 3.2
@@ -4868,7 +4872,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 15,
   "rating": 3.8
@@ -4950,7 +4956,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 10,
   "rating": 3.7
@@ -5046,7 +5054,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 30,
   "rating": 4.7
@@ -5072,7 +5082,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 25,
   "rating": 3.5
@@ -5084,7 +5096,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 15,
   "rating": 4.0
@@ -5194,7 +5208,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 15,
   "rating": 4.1
@@ -5290,7 +5306,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 30,
   "rating": 3.6
@@ -5302,7 +5320,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 30,
   "rating": 3.8
@@ -5356,7 +5376,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 25,
   "rating": 4.2
@@ -5410,7 +5432,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 25,
   "rating": 4.1
@@ -5493,8 +5517,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 343,
   "prep_minutes": 30,
@@ -5544,7 +5568,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 343,
   "prep_minutes": 15,
@@ -5680,8 +5704,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 286,
   "prep_minutes": 15,
@@ -5777,8 +5801,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 228,
   "prep_minutes": 18,
@@ -5857,7 +5881,7 @@
   "name": "Lemon Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -6049,7 +6073,7 @@
   "name": "Lemon Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -6869,8 +6893,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 138,
   "prep_minutes": 18,
@@ -6884,8 +6908,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 138,
   "prep_minutes": 18,
@@ -6899,8 +6923,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 115,
   "prep_minutes": 25,
@@ -6943,8 +6967,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 138,
   "prep_minutes": 25,
@@ -6987,8 +7011,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 138,
   "prep_minutes": 25,
@@ -7002,8 +7026,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 10,
@@ -7017,8 +7041,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 92,
   "prep_minutes": 20,
@@ -7046,8 +7070,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 30,
@@ -7076,8 +7100,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 10,
@@ -7091,8 +7115,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 115,
   "prep_minutes": 12,
@@ -7120,8 +7144,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 15,
@@ -7164,8 +7188,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 12,
@@ -7234,7 +7258,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 25,
   "rating": 3.1
@@ -7274,7 +7300,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 20,
   "rating": 3.3
@@ -7370,7 +7398,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 30,
   "rating": 4.1
@@ -7396,7 +7426,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 15,
   "rating": 3.6
@@ -7450,7 +7482,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 20,
   "rating": 4.6
@@ -7490,7 +7524,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 20,
   "rating": 3.9
@@ -7557,7 +7593,7 @@
   "name": "Peanut Chikki",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -7586,7 +7622,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -7601,7 +7637,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -7616,7 +7652,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -7631,11 +7667,11 @@
   "name": "Chocolate Brownie (Large)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 151,
   "prep_minutes": 25,
@@ -7662,7 +7698,7 @@
   "name": "Peanut Chikki (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -7676,7 +7712,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -7690,11 +7726,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 126,
   "prep_minutes": 10,
@@ -7708,9 +7744,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 126,
   "prep_minutes": 10,
@@ -7722,7 +7758,7 @@
   "name": "Fruit Custard (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -7736,7 +7772,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -7751,11 +7787,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 100,
   "prep_minutes": 12,
@@ -7767,7 +7803,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -7781,7 +7817,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -7809,7 +7845,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -7824,7 +7860,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -7839,7 +7875,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -7853,7 +7889,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -7867,7 +7903,7 @@
   "name": "Rasmalai (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -7897,7 +7933,7 @@
   "name": "Rasmalai (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -7912,7 +7948,7 @@
   "name": "Rasmalai (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -8012,7 +8048,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 20,
   "rating": 3.2
@@ -8038,7 +8076,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 25,
   "rating": 3.1
@@ -8078,7 +8118,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 30,
   "rating": 3.7
@@ -8132,7 +8174,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 30,
   "rating": 4.7
@@ -8228,7 +8272,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 18,
   "rating": 3.1
@@ -8254,7 +8300,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 12,
   "rating": 3.9
@@ -8295,8 +8343,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 409,
   "prep_minutes": 18,
@@ -8336,7 +8384,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 15,
@@ -8378,8 +8426,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 341,
   "prep_minutes": 12,
@@ -8441,7 +8489,7 @@
   "name": "Jeera Rice (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 341,
   "prep_minutes": 18,
@@ -8549,7 +8597,7 @@
   "name": "Dal Makhani (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -8814,7 +8862,7 @@
   "name": "Medu Vada (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 277,
   "prep_minutes": 20,
@@ -8865,7 +8913,7 @@
   "name": "Medu Vada (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 277,
   "prep_minutes": 15,
@@ -9710,7 +9758,7 @@
   "name": "Idli Sambar",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 228,
   "prep_minutes": 25,
@@ -9784,7 +9832,7 @@
   "name": "Rava Upma (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "gluten",
    "tree_nut"
@@ -9931,7 +9979,7 @@
   "name": "Rava Upma (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "gluten",
    "tree_nut"
@@ -9960,7 +10008,7 @@
   "name": "Quinoa Salad",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -9998,7 +10046,7 @@
   "name": "Quinoa Salad",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -10128,7 +10176,7 @@
   "name": "Millet Khichdi (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 338,
   "prep_minutes": 20,
@@ -10202,7 +10250,7 @@
   "name": "Quinoa Salad (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -10283,11 +10331,11 @@
   "name": "Chocolate Brownie",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 18,
@@ -10299,7 +10347,7 @@
   "name": "Fruit Custard",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -10313,7 +10361,7 @@
   "name": "Peanut Chikki",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -10341,7 +10389,7 @@
   "name": "Peanut Chikki (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -10383,7 +10431,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -10398,7 +10446,7 @@
   "name": "Gulab Jamun (Special)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -10428,7 +10476,7 @@
   "name": "Rasmalai (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -10443,7 +10491,7 @@
   "name": "Peanut Chikki (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -10457,11 +10505,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 187,
   "prep_minutes": 15,
@@ -10473,11 +10521,11 @@
   "name": "Chocolate Brownie (Large)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 124,
   "prep_minutes": 12,
@@ -10489,7 +10537,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -10503,7 +10551,7 @@
   "name": "Rasmalai (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -10548,11 +10596,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 12,
@@ -10564,7 +10612,7 @@
   "name": "Gulab Jamun (Large)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -10579,11 +10627,11 @@
   "name": "Chocolate Brownie (Combo)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 124,
   "prep_minutes": 30,
@@ -10606,10 +10654,10 @@
  {
   "id": "D0774",
   "restaurant_id": "R031",
-  "name": "Peanut Chikki (Large)",
+  "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -10623,7 +10671,7 @@
   "name": "Fruit Custard (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -10652,7 +10700,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 10,
   "rating": 3.6
@@ -10678,7 +10728,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 15,
   "rating": 3.2
@@ -10718,7 +10770,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 15,
   "rating": 3.3
@@ -10828,7 +10882,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 18,
   "rating": 4.8
@@ -10868,7 +10924,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 10,
   "rating": 4.1
@@ -10894,7 +10952,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 25,
   "rating": 4.5
@@ -10934,7 +10994,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 20,
   "rating": 3.6
@@ -10973,7 +11035,7 @@
   "name": "Dal Makhani",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -11165,8 +11227,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 231,
   "prep_minutes": 10,
@@ -11208,8 +11270,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 184,
   "prep_minutes": 10,
@@ -11247,7 +11309,7 @@
   "name": "Jeera Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 231,
   "prep_minutes": 10,
@@ -11261,8 +11323,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 277,
   "prep_minutes": 10,
@@ -11478,7 +11540,7 @@
   "name": "Rava Upma (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "gluten",
    "tree_nut"
@@ -11553,7 +11615,7 @@
   "name": "Lemon Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -12346,8 +12408,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 20,
@@ -12361,8 +12423,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 136,
   "prep_minutes": 10,
@@ -12376,8 +12438,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 15,
@@ -12477,8 +12539,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 170,
   "prep_minutes": 18,
@@ -12506,8 +12568,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 25,
@@ -12521,8 +12583,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 170,
   "prep_minutes": 10,
@@ -12551,8 +12613,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 15,
@@ -12566,8 +12628,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 170,
   "prep_minutes": 30,
@@ -12623,8 +12685,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 30,
@@ -12638,8 +12700,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 30,
@@ -12653,8 +12715,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 204,
   "prep_minutes": 30,
@@ -12683,8 +12745,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 15,
@@ -12698,8 +12760,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 170,
   "prep_minutes": 15,
@@ -12739,7 +12801,7 @@
   "name": "Grilled Chicken Bowl",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 338,
   "prep_minutes": 12,
@@ -12751,7 +12813,7 @@
   "name": "Quinoa Salad",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -12765,7 +12827,7 @@
   "name": "Grilled Chicken Bowl",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 338,
   "prep_minutes": 30,
@@ -12789,7 +12851,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -12827,7 +12889,7 @@
   "name": "Quinoa Salad (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -12905,7 +12967,7 @@
   "name": "Quinoa Salad (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -12919,7 +12981,7 @@
   "name": "Millet Khichdi (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 338,
   "prep_minutes": 15,
@@ -12955,7 +13017,7 @@
   "name": "Grilled Chicken Bowl (Special)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 405,
   "prep_minutes": 25,
@@ -12995,7 +13057,7 @@
   "name": "Grilled Chicken Bowl (Large)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 270,
   "prep_minutes": 18,
@@ -13007,7 +13069,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -13033,7 +13095,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -13048,11 +13110,11 @@
   "name": "Chocolate Brownie",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 187,
   "prep_minutes": 10,
@@ -13079,7 +13141,7 @@
   "name": "Peanut Chikki",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -13093,7 +13155,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -13108,7 +13170,7 @@
   "name": "Peanut Chikki (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -13122,7 +13184,7 @@
   "name": "Rasmalai (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -13137,11 +13199,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 124,
   "prep_minutes": 30,
@@ -13153,7 +13215,7 @@
   "name": "Gulab Jamun (Special)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -13168,7 +13230,7 @@
   "name": "Fruit Custard (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -13182,7 +13244,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -13197,11 +13259,11 @@
   "name": "Chocolate Brownie (Combo)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 18,
@@ -13227,7 +13289,7 @@
   "name": "Rasmalai (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -13242,7 +13304,7 @@
   "name": "Peanut Chikki (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -13284,7 +13346,7 @@
   "name": "Fruit Custard (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -13298,7 +13360,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -13315,9 +13377,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 187,
   "prep_minutes": 15,
@@ -13329,7 +13391,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -13344,11 +13406,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 187,
   "prep_minutes": 12,
@@ -13360,7 +13422,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -13389,7 +13451,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -13405,7 +13467,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 478,
   "prep_minutes": 20,
   "rating": 4.3
@@ -13431,7 +13495,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 319,
   "prep_minutes": 30,
   "rating": 3.7
@@ -13583,7 +13649,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 399,
   "prep_minutes": 30,
   "rating": 4.7
@@ -13595,7 +13663,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 319,
   "prep_minutes": 12,
   "rating": 4.6
@@ -13621,7 +13691,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 478,
   "prep_minutes": 30,
   "rating": 3.2
@@ -13647,7 +13719,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 478,
   "prep_minutes": 20,
   "rating": 4.5
@@ -13742,7 +13816,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 228,
   "prep_minutes": 20,
@@ -13866,8 +13940,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 286,
   "prep_minutes": 25,
@@ -13909,8 +13983,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 228,
   "prep_minutes": 12,
@@ -13976,8 +14050,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 343,
   "prep_minutes": 12,
@@ -13989,7 +14063,7 @@
   "name": "Jeera Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 343,
   "prep_minutes": 30,
@@ -14095,7 +14169,7 @@
   "name": "Rava Upma",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "gluten",
    "tree_nut"
@@ -14389,7 +14463,7 @@
   "name": "Medu Vada (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 231,
   "prep_minutes": 18,
@@ -14401,7 +14475,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 343,
   "prep_minutes": 30,
@@ -14469,7 +14543,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 228,
   "prep_minutes": 18,
@@ -14481,7 +14555,7 @@
   "name": "Dal Makhani",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -14511,8 +14585,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 286,
   "prep_minutes": 30,
@@ -14676,7 +14750,7 @@
   "name": "Jeera Rice (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 343,
   "prep_minutes": 12,
@@ -14700,7 +14774,7 @@
   "name": "Jeera Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 228,
   "prep_minutes": 15,
@@ -15077,8 +15151,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 204,
   "prep_minutes": 15,
@@ -15092,8 +15166,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 136,
   "prep_minutes": 25,
@@ -15122,8 +15196,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 170,
   "prep_minutes": 10,
@@ -15181,8 +15255,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 15,
@@ -15196,8 +15270,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 12,
@@ -15211,8 +15285,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 10,
@@ -15254,8 +15328,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 170,
   "prep_minutes": 25,
@@ -15311,8 +15385,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 170,
   "prep_minutes": 18,
@@ -15341,8 +15415,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 30,
@@ -15356,8 +15430,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 136,
   "prep_minutes": 30,
@@ -15371,8 +15445,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 10,
@@ -15386,8 +15460,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 18,
@@ -15429,8 +15503,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 170,
   "prep_minutes": 12,
@@ -15442,7 +15516,7 @@
   "name": "Quinoa Salad",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -15456,7 +15530,7 @@
   "name": "Quinoa Salad",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -15470,7 +15544,7 @@
   "name": "Grilled Chicken Bowl",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 405,
   "prep_minutes": 20,
@@ -15558,7 +15632,7 @@
   "name": "Quinoa Salad (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -15596,7 +15670,7 @@
   "name": "Quinoa Salad (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -15636,7 +15710,7 @@
   "name": "Millet Khichdi (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 338,
   "prep_minutes": 25,
@@ -15712,7 +15786,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -15764,7 +15838,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -15779,7 +15853,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -15796,9 +15870,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 100,
   "prep_minutes": 20,
@@ -15810,7 +15884,7 @@
   "name": "Peanut Chikki",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -15824,7 +15898,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -15854,11 +15928,11 @@
   "name": "Chocolate Brownie (Large)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 126,
   "prep_minutes": 15,
@@ -15870,7 +15944,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -15884,7 +15958,7 @@
   "name": "Peanut Chikki (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -15898,11 +15972,11 @@
   "name": "Chocolate Brownie (Large)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 100,
   "prep_minutes": 18,
@@ -15914,7 +15988,7 @@
   "name": "Fruit Custard (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -15957,7 +16031,7 @@
   "name": "Fruit Custard (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -15986,11 +16060,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 151,
   "prep_minutes": 10,
@@ -16002,7 +16076,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -16032,7 +16106,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -16060,7 +16134,7 @@
   "name": "Gulab Jamun (Special)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -16075,7 +16149,7 @@
   "name": "Gulab Jamun (Large)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -16090,11 +16164,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 100,
   "prep_minutes": 18,
@@ -16106,7 +16180,7 @@
   "name": "Peanut Chikki (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -16120,7 +16194,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -16136,7 +16210,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 319,
   "prep_minutes": 20,
   "rating": 3.5
@@ -16162,7 +16238,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 319,
   "prep_minutes": 15,
   "rating": 3.4
@@ -16188,7 +16266,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 478,
   "prep_minutes": 20,
   "rating": 4.7
@@ -16228,7 +16308,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 478,
   "prep_minutes": 20,
   "rating": 4.0
@@ -16352,7 +16434,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 319,
   "prep_minutes": 12,
   "rating": 4.8
@@ -16378,7 +16462,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 478,
   "prep_minutes": 12,
   "rating": 3.4
@@ -16404,7 +16490,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 319,
   "prep_minutes": 25,
   "rating": 3.7
@@ -16444,7 +16532,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 319,
   "prep_minutes": 12,
   "rating": 4.7
@@ -16469,7 +16559,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 184,
   "prep_minutes": 20,
@@ -16601,7 +16691,7 @@
   "name": "Jeera Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 277,
   "prep_minutes": 25,
@@ -16627,7 +16717,7 @@
   "name": "Dal Makhani (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -16751,7 +16841,7 @@
   "name": "Jeera Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 184,
   "prep_minutes": 30,
@@ -16777,8 +16867,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 277,
   "prep_minutes": 10,
@@ -16792,8 +16882,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 231,
   "prep_minutes": 12,
@@ -16807,8 +16897,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 30,
@@ -16850,8 +16940,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 204,
   "prep_minutes": 18,
@@ -16865,8 +16955,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 204,
   "prep_minutes": 25,
@@ -16908,8 +16998,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 18,
@@ -16923,8 +17013,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 170,
   "prep_minutes": 12,
@@ -16968,8 +17058,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 18,
@@ -16997,8 +17087,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 10,
@@ -17012,8 +17102,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 170,
   "prep_minutes": 25,
@@ -17027,8 +17117,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 30,
@@ -17085,8 +17175,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 12,
@@ -17100,8 +17190,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 170,
   "prep_minutes": 15,
@@ -17144,8 +17234,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 170,
   "prep_minutes": 12,
@@ -17159,8 +17249,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 170,
   "prep_minutes": 12,
@@ -17879,8 +17969,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 10,
@@ -17908,8 +17998,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 30,
@@ -17953,8 +18043,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 25,
@@ -17983,8 +18073,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 204,
   "prep_minutes": 18,
@@ -17998,8 +18088,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 170,
   "prep_minutes": 20,
@@ -18028,8 +18118,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 20,
@@ -18043,8 +18133,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 170,
   "prep_minutes": 18,
@@ -18072,8 +18162,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 10,
@@ -18101,8 +18191,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 136,
   "prep_minutes": 12,
@@ -18144,8 +18234,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 170,
   "prep_minutes": 20,
@@ -18159,8 +18249,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 136,
   "prep_minutes": 25,
@@ -18216,8 +18306,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 170,
   "prep_minutes": 20,
@@ -18231,8 +18321,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 204,
   "prep_minutes": 18,
@@ -18296,7 +18386,7 @@
   "name": "Millet Khichdi",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 405,
   "prep_minutes": 20,
@@ -18308,7 +18398,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -18336,7 +18426,7 @@
   "name": "Millet Khichdi (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 405,
   "prep_minutes": 25,
@@ -18348,7 +18438,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -18448,7 +18538,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -18514,7 +18604,7 @@
   "name": "Grilled Chicken Bowl (Regular)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 338,
   "prep_minutes": 30,
@@ -18564,7 +18654,7 @@
   "name": "Fruit Custard",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -18578,7 +18668,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -18595,9 +18685,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 126,
   "prep_minutes": 15,
@@ -18609,7 +18699,7 @@
   "name": "Fruit Custard",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -18623,7 +18713,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -18638,7 +18728,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -18654,9 +18744,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 100,
   "prep_minutes": 30,
@@ -18668,7 +18758,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -18683,7 +18773,7 @@
   "name": "Fruit Custard (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -18697,7 +18787,7 @@
   "name": "Gulab Jamun (Special)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -18712,11 +18802,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 151,
   "prep_minutes": 15,
@@ -18728,11 +18818,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 151,
   "prep_minutes": 18,
@@ -18744,7 +18834,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -18758,7 +18848,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -18788,7 +18878,7 @@
   "name": "Fruit Custard (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -18802,7 +18892,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -18816,7 +18906,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -18831,7 +18921,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -18860,7 +18950,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -18874,7 +18964,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -18889,11 +18979,11 @@
   "name": "Chocolate Brownie (Combo)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 126,
   "prep_minutes": 30,
@@ -18905,7 +18995,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -18919,7 +19009,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -18977,7 +19067,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 471,
   "prep_minutes": 30,
   "rating": 4.7
@@ -19003,7 +19095,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 589,
   "prep_minutes": 20,
   "rating": 3.4
@@ -19043,7 +19137,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 706,
   "prep_minutes": 18,
   "rating": 3.5
@@ -19097,7 +19193,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 589,
   "prep_minutes": 15,
   "rating": 3.6
@@ -19193,7 +19291,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 706,
   "prep_minutes": 12,
   "rating": 4.1
@@ -19219,7 +19319,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 471,
   "prep_minutes": 15,
   "rating": 3.3
@@ -19259,7 +19361,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 706,
   "prep_minutes": 20,
   "rating": 3.5
@@ -19306,7 +19410,7 @@
   "name": "Millet Khichdi",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 270,
   "prep_minutes": 25,
@@ -19318,7 +19422,7 @@
   "name": "Quinoa Salad",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -19380,7 +19484,7 @@
   "name": "Quinoa Salad (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -19420,7 +19524,7 @@
   "name": "Quinoa Salad (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -19512,7 +19616,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -19538,7 +19642,7 @@
   "name": "Grilled Chicken Bowl (Large)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 338,
   "prep_minutes": 20,
@@ -19574,7 +19678,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -19656,7 +19760,7 @@
   "name": "Medu Vada",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 15,
@@ -19694,7 +19798,7 @@
   "name": "Idli Sambar (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 409,
   "prep_minutes": 12,
@@ -19742,7 +19846,7 @@
   "name": "Idli Sambar (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 25,
@@ -19778,7 +19882,7 @@
   "name": "Medu Vada (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 409,
   "prep_minutes": 18,
@@ -19790,7 +19894,7 @@
   "name": "Rava Upma (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "gluten",
    "tree_nut"
@@ -20616,8 +20720,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 18,
@@ -20645,8 +20749,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 15,
@@ -20660,8 +20764,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 30,
@@ -20675,8 +20779,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 171,
   "prep_minutes": 15,
@@ -20690,8 +20794,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 114,
   "prep_minutes": 12,
@@ -20705,8 +20809,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 10,
@@ -20734,8 +20838,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 25,
@@ -20749,8 +20853,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 30,
@@ -20764,8 +20868,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 18,
@@ -20808,8 +20912,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 25,
@@ -20823,8 +20927,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 171,
   "prep_minutes": 20,
@@ -20923,8 +21027,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 30,
@@ -20968,8 +21072,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 20,
@@ -21031,7 +21135,7 @@
   "name": "Quinoa Salad",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -21175,7 +21279,7 @@
   "name": "Millet Khichdi (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 405,
   "prep_minutes": 25,
@@ -21287,7 +21391,7 @@
   "name": "Quinoa Salad (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -21301,7 +21405,7 @@
   "name": "Fruit Custard",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -21315,7 +21419,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -21330,7 +21434,7 @@
   "name": "Fruit Custard",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -21374,7 +21478,7 @@
   "name": "Fruit Custard (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -21388,11 +21492,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 187,
   "prep_minutes": 15,
@@ -21404,7 +21508,7 @@
   "name": "Fruit Custard (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -21448,11 +21552,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 10,
@@ -21464,7 +21568,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -21479,7 +21583,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -21496,9 +21600,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 25,
@@ -21524,11 +21628,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 30,
@@ -21540,7 +21644,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -21555,7 +21659,7 @@
   "name": "Peanut Chikki (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -21611,7 +21715,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -21626,7 +21730,7 @@
   "name": "Fruit Custard (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -21655,7 +21759,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -21670,7 +21774,7 @@
   "name": "Rava Upma",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "gluten",
    "tree_nut"
@@ -21735,7 +21839,7 @@
   "name": "Idli Sambar",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 18,
@@ -21877,7 +21981,7 @@
   "name": "Idli Sambar (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 20,
@@ -21964,7 +22068,7 @@
   "name": "Medu Vada (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 30,
@@ -22126,7 +22230,7 @@
   "name": "Dal Makhani (Special)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -22154,7 +22258,7 @@
   "name": "Jeera Rice (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 343,
   "prep_minutes": 10,
@@ -22194,8 +22298,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 228,
   "prep_minutes": 30,
@@ -22219,7 +22323,7 @@
   "name": "Jeera Rice (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 286,
   "prep_minutes": 15,
@@ -22257,7 +22361,7 @@
   "name": "Dal Makhani (Special)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -22273,8 +22377,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 228,
   "prep_minutes": 12,
@@ -22326,7 +22430,7 @@
   "name": "Idli Sambar",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 343,
   "prep_minutes": 15,
@@ -22362,7 +22466,7 @@
   "name": "Rava Upma",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "gluten",
    "tree_nut"
@@ -22514,7 +22618,7 @@
   "name": "Medu Vada (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 286,
   "prep_minutes": 18,
@@ -22526,7 +22630,7 @@
   "name": "Idli Sambar (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 228,
   "prep_minutes": 12,
@@ -23364,8 +23468,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 10,
@@ -23408,8 +23512,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 18,
@@ -23423,8 +23527,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 18,
@@ -23452,8 +23556,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 20,
@@ -23510,8 +23614,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 30,
@@ -23540,8 +23644,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 171,
   "prep_minutes": 20,
@@ -23555,8 +23659,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 18,
@@ -23570,8 +23674,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 171,
   "prep_minutes": 25,
@@ -23613,8 +23717,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 20,
@@ -23628,8 +23732,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 114,
   "prep_minutes": 12,
@@ -23643,8 +23747,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 171,
   "prep_minutes": 30,
@@ -23687,8 +23791,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 15,
@@ -23852,7 +23956,7 @@
   "name": "Quinoa Salad (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -23878,7 +23982,7 @@
   "name": "Grilled Chicken Bowl (Combo)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 405,
   "prep_minutes": 25,
@@ -23918,7 +24022,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -24020,7 +24124,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -24141,7 +24245,7 @@
   "name": "Idli Sambar (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 409,
   "prep_minutes": 25,
@@ -24192,7 +24296,7 @@
   "name": "Medu Vada (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 30,
@@ -24330,7 +24434,7 @@
   "name": "Medu Vada (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 341,
   "prep_minutes": 12,
@@ -24411,7 +24515,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 18,
   "rating": 4.8
@@ -24451,7 +24557,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 30,
   "rating": 3.1
@@ -24491,7 +24599,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 10,
   "rating": 3.0
@@ -24517,7 +24627,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 18,
   "rating": 4.5
@@ -24627,7 +24739,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 20,
   "rating": 3.3
@@ -24667,7 +24781,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 10,
   "rating": 4.8
@@ -24694,8 +24810,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 409,
   "prep_minutes": 25,
@@ -24721,8 +24837,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 272,
   "prep_minutes": 12,
@@ -24762,7 +24878,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 20,
@@ -24802,7 +24918,7 @@
   "name": "Dal Makhani (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -24816,7 +24932,7 @@
   "name": "Jeera Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 341,
   "prep_minutes": 10,
@@ -24828,7 +24944,7 @@
   "name": "Jeera Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 341,
   "prep_minutes": 12,
@@ -24926,8 +25042,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 272,
   "prep_minutes": 25,
@@ -24983,8 +25099,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 341,
   "prep_minutes": 20,
@@ -25304,7 +25420,7 @@
   "name": "Lemon Rice (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -26074,8 +26190,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 25,
@@ -26118,8 +26234,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 114,
   "prep_minutes": 12,
@@ -26133,8 +26249,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 15,
@@ -26234,8 +26350,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 12,
@@ -26249,8 +26365,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 10,
@@ -26264,8 +26380,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 20,
@@ -26279,8 +26395,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 25,
@@ -26294,8 +26410,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 12,
@@ -26323,8 +26439,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 25,
@@ -26352,8 +26468,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 12,
@@ -26381,8 +26497,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 18,
@@ -26396,8 +26512,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 12,
@@ -26452,7 +26568,7 @@
   "name": "Dal Makhani",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -26522,8 +26638,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 277,
   "prep_minutes": 25,
@@ -26575,7 +26691,7 @@
   "name": "Jeera Rice (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 184,
   "prep_minutes": 10,
@@ -26589,8 +26705,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 277,
   "prep_minutes": 18,
@@ -26604,8 +26720,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 231,
   "prep_minutes": 12,
@@ -26695,7 +26811,7 @@
   "name": "Jeera Rice (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 231,
   "prep_minutes": 20,
@@ -26749,7 +26865,7 @@
   "name": "Jeera Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 231,
   "prep_minutes": 15,
@@ -26761,7 +26877,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -26776,7 +26892,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -26791,11 +26907,11 @@
   "name": "Chocolate Brownie",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 186,
   "prep_minutes": 30,
@@ -26807,7 +26923,7 @@
   "name": "Peanut Chikki",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -26821,7 +26937,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -26850,7 +26966,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -26864,7 +26980,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -26879,7 +26995,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -26894,7 +27010,7 @@
   "name": "Fruit Custard (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -26908,11 +27024,11 @@
   "name": "Chocolate Brownie (Combo)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 223,
   "prep_minutes": 25,
@@ -26924,7 +27040,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -26939,7 +27055,7 @@
   "name": "Fruit Custard (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -26953,7 +27069,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -26967,7 +27083,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -26996,7 +27112,7 @@
   "name": "Gulab Jamun (Special)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -27011,11 +27127,11 @@
   "name": "Chocolate Brownie (Combo)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 186,
   "prep_minutes": 25,
@@ -27027,7 +27143,7 @@
   "name": "Peanut Chikki (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -27041,11 +27157,11 @@
   "name": "Chocolate Brownie (Combo)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 148,
   "prep_minutes": 20,
@@ -27072,7 +27188,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -27087,11 +27203,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 223,
   "prep_minutes": 30,
@@ -27103,7 +27219,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -27117,7 +27233,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -27175,7 +27291,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 471,
   "prep_minutes": 25,
   "rating": 3.3
@@ -27257,7 +27375,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 706,
   "prep_minutes": 12,
   "rating": 3.9
@@ -27283,7 +27403,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 706,
   "prep_minutes": 12,
   "rating": 4.3
@@ -27323,7 +27445,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 589,
   "prep_minutes": 12,
   "rating": 4.1
@@ -27391,7 +27515,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 589,
   "prep_minutes": 18,
   "rating": 4.2
@@ -27530,8 +27656,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 341,
   "prep_minutes": 30,
@@ -27571,7 +27697,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 341,
   "prep_minutes": 15,
@@ -27585,8 +27711,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 341,
   "prep_minutes": 25,
@@ -27640,7 +27766,7 @@
   "name": "Jeera Rice (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 25,
@@ -27668,8 +27794,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 409,
   "prep_minutes": 12,
@@ -27785,7 +27911,7 @@
   "name": "Dal Makhani (Large)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -28040,7 +28166,7 @@
   "name": "Lemon Rice (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -28066,7 +28192,7 @@
   "name": "Lemon Rice (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -28847,7 +28973,7 @@
   "name": "Idli Sambar",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 409,
   "prep_minutes": 12,
@@ -28859,7 +28985,7 @@
   "name": "Lemon Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -29028,7 +29154,7 @@
   "name": "Lemon Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -29153,7 +29279,7 @@
   "name": "Quinoa Salad",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -29191,7 +29317,7 @@
   "name": "Quinoa Salad",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -29241,7 +29367,7 @@
   "name": "Quinoa Salad (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -29317,7 +29443,7 @@
   "name": "Quinoa Salad (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -29447,7 +29573,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -29473,7 +29599,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -29488,11 +29614,11 @@
   "name": "Chocolate Brownie",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 126,
   "prep_minutes": 20,
@@ -29504,7 +29630,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -29519,7 +29645,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -29534,7 +29660,7 @@
   "name": "Peanut Chikki",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -29562,7 +29688,7 @@
   "name": "Fruit Custard (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -29576,7 +29702,7 @@
   "name": "Gulab Jamun (Large)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -29591,7 +29717,7 @@
   "name": "Gulab Jamun (Regular)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -29606,7 +29732,7 @@
   "name": "Peanut Chikki (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -29634,11 +29760,11 @@
   "name": "Chocolate Brownie (Combo)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 100,
   "prep_minutes": 20,
@@ -29650,7 +29776,7 @@
   "name": "Gulab Jamun (Special)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -29665,7 +29791,7 @@
   "name": "Rasmalai (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -29680,7 +29806,7 @@
   "name": "Peanut Chikki (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -29696,9 +29822,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 126,
   "prep_minutes": 10,
@@ -29710,7 +29836,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -29725,7 +29851,7 @@
   "name": "Fruit Custard (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -29739,7 +29865,7 @@
   "name": "Fruit Custard (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -29755,9 +29881,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 100,
   "prep_minutes": 30,
@@ -29769,7 +29895,7 @@
   "name": "Rasmalai (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -29786,9 +29912,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 100,
   "prep_minutes": 15,
@@ -29800,7 +29926,7 @@
   "name": "Gulab Jamun (Large)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -29830,7 +29956,7 @@
   "name": "Peanut Chikki (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -29873,7 +29999,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 319,
   "prep_minutes": 20,
   "rating": 4.4
@@ -29885,7 +30013,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 399,
   "prep_minutes": 15,
   "rating": 3.0
@@ -29897,7 +30027,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 319,
   "prep_minutes": 20,
   "rating": 3.4
@@ -29993,7 +30125,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 319,
   "prep_minutes": 18,
   "rating": 4.8
@@ -30089,7 +30223,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 478,
   "prep_minutes": 25,
   "rating": 3.4
@@ -30101,7 +30237,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 478,
   "prep_minutes": 18,
   "rating": 3.4
@@ -30113,7 +30251,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 399,
   "prep_minutes": 30,
   "rating": 4.8
@@ -30206,7 +30346,7 @@
   "name": "Dal Makhani",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -30222,8 +30362,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 409,
   "prep_minutes": 20,
@@ -30275,7 +30415,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 10,
@@ -30331,8 +30471,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 409,
   "prep_minutes": 15,
@@ -30386,8 +30526,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 272,
   "prep_minutes": 20,
@@ -30533,7 +30673,7 @@
   "name": "Idli Sambar",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 272,
   "prep_minutes": 10,
@@ -30736,7 +30876,7 @@
   "name": "Rava Upma (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "gluten",
    "tree_nut"
@@ -31358,7 +31498,7 @@
  {
   "id": "D2286",
   "restaurant_id": "R092",
-  "name": "Egg Fried Rice (Combo)",
+  "name": "Egg Fried Rice (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
   "spice_level": 3,
@@ -31585,8 +31725,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 115,
   "prep_minutes": 18,
@@ -31600,8 +31740,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 138,
   "prep_minutes": 25,
@@ -31630,8 +31770,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 92,
   "prep_minutes": 12,
@@ -31645,8 +31785,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 12,
@@ -31689,8 +31829,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 138,
   "prep_minutes": 15,
@@ -31704,8 +31844,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 138,
   "prep_minutes": 20,
@@ -31761,8 +31901,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 115,
   "prep_minutes": 12,
@@ -31776,8 +31916,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 115,
   "prep_minutes": 12,
@@ -31820,8 +31960,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 115,
   "prep_minutes": 10,
@@ -31835,8 +31975,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 10,
@@ -31878,8 +32018,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 138,
   "prep_minutes": 12,
@@ -31922,8 +32062,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 20,
@@ -31937,8 +32077,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 25,
@@ -31962,7 +32102,7 @@
   "name": "Millet Khichdi",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 403,
   "prep_minutes": 30,
@@ -32036,7 +32176,7 @@
   "name": "Quinoa Salad (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -32090,7 +32230,7 @@
   "name": "Grilled Chicken Bowl (Combo)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 483,
   "prep_minutes": 15,
@@ -32152,7 +32292,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -32166,7 +32306,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -32192,7 +32332,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -32266,7 +32406,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -32297,9 +32437,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 187,
   "prep_minutes": 20,
@@ -32311,7 +32451,7 @@
   "name": "Fruit Custard",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -32354,7 +32494,7 @@
   "name": "Peanut Chikki (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -32368,11 +32508,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 30,
@@ -32384,7 +32524,7 @@
   "name": "Fruit Custard (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -32415,9 +32555,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 15,
@@ -32429,7 +32569,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -32444,7 +32584,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -32458,7 +32598,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -32472,7 +32612,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -32486,7 +32626,7 @@
   "name": "Rasmalai (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -32503,9 +32643,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 124,
   "prep_minutes": 30,
@@ -32517,7 +32657,7 @@
   "name": "Rasmalai (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -32532,7 +32672,7 @@
   "name": "Gulab Jamun (Large)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -32562,7 +32702,7 @@
   "name": "Gulab Jamun (Special)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -32577,7 +32717,7 @@
   "name": "Fruit Custard (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -32591,11 +32731,11 @@
   "name": "Chocolate Brownie (Combo)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 18,
@@ -32607,7 +32747,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -32621,7 +32761,7 @@
   "name": "Gulab Jamun (Large)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -32735,7 +32875,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 20,
   "rating": 3.5
@@ -32775,7 +32917,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 30,
   "rating": 3.6
@@ -32787,7 +32931,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 20,
   "rating": 3.5
@@ -32841,7 +32987,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 12,
   "rating": 3.4
@@ -32951,7 +33099,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 12,
   "rating": 3.6
@@ -32992,8 +33142,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 343,
   "prep_minutes": 15,
@@ -33049,8 +33199,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 286,
   "prep_minutes": 25,
@@ -33106,8 +33256,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 228,
   "prep_minutes": 25,
@@ -33187,7 +33337,7 @@
   "name": "Jeera Rice (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 286,
   "prep_minutes": 12,
@@ -33201,8 +33351,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 228,
   "prep_minutes": 20,
@@ -33348,7 +33498,7 @@
   "name": "Lemon Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -33426,7 +33576,7 @@
   "name": "Idli Sambar (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 231,
   "prep_minutes": 10,
@@ -33605,7 +33755,7 @@
   "name": "Medu Vada (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 184,
   "prep_minutes": 15,
@@ -33617,7 +33767,7 @@
   "name": "Idli Sambar (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 184,
   "prep_minutes": 30,
@@ -33740,7 +33890,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 471,
   "prep_minutes": 18,
   "rating": 4.2
@@ -33752,7 +33904,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 471,
   "prep_minutes": 12,
   "rating": 4.7
@@ -33792,7 +33946,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 471,
   "prep_minutes": 12,
   "rating": 4.4
@@ -33818,7 +33974,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 589,
   "prep_minutes": 15,
   "rating": 4.3
@@ -33956,7 +34114,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 706,
   "prep_minutes": 30,
   "rating": 3.7
@@ -33968,7 +34128,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 471,
   "prep_minutes": 25,
   "rating": 3.9
@@ -34347,8 +34509,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 115,
   "prep_minutes": 20,
@@ -34362,8 +34524,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 20,
@@ -34392,8 +34554,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 138,
   "prep_minutes": 25,
@@ -34435,8 +34597,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 115,
   "prep_minutes": 10,
@@ -34465,8 +34627,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 138,
   "prep_minutes": 12,
@@ -34509,8 +34671,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 115,
   "prep_minutes": 12,
@@ -34524,8 +34686,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 15,
@@ -34553,8 +34715,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 12,
@@ -34582,8 +34744,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 115,
   "prep_minutes": 20,
@@ -34611,8 +34773,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 115,
   "prep_minutes": 25,
@@ -34626,8 +34788,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 138,
   "prep_minutes": 30,
@@ -34641,8 +34803,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 138,
   "prep_minutes": 25,
@@ -34733,7 +34895,7 @@
   "name": "Millet Khichdi",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 327,
   "prep_minutes": 18,
@@ -34745,7 +34907,7 @@
   "name": "Millet Khichdi (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 327,
   "prep_minutes": 30,
@@ -34825,7 +34987,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -34839,7 +35001,7 @@
   "name": "Quinoa Salad (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -34865,7 +35027,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -34879,7 +35041,7 @@
   "name": "Millet Khichdi (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 218,
   "prep_minutes": 30,
@@ -34891,7 +35053,7 @@
   "name": "Grilled Chicken Bowl (Large)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 327,
   "prep_minutes": 30,
@@ -34903,7 +35065,7 @@
   "name": "Grilled Chicken Bowl (Large)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 327,
   "prep_minutes": 30,
@@ -34989,7 +35151,7 @@
   "name": "Millet Khichdi (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 327,
   "prep_minutes": 12,
@@ -35001,11 +35163,11 @@
   "name": "Chocolate Brownie",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 223,
   "prep_minutes": 15,
@@ -35017,7 +35179,7 @@
   "name": "Peanut Chikki",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -35031,7 +35193,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -35046,7 +35208,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -35076,7 +35238,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -35091,7 +35253,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -35105,11 +35267,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 148,
   "prep_minutes": 10,
@@ -35121,11 +35283,11 @@
   "name": "Chocolate Brownie (Combo)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 223,
   "prep_minutes": 10,
@@ -35152,7 +35314,7 @@
   "name": "Fruit Custard (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -35166,7 +35328,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -35209,7 +35371,7 @@
   "name": "Fruit Custard (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -35238,7 +35400,7 @@
   "name": "Rasmalai (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -35253,11 +35415,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 223,
   "prep_minutes": 30,
@@ -35269,7 +35431,7 @@
   "name": "Fruit Custard (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -35283,7 +35445,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -35297,11 +35459,11 @@
   "name": "Chocolate Brownie (Large)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 186,
   "prep_minutes": 18,
@@ -35313,7 +35475,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -35327,7 +35489,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -35357,7 +35519,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -35457,7 +35619,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 10,
   "rating": 3.6
@@ -35469,7 +35633,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 12,
   "rating": 4.4
@@ -35523,7 +35689,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 30,
   "rating": 4.2
@@ -35535,7 +35703,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 2,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 18,
   "rating": 3.3
@@ -35673,7 +35843,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 20,
   "rating": 3.1
@@ -35685,7 +35857,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 10,
   "rating": 4.5
@@ -35738,8 +35912,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 343,
   "prep_minutes": 12,
@@ -35753,8 +35927,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 343,
   "prep_minutes": 20,
@@ -35766,7 +35940,7 @@
   "name": "Dal Makhani",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -35942,8 +36116,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 228,
   "prep_minutes": 18,
@@ -35955,7 +36129,7 @@
   "name": "Jeera Rice (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 228,
   "prep_minutes": 30,
@@ -36009,7 +36183,7 @@
   "name": "Jeera Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 228,
   "prep_minutes": 12,
@@ -36023,8 +36197,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 286,
   "prep_minutes": 10,
@@ -36088,7 +36262,7 @@
   "name": "Quinoa Salad",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -36114,7 +36288,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -36278,7 +36452,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -36330,7 +36504,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -37092,8 +37266,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 138,
   "prep_minutes": 20,
@@ -37136,8 +37310,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 115,
   "prep_minutes": 15,
@@ -37151,8 +37325,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 115,
   "prep_minutes": 20,
@@ -37180,8 +37354,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 115,
   "prep_minutes": 10,
@@ -37195,8 +37369,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 20,
@@ -37210,8 +37384,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 138,
   "prep_minutes": 18,
@@ -37225,8 +37399,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 92,
   "prep_minutes": 15,
@@ -37270,8 +37444,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 25,
@@ -37299,8 +37473,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 138,
   "prep_minutes": 25,
@@ -37329,8 +37503,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 92,
   "prep_minutes": 10,
@@ -37386,8 +37560,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 92,
   "prep_minutes": 18,
@@ -37415,8 +37589,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 92,
   "prep_minutes": 18,
@@ -37518,7 +37692,7 @@
   "name": "Quinoa Salad (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -37544,7 +37718,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -37572,7 +37746,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -37586,7 +37760,7 @@
   "name": "Grilled Chicken Bowl (Combo)",
   "veg_type": "nonveg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 270,
   "prep_minutes": 20,
@@ -37624,7 +37798,7 @@
   "name": "Millet Khichdi (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 405,
   "prep_minutes": 10,
@@ -37672,7 +37846,7 @@
   "name": "Quinoa Salad (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -37750,7 +37924,7 @@
   "name": "Millet Khichdi (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 338,
   "prep_minutes": 18,
@@ -37762,11 +37936,11 @@
   "name": "Chocolate Brownie",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 151,
   "prep_minutes": 25,
@@ -37778,7 +37952,7 @@
   "name": "Rasmalai",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -37793,7 +37967,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -37808,7 +37982,7 @@
   "name": "Peanut Chikki",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -37822,7 +37996,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -37851,7 +38025,7 @@
   "name": "Rasmalai (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -37866,11 +38040,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 151,
   "prep_minutes": 30,
@@ -37882,7 +38056,7 @@
   "name": "Fruit Custard (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -37926,7 +38100,7 @@
   "name": "Gulab Jamun (Special)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -37941,7 +38115,7 @@
   "name": "Peanut Chikki (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -37955,7 +38129,7 @@
   "name": "Fruit Custard (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -37971,9 +38145,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 126,
   "prep_minutes": 12,
@@ -37999,7 +38173,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -38015,9 +38189,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 100,
   "prep_minutes": 15,
@@ -38029,7 +38203,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -38043,7 +38217,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -38060,9 +38234,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 100,
   "prep_minutes": 18,
@@ -38074,7 +38248,7 @@
   "name": "Rasmalai (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -38089,7 +38263,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -38104,7 +38278,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -38118,7 +38292,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -38218,7 +38392,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 10,
   "rating": 4.6
@@ -38244,7 +38420,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 25,
   "rating": 4.1
@@ -38326,7 +38504,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 4,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 592,
   "prep_minutes": 25,
   "rating": 4.1
@@ -38338,7 +38518,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 395,
   "prep_minutes": 25,
   "rating": 3.8
@@ -38434,7 +38616,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 20,
   "rating": 4.1
@@ -38460,7 +38644,9 @@
   "veg_type": "nonveg",
   "jain_friendly": false,
   "spice_level": 3,
-  "allergens": [],
+  "allergens": [
+   "fish"
+  ],
   "price": 494,
   "prep_minutes": 15,
   "rating": 4.7
@@ -38473,8 +38659,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 286,
   "prep_minutes": 25,
@@ -38500,7 +38686,7 @@
   "name": "Dal Makhani",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -38540,7 +38726,7 @@
   "name": "Jeera Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 343,
   "prep_minutes": 30,
@@ -38568,8 +38754,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 286,
   "prep_minutes": 30,
@@ -38597,8 +38783,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 228,
   "prep_minutes": 18,
@@ -38640,8 +38826,8 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 343,
   "prep_minutes": 25,
@@ -38723,7 +38909,7 @@
   "name": "Jeera Rice (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 286,
   "prep_minutes": 25,
@@ -38747,7 +38933,7 @@
   "name": "Jeera Rice (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 343,
   "prep_minutes": 20,
@@ -38773,7 +38959,7 @@
   "name": "Jeera Rice (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 343,
   "prep_minutes": 20,
@@ -38878,7 +39064,7 @@
   "name": "Lemon Rice",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -39014,7 +39200,7 @@
   "name": "Rava Upma (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "gluten",
    "tree_nut"
@@ -39849,8 +40035,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 10,
@@ -39878,8 +40064,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 18,
@@ -39893,8 +40079,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 30,
@@ -39937,8 +40123,8 @@
   "jain_friendly": false,
   "spice_level": 4,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 15,
@@ -39952,8 +40138,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 10,
@@ -39967,8 +40153,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 12,
@@ -39997,8 +40183,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 12,
@@ -40083,8 +40269,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 171,
   "prep_minutes": 12,
@@ -40112,8 +40298,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 171,
   "prep_minutes": 18,
@@ -40127,8 +40313,8 @@
   "jain_friendly": false,
   "spice_level": 3,
   "allergens": [
-   "peanut",
-   "gluten"
+   "gluten",
+   "peanut"
   ],
   "price": 143,
   "prep_minutes": 20,
@@ -40157,8 +40343,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "egg"
+   "egg",
+   "gluten"
   ],
   "price": 143,
   "prep_minutes": 25,
@@ -40172,8 +40358,8 @@
   "jain_friendly": false,
   "spice_level": 2,
   "allergens": [
-   "gluten",
-   "dairy"
+   "dairy",
+   "gluten"
   ],
   "price": 114,
   "prep_minutes": 15,
@@ -40275,7 +40461,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -40339,7 +40525,7 @@
   "name": "Quinoa Salad (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -40365,7 +40551,7 @@
   "name": "Millet Khichdi (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [],
   "price": 270,
   "prep_minutes": 18,
@@ -40377,7 +40563,7 @@
   "name": "Quinoa Salad (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -40391,7 +40577,7 @@
   "name": "Quinoa Salad (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "tree_nut"
   ],
@@ -40521,9 +40707,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 187,
   "prep_minutes": 18,
@@ -40535,7 +40721,7 @@
   "name": "Gulab Jamun",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -40552,9 +40738,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 124,
   "prep_minutes": 10,
@@ -40598,9 +40784,9 @@
   "jain_friendly": false,
   "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 187,
   "prep_minutes": 20,
@@ -40612,7 +40798,7 @@
   "name": "Peanut Chikki (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -40641,7 +40827,7 @@
   "name": "Fruit Custard (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -40655,7 +40841,7 @@
   "name": "Peanut Chikki (Regular)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -40669,7 +40855,7 @@
   "name": "Rasmalai (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -40684,7 +40870,7 @@
   "name": "Fruit Custard (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -40713,7 +40899,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -40728,7 +40914,7 @@
   "name": "Peanut Chikki (Special)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -40742,7 +40928,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"
@@ -40757,11 +40943,11 @@
   "name": "Chocolate Brownie (Special)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 15,
@@ -40773,7 +40959,7 @@
   "name": "Fruit Custard (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -40787,7 +40973,7 @@
   "name": "Fruit Custard (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy"
   ],
@@ -40801,7 +40987,7 @@
   "name": "Peanut Chikki (Combo)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "peanut"
   ],
@@ -40815,11 +41001,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 156,
   "prep_minutes": 15,
@@ -40831,7 +41017,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -40846,11 +41032,11 @@
   "name": "Chocolate Brownie (Regular)",
   "veg_type": "egg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
+   "dairy",
    "egg",
-   "gluten",
-   "dairy"
+   "gluten"
   ],
   "price": 187,
   "prep_minutes": 30,
@@ -40862,7 +41048,7 @@
   "name": "Gulab Jamun (Combo)",
   "veg_type": "veg",
   "jain_friendly": false,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "gluten"
@@ -40877,7 +41063,7 @@
   "name": "Rasmalai (Large)",
   "veg_type": "veg",
   "jain_friendly": true,
-  "spice_level": 0,
+  "spice_level": 1,
   "allergens": [
    "dairy",
    "tree_nut"

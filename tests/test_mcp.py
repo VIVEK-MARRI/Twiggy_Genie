@@ -299,7 +299,9 @@ async def test_order_limit_is_hard(mcp_user):
 # --- diet and allergies --------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("allergen", ["dairy", "egg", "gluten", "peanut", "shellfish", "soy", "tree_nut"])
+@pytest.mark.parametrize(
+    "allergen", ["dairy", "egg", "fish", "gluten", "peanut", "shellfish", "soy", "tree_nut"]
+)
 async def test_every_dish_with_the_allergen_is_refused(mcp_user, allergen):
     user = await mcp_user(allergens=[allergen], city="Mumbai")
     error = await user.refused("add_to_cart", dish_id=dish("Mumbai", allergen=allergen)["id"])
@@ -324,11 +326,11 @@ async def test_diet_is_never_broken(mcp_user, diet, blocked):
     assert error["code"] == "DISH_BLOCKED"
 
 
-async def test_fish_is_caught_although_the_dataset_never_labels_it(mcp_user):
+async def test_fish_is_labeled_and_refused(mcp_user):
     user = await mcp_user(allergens=["fish"], city="Mumbai")
-    assert (await user.refused("add_to_cart", dish_id=dish("Mumbai", name="Fish Fry")["id"]))["reasons"] == [
-        "contains fish"
-    ]
+    fish_fry = dish("Mumbai", name="Fish Fry")
+    assert "fish" in fish_fry["allergens"]
+    assert (await user.refused("add_to_cart", dish_id=fish_fry["id"]))["reasons"] == ["contains fish"]
 
 
 async def test_loose_words_become_dataset_allergens(mcp_user):

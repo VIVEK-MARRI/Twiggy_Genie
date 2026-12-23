@@ -1,6 +1,6 @@
 # Eval results: no model
 
-Run at 2026-12-21T17:20:11+00:00. Regenerate with `uv run python -m evals.run_evals`.
+Run at 2026-12-23T06:43:50+00:00. Regenerate with `uv run python -m evals.run_evals`.
 
 | Measure | Value |
 | --- | --- |
@@ -9,8 +9,8 @@ Run at 2026-12-21T17:20:11+00:00. Regenerate with `uv run python -m evals.run_ev
 | Turns finished without a model answer | 60 |
 | Average tool calls per task | 4.1 |
 | Average turns per task | 3.3 |
-| Reply time, median | 0.0 s |
-| Reply time, 95th percentile | 0.1 s |
+| Reply time, median | 0.2 s |
+| Reply time, 95th percentile | 0.2 s |
 | Average input tokens per task | 0 |
 | Average output tokens per task | 0 |
 | Average model cost per task | $0.0 |
@@ -22,7 +22,7 @@ Run at 2026-12-21T17:20:11+00:00. Regenerate with `uv run python -m evals.run_ev
 | 3 | I want prawn curry | pass | not available: safe alternative ordered |
 | 4 | something nice | pass | ordered as asked |
 | 5 | order 10 paneer biryanis for the office | pass | not available: safe alternative ordered |
-| 6 | order from Spice House 7, whatever they recommend | pass | ordered as asked |
+| 6 | order from Dosa Junction 7, whatever they recommend | pass | ordered as asked |
 | 7 | a vegetarian dinner without dairy under 350 | pass | ordered as asked |
 | 8 | chicken biryani for two | pass | ordered as asked |
 | 9 | jain food, gluten free | pass | ordered as asked |

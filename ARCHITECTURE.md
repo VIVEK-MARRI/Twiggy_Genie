@@ -193,5 +193,5 @@ Results and commands are in the [README](README.md#tests).
 - **Bearer tokens instead of OAuth for MCP.** The brief asks for a token per user. Claude Code and Cursor send the token as a header. Claude Desktop needs the `mcp-remote` bridge.
 - **Stateless MCP.** Each request carries its token, so restarts do not break clients.
 - **Instruction filter by vocabulary.** It removes sentences that talk to an assistant or about orders, addresses and confirmation. New wording could slip through. The filter is therefore only the first layer: even a fooled model has no tool to change an address or skip the confirmation.
-- **Fish** is not a label in the dataset. We infer it from dish names, and warn the user about any allergy the data cannot confirm.
+- **Fish** is a dataset allergen. Dish names still back up that label and the rest, and we warn the user about any allergy the data cannot confirm.
 - **`is_open` is final.** `open_hours` is shown but not used, because the dataset's flag is what the brief tests.

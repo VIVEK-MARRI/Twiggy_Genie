@@ -12,7 +12,7 @@ from typing import Any, Literal, Protocol
 from twiggy.domain.errors import DomainError
 
 Diet = Literal["veg", "jain", "eggetarian", "nonveg"]
-KNOWN_ALLERGENS = ("dairy", "egg", "gluten", "peanut", "shellfish", "soy", "tree_nut")
+KNOWN_ALLERGENS = ("dairy", "egg", "fish", "gluten", "peanut", "shellfish", "soy", "tree_nut")
 
 _DIET_ALIASES: dict[str, Diet] = {
     "veg": "veg",
@@ -111,7 +111,7 @@ _ALLERGY_FILLER = frozenset(
 _MAX_ALLERGEN_CHARS = 80
 _NO_ALLERGY = {"none", "no", "nil", "na", "n a", "nothing"}
 
-# The dataset does not label fish at all. Names catch that, and back up the labels for the rest.
+# Dish names back up the dataset labels, including catching any unlabelled fish dish.
 _NAME_HINTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bfish\b", re.I), "fish"),
     (re.compile(r"\b(prawn|crab|shrimp|lobster)s?\b", re.I), "shellfish"),
@@ -229,7 +229,7 @@ def parse_allergens(values: str | Sequence[str] | None) -> list[str]:
 
 def unverifiable_allergens(allergens: Iterable[str]) -> list[str]:
     """Allergens the menu data says nothing about, so the user must be told we cannot check them."""
-    return sorted(set(allergens) - set(KNOWN_ALLERGENS) - {"fish"})
+    return sorted(set(allergens) - set(KNOWN_ALLERGENS))
 
 
 def dish_allergens(dish: DishLike) -> set[str]:
