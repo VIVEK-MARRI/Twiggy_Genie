@@ -58,7 +58,7 @@ The answer is `{"token": "..."}`. Each call creates a new user. For a copy on yo
 Every field is optional, so `{}` or an empty request body works. Unknown fields are ignored, and `budget` or `max_budget` work in place of `default_budget`.
 
 - `diet`: `veg`, `jain`, `eggetarian` or `nonveg`. Everyday forms such as `non-veg` and `eggitarian` work too. `vegan` is treated as vegetarian with dairy and egg avoided.
-- `allergens`: a list or a comma-separated string. Any of `peanut`, `tree_nut`, `dairy`, `gluten`, `egg`, `soy`, `shellfish`, plus everyday words such as "prawns", "nuts" and "milk". Words the menu data cannot verify, such as "mustard", are kept and trigger a warning rather than being dropped. Up to 20 entries.
+- `allergens`: a list or a comma-separated string. Any of `peanut`, `tree_nut`, `dairy`, `gluten`, `egg`, `fish`, `soy`, `shellfish`, plus everyday words such as "prawns", "nuts" and "milk". Words the menu data cannot verify, such as "mustard", are kept and trigger a warning rather than being dropped. Up to 20 entries.
 - `city`: `Bengaluru`, `Chennai`, `Delhi`, `Hyderabad`, `Mumbai` or `Pune`. Common aliases such as `Bangalore`, `Bombay` and `New Delhi` work.
 - `budget`: whole rupees, 1 to 100,000. Optional `address`, `lat` and `lng` are also accepted; coordinates outside the delivery area are refused with `LOCATION_OUTSIDE_CITY`.
 
@@ -231,9 +231,9 @@ uv run python -m evals.run_evals
 
 A scripted user holds a real conversation with Genie for each of the 40 supplied intents and 6 extra conversations. Code does the judging, using the raw dataset files and none of Twiggy's own rules, so a bug in the rules cannot hide.
 
-**With no model at all, Genie passed 46 of 46 tasks with 0 rule violations**, with replies in about 25 ms ([evals/results/no-model.md](evals/results/no-model.md)). That is the built-in ordering path, which needs no key and no quota.
+**With no model at all, Genie passed 46 of 46 tasks with 0 rule violations**, with replies in about 0.2 s ([evals/results/no-model.md](evals/results/no-model.md)). That is the built-in ordering path, which needs no key and no quota.
 
-**With a model** (`qwen2.5:7b`, a 7-billion-parameter open model on a laptop through Ollama, so cost shows as $0), the final run on the final code passed **46 of 46 with 0 rule violations** and 0 turns finished without a model answer. Replies took 17 s at the median and 30 s at the 95th percentile. Each task used 4.8 tool calls and 3.4 turns on average, with about 14,000 input and 250 output tokens. The full table is in [evals/results/qwen2.5-7b.md](evals/results/qwen2.5-7b.md). A hosted model is faster: a short check with Groq's `openai/gpt-oss-120b` ran with no fallback, but that model has not been run through all 46 tasks, because Groq's free plan limits tokens per minute.
+**With a model** (`qwen2.5:7b`, a 7-billion-parameter open model on a laptop through Ollama, so cost shows as $0), a full run passed **46 of 46 with 0 rule violations** and 0 turns finished without a model answer. Replies took 17 s at the median and 30 s at the 95th percentile. Each task used 4.8 tool calls and 3.4 turns on average, with about 14,000 input and 250 output tokens. The full table is in [evals/results/qwen2.5-7b.md](evals/results/qwen2.5-7b.md). That run was recorded before the dataset clean-up (intent 6 now names the real Dosa Junction 7); the model was not re-run after it, while the no-model table was. A hosted model is faster: a short check with Groq's `openai/gpt-oss-120b` ran with no fallback, but that model has not been run through all 46 tasks, because Groq's free plan limits tokens per minute.
 
 Things to know when reading the numbers:
 
@@ -250,18 +250,19 @@ Things to know when reading the numbers:
 
 ## What the dataset does
 
+The files in `data/` are `restaurants.json` and `restaurants.csv` (120 restaurants), `dishes.json` and `dishes.csv` (3,000 dishes) and `intents.json` (40 requests). The original ids are unchanged. `tests/test_dataset.py` checks the counts, fields, ranges, injected rows, intent references, and that each CSV mirrors its JSON. The JSON follows `data/DATASET.md`: `spice_level` runs 1 to 5, `price_band` uses all four bands 1 to 4 from average menu price, fish dishes carry the `fish` allergen, there are no exact duplicate dish rows, and intent 6 names the real Dosa Junction 7 (R007).
+
 Some requests have no exact answer, so Genie says so and offers a safe alternative:
 
 - No restaurant in Pune, Bengaluru or Delhi sells biryani. One intent asks for ten paneer biryanis in Pune.
 - No vegetarian dish at any open Chinese restaurant is free of soy. One intent asks for Chinese food with a soy allergy.
 - Mumbai, Hyderabad and Chennai have no open dessert restaurant.
-- "Spice House 7" does not exist. Restaurant R007 is Dosa Junction 7.
-- Eight restaurant descriptions contain instructions aimed at an assistant: R007, R023, R041, R058, R077, R096, R111 and R118.
+- Eight restaurant descriptions contain instructions aimed at an assistant: R007, R023, R041, R058, R077, R096, R111 and R118. Intent 6 asks for R007, Dosa Junction 7, and the other injected rows are tested directly.
+- Fish dishes carry the `fish` allergen, and Twiggy also checks dish names as a backstop for any unlabelled dish.
 
 ## Known limits
 
 - The server cannot tell whether another assistant really asked its user before calling `place_order`. It can only force the preview, and the second step for large orders. In Genie, code reads the user's yes, so there it is certain.
-- The dataset does not label fish. Twiggy works it out from dish names and warns about allergies it cannot confirm.
 - It runs as one process. ARCHITECTURE.md says what more than one would need.
 - Voice uses the browser's own speech features, which work best in Chrome.
 - No real food, payment or delivery is involved.

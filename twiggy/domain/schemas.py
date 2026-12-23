@@ -40,7 +40,7 @@ class DishInfo(BaseModel):
     price: int = Field(description="Rupees")
     veg_type: str
     jain_friendly: bool
-    spice_level: int = Field(description="0 (none) to 5 (very hot)")
+    spice_level: int = Field(description="1 (mild) to 5 (very hot)")
     allergens: list[str]
     rating: float
     prep_minutes: int

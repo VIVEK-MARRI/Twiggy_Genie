@@ -139,7 +139,8 @@ def write(results: list[tuple[Json, list[Turn], Verdict]], out: Path) -> Json:
     ]
     out.mkdir(exist_ok=True)
     (out / f"{name}.json").write_text(
-        json.dumps({"summary": summary, "cases": cases}, ensure_ascii=False, indent=1) + "\n"
+        json.dumps({"summary": summary, "cases": cases}, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8",
     )
     lines = [
         f"# Eval results: {summary['model']}",
@@ -167,7 +168,7 @@ def write(results: list[tuple[Json, list[Turn], Verdict]], out: Path) -> Json:
         ),
         "",
     ]
-    (out / f"{name}.md").write_text("\n".join(lines))
+    (out / f"{name}.md").write_text("\n".join(lines), encoding="utf-8")
     return summary
 
 

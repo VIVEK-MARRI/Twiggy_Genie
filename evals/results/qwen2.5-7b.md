@@ -2,6 +2,8 @@
 
 Run at 2026-12-21T18:58:27+00:00. Regenerate with `uv run python -m evals.run_evals`.
 
+Recorded before the dataset clean-up; intent 6 now asks for Dosa Junction 7 instead of the non-existent Spice House 7.
+
 | Measure | Value |
 | --- | --- |
 | Task success | 46 of 46 |

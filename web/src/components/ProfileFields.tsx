@@ -7,7 +7,7 @@ export const DIETS: { value: Diet; label: string; food: string }[] = [
   { value: "eggetarian", label: "vegetarian and egg", food: "vegetarian and egg" },
   { value: "nonveg", label: "everything", food: "any kind of" },
 ];
-export const ALLERGENS = ["peanut", "tree_nut", "dairy", "gluten", "egg", "soy", "shellfish"];
+export const ALLERGENS = ["peanut", "tree_nut", "dairy", "gluten", "egg", "fish", "soy", "shellfish"];
 
 export const plain = (allergen: string) => allergen.replaceAll("_", " ");
 
