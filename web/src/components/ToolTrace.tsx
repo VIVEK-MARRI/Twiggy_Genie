@@ -18,8 +18,8 @@ export function ToolTrace({ tools }: { tools: ToolCall[] }) {
             {open === tool.id && (
               <div className="trace-detail">
                 <p>
-                  Tool <code>{tool.name}</code>, called by {tool.by === "code" ? "the app" : "the model"}
-                  {tool.ms !== undefined && `, ${tool.ms} ms`}
+                  Tool <code>{tool.name}</code>, run by {tool.by === "code" ? "the app" : "the model"}
+                  {tool.ms !== undefined && ` in ${tool.ms} ms`}
                 </p>
                 <pre>{JSON.stringify({ arguments: tool.arguments, result: tool.result ?? tool.error }, null, 2)}</pre>
               </div>

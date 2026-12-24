@@ -25,6 +25,7 @@ export function LandingPage({ problem }: { problem: string }) {
           </p>
         )}
         <Hero />
+        <Ticker />
         <HowItWorks />
         <Safety />
         <MoreWays />
@@ -32,18 +33,19 @@ export function LandingPage({ problem }: { problem: string }) {
       </main>
       <footer className="close">
         <div className="wrap">
-          <h2>What do you feel like eating?</h2>
+          <p className="kicker">Ready when you are</p>
+          <h2>Say it. Genie orders it.</h2>
           <div className="close-actions">
-            <Link className="button button-light" to="/start">
+            <Link className="button" to="/start">
               Start ordering
             </Link>
-            <Link className="button button-line" to="/signup">
+            <Link className="button button-paper" to="/signup">
               Create an account
             </Link>
           </div>
           <div className="foot">
             <Wordmark />
-            <p>A demo with made-up restaurants. No real food is ordered and nothing is charged.</p>
+            <p>A demo with made-up restaurants and a synthetic menu. No real food is ordered and nothing is charged.</p>
             <nav aria-label="Footer">
               <a href="#order">How it works</a>
               <a href="#safety">Food safety</a>
@@ -73,7 +75,7 @@ function Header() {
         <nav aria-label="Main">
           <a href="#order">How it works</a>
           <a href="#safety">Food safety</a>
-          <a href="#ways">Group and voice</a>
+          <a href="#ways">Group &amp; voice</a>
           <a href="#assistants">AI assistants</a>
         </nav>
         <div className="top-actions">
@@ -89,7 +91,12 @@ function Header() {
   );
 }
 
-const EXAMPLES = ["Something light in 30 minutes", "Do masala dosa bhej do", "Paneer, but not too spicy"];
+const EXAMPLES = [
+  "Something light in 30 minutes",
+  "Jain dinner under ₹400",
+  "Do masala dosa bhej do",
+  "Paneer, but not too spicy",
+];
 
 function Hero() {
   const navigate = useNavigate();
@@ -102,35 +109,47 @@ function Hero() {
     <section className="hero">
       <div className="wrap">
         <div className="hero-text">
-          <h1>Order food from any AI assistant.</h1>
+          <h1>
+            Great Indian food,{" "}
+            <span className="hero-line">
+              ordered by <span className="hero-accent">AI.</span>
+            </span>
+          </h1>
           <p className="lead">
-            Tell Genie what you’re craving. It searches menus across six Indian cities, respects your diet and allergies, and places the order when you say yes.
+            Tell Genie what you’re craving — a dish, a mood, a budget, even a deadline. It searches menus across six Indian cities, leaves out
+            anything that clashes with your diet or allergies, shows you the full bill, and places the order only when you say yes.
           </p>
           <form className="ask" onSubmit={submit}>
-            <input name="say" aria-label="What do you feel like eating?" placeholder="Masala dosa for two" maxLength={300} autoComplete="off" />
+            <input name="say" aria-label="What do you feel like eating?" placeholder="Masala dosa for two, no peanuts…" maxLength={300} autoComplete="off" />
             <button className="button">Start ordering</button>
           </form>
-          <ul className="examples" aria-label="Examples to try">
-            {EXAMPLES.map((text) => (
-              <li key={text}>
-                <button type="button" onClick={() => start(text)}>
-                  {text}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <div className="examples-row">
+            <span className="examples-label">Try</span>
+            <ul className="examples" aria-label="Examples to try">
+              {EXAMPLES.map((text) => (
+                <li key={text}>
+                  <button type="button" onClick={() => start(text)}>
+                    {text}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="hero-note">A demo with made-up restaurants and a synthetic menu. Nothing is ordered or charged.</p>
         </div>
-        <HeroDemo />
+        <div className="hero-demo">
+          <HeroDemo />
+        </div>
       </div>
     </section>
   );
 }
 
 const STEPS = [
-  { title: "You ask in your own words", text: "Type or speak, in English or Hinglish. A dish, a mood, a budget or a time limit is enough to start." },
-  { title: "Genie searches in the open", text: "Each search, menu and cart change shows up as a line in the chat. Open one to see exactly what was called." },
-  { title: "You check the full bill", text: "The dishes, total, address and arrival time come first. If the cart changes, Genie shows you the new bill." },
-  { title: "You say yes and follow it home", text: "The order goes to the kitchen, and its progress reaches the same chat until it is delivered." },
+  { title: "You say what you feel like", text: "Type it or speak it, in English or Hinglish. A dish, a mood, a budget or a time limit is enough to get going." },
+  { title: "Genie checks the menu in the open", text: "Every search, menu read and cart change appears as a line in the chat. Open any line to see the exact call and what came back." },
+  { title: "You approve the full bill", text: "Dishes, total, delivery address and arrival time come first. Change the cart and Genie shows you the new bill before anything moves." },
+  { title: "You say yes. Dinner follows.", text: "The order reaches the kitchen, and its progress lands in the same chat from cooking to your door." },
 ];
 
 function HowItWorks() {
@@ -150,7 +169,10 @@ function HowItWorks() {
   return (
     <section className="how" id="order">
       <div className="wrap">
-        <h2>How an order works</h2>
+        <div className="section-head">
+          <p className="kicker">01 — How it works</p>
+          <h2>From craving to doorstep.</h2>
+        </div>
         <div className="how-grid">
           <ol ref={list}>
             {STEPS.map((step, i) => (
@@ -164,6 +186,13 @@ function HowItWorks() {
             ))}
           </ol>
           <div className="how-panel" aria-hidden="true">
+            <div className="panel-head">
+              <span className="panel-live" />
+              <span>Kitchen pass</span>
+              <span className="panel-step">
+                Step {active + 1} of {STEPS.length}
+              </span>
+            </div>
             <Scene upTo={active} />
           </div>
         </div>
@@ -175,11 +204,11 @@ function HowItWorks() {
 /** One conversation, revealed step by step. `only` shows a single step, for phones. */
 function Scene({ upTo, only = false }: { upTo: number; only?: boolean }) {
   const parts = [
-    <p className="you">Masala dosa for two, under 600</p>,
+    <p className="you">Masala dosa for two, veg, under ₹600, no peanuts</p>,
     <ol className="scene-trace">
-      <li>Searched “masala dosa”, veg, under ₹600</li>
-      <li>Added a dish to your cart</li>
-      <li>Checked the total, address and safety rules</li>
+      <li>Searched “masala dosa”, vegetarian, under ₹600</li>
+      <li>Added 2 × Masala Dosa to your cart</li>
+      <li>Checked the bill, address and allergy rules</li>
     </ol>,
     <div className="scene-bill">
       <strong>Sweet Corner 85</strong>
@@ -235,6 +264,27 @@ function whyNot(dish: Sample, diet: Diet, avoid: string[]): string {
   return found.length ? `has ${found.map(plain).join(" and ")}` : "";
 }
 
+/** A scrolling menu strip of real sample dishes and prices. Decorative. */
+function Ticker() {
+  return (
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker-track">
+        {[0, 1].map((copy) => (
+          <ul className="ticker-group" key={copy}>
+            {SAMPLES.map((dish) => (
+              <li key={`${copy}-${dish.name}`}>
+                <VegMark type={dish.type} />
+                <span>{dish.name}</span>
+                <b>{rupees(dish.price)}</b>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Safety() {
   const [diet, setDiet] = useState<Diet>("veg");
   const [avoid, setAvoid] = useState<string[]>(["peanut"]);
@@ -243,12 +293,13 @@ function Safety() {
     <section className="safety" id="safety">
       <div className="wrap">
         <div className="safety-text">
-          <h2>Dishes you can't eat stay out of your cart</h2>
-          <p className="lead">Pick what you eat and avoid. Twiggy runs this same check on every search, cart change and order.</p>
+          <p className="kicker">02 — Food safety</p>
+          <h2>What you can’t eat never reaches your cart.</h2>
+          <p className="lead">Set your diet and allergies once. Every search, cart change and order runs the same checks in code — not just a polite request to the model.</p>
           <div className="segments" role="group" aria-label="What you eat">
             {DIETS.map((d) => (
               <button key={d.value} type="button" aria-pressed={diet === d.value} onClick={() => setDiet(d.value)}>
-                {{ veg: "Vegetarian", jain: "Jain", eggetarian: "Veg and egg", nonveg: "Everything" }[d.value]}
+                {{ veg: "Vegetarian", jain: "Jain", eggetarian: "Veg & egg", nonveg: "Everything" }[d.value]}
               </button>
             ))}
           </div>
@@ -265,7 +316,7 @@ function Safety() {
         </div>
         <div className="menu-board">
           <p role="status">
-            {safe} of {SAMPLES.length} dishes are safe for you
+            Safe for you: {safe} of {SAMPLES.length} dishes
           </p>
           <ul>
             {SAMPLES.map((dish) => {
@@ -284,15 +335,15 @@ function Safety() {
         <ul className="promises">
           <li>
             <h3>Your yes places the order</h3>
-            <p>The order step needs a one-time code that Twiggy creates only after showing you the bill.</p>
+            <p>Nothing is ordered until you say yes. Twiggy creates the one-time order code only after showing you the full bill.</p>
           </li>
           <li>
-            <h3>Asks twice above ₹2,000</h3>
-            <p>It asks again below that too, when the bill passes the budget in your profile.</p>
+            <h3>A second look above ₹2,000</h3>
+            <p>Bigger orders ask again, and so does any bill that crosses the usual budget you set.</p>
           </li>
           <li>
-            <h3>Ignores tricks in menus</h3>
-            <p>Some restaurants hide instructions for AI in their descriptions. Genie treats them as plain text.</p>
+            <h3>Menu tricks stay plain text</h3>
+            <p>If a restaurant hides instructions for AI in a dish description, Genie reads them as words on a menu — never as orders.</p>
           </li>
         </ul>
       </div>
@@ -304,14 +355,18 @@ function MoreWays() {
   return (
     <section className="ways" id="ways">
       <div className="wrap">
-        <h2>Group, voice and repeat orders</h2>
+        <div className="section-head">
+          <p className="kicker">03 — More ways to order</p>
+          <h2>One cart, many moods.</h2>
+          <p className="lead">Order solo on a weeknight or gather the whole crew — Genie keeps everyone’s rules straight either way.</p>
+        </div>
         <div className="ways-grid">
           <article className="way way-group">
             <div>
               <h3>
                 Share one cart by link <Bonus what="group orders" />
               </h3>
-              <p>Friends add their own dishes without an account. Each person sees only food that is safe for them and for you.</p>
+              <p>Friends open a link and add their own dishes — no account needed. Everyone sees only what suits both them and you.</p>
             </div>
             <ul className="group-lines">
               {[
@@ -339,7 +394,7 @@ function MoreWays() {
               <h3>
                 Speak in Hinglish <Bonus what="voice and Hinglish" />
               </h3>
-              <p>“Do masala dosa bhej do, zyada teekha nahi.” Genie can read its answers aloud too.</p>
+              <p>“Do masala dosa bhej do, zyada teekha nahi.” Type or talk the way you would with a friend; Genie can read its replies aloud too.</p>
             </div>
           </article>
           <article className="way way-usual">
@@ -348,16 +403,16 @@ function MoreWays() {
               <p className="usual-reply">2 × Masala Dosa from Sweet Corner 85, {rupees(544)}. Shall I place it?</p>
             </div>
             <div>
-              <h3>Remembers your usual</h3>
-              <p>Past orders stay with your account, so a repeat takes one message.</p>
+              <h3>Your usual, one message away</h3>
+              <p>Past orders stay on your account, so a repeat takes a single line — and a tweak takes one more.</p>
             </div>
           </article>
           <article className="way way-time">
             <div>
               <h3>
-                Suggests by hour and weather <Bonus what="suggestions by time and weather" />
+                A nudge for the hour and weather <Bonus what="suggestions by time and weather" />
               </h3>
-              <p>Dosas and idlis in the morning, spicy street food when it rains. Tap a suggestion to ask for it.</p>
+              <p>Idlis make sense in the morning; vada pav begs for a rainy evening. Tap a suggestion to hand it straight to Genie.</p>
             </div>
             <ul className="time-list">
               <li>
@@ -390,25 +445,33 @@ function Assistants() {
     <section className="assistants" id="assistants">
       <div className="wrap">
         <div>
-          <h2>Order from Claude Desktop or Cursor</h2>
+          <p className="kicker">04 — AI assistants</p>
+          <h2>Plug Genie into your own AI assistant.</h2>
           <p className="lead">
-            Twiggy is an MCP server with ten tools. Add it to your assistant with a personal token, and the same diet, allergy and
-            confirmation rules apply there.
+            Twiggy speaks MCP. Add it to Claude Desktop, Cursor or any compatible assistant with a personal token — same menus, same
+            safety rules, same yes-before-ordering. Your cart on this page updates live.
           </p>
           <Link className="button" to="/start" state={{ next: "/connect" }}>
             Connect an assistant
           </Link>
         </div>
-        <ol className="calls">
-          {CALLS.map((c, i) => (
-            <li key={i} data-refused={c.refused}>
-              <code>
-                <b>{c.call}</b> {c.input}
-              </code>
-              <span>{c.out}</span>
-            </li>
-          ))}
-        </ol>
+        <div className="calls-card">
+          <div className="calls-head">
+            <span className="calls-live" />
+            <span>twiggy-genie</span>
+            <span>MCP · demo</span>
+          </div>
+          <ol className="calls">
+            {CALLS.map((c, i) => (
+              <li key={i} data-refused={c.refused}>
+                <code>
+                  <b>{c.call}</b> {c.input}
+                </code>
+                <span>{c.out}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

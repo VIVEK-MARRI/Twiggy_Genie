@@ -30,7 +30,7 @@ export function ConnectPage() {
       if (id === freshId) { setFresh(""); setFreshId(""); }
       await load();
     } catch (error) {
-      setProblem(error instanceof Error ? error.message : "Could not revoke the token.");
+      setProblem(error instanceof Error ? error.message : "Could not revoke that token. Try again.");
     }
   };
   const url = `${location.origin}/mcp`;
@@ -48,17 +48,17 @@ export function ConnectPage() {
   const cursor = { mcpServers: { twiggy: { url, headers: { Authorization: `Bearer ${token}` } } } };
 
   return (
-    <main className="page">
-      <h1>Order from any AI assistant</h1>
+    <main className="page page-connect">
+      <h1>Connect your AI assistant</h1>
       <p>
-        Twiggy is an MCP server, so Claude Desktop, Cursor and other assistants can order for you. Your diet, allergies and the
-        confirmation step apply there too, and the cart on this site updates live.
+        Twiggy is an MCP server with ten tools. Add it to Claude Desktop, Cursor or any compatible assistant with a personal token — your
+        diet, allergies, budget and confirmation rules travel with you, and the cart on this page updates live.
       </p>
       {problem && <p className="warning">{problem}</p>}
       <h2>Your access token</h2>
       {fresh ? (
         <>
-          <p>Copy it now. It is shown only once and lets an assistant order on your account.</p>
+          <p>Copy it now — it appears only once and lets an assistant order on your account.</p>
           <Snippet text={fresh} />
         </>
       ) : (
@@ -71,7 +71,7 @@ export function ConnectPage() {
           {tokens.map((t) => (
             <li key={t.id}>
               <span>
-                {t.label}, created {new Date(t.created_at).toLocaleDateString("en-IN", { dateStyle: "medium" })}
+                {t.label} · created {new Date(t.created_at).toLocaleDateString("en-IN", { dateStyle: "medium" })}
               </span>
               <button type="button" className="quiet" onClick={() => revoke(t.id)}>
                 Revoke
@@ -81,15 +81,15 @@ export function ConnectPage() {
         </ul>
       )}
       <h2>Claude Desktop</h2>
-      <p>Open Settings, Developer, Edit Config, paste this and restart Claude.</p>
+      <p>Open Settings → Developer → Edit Config, paste this and restart Claude.</p>
       <Snippet text={JSON.stringify(desktop, null, 2)} />
       <h2>Cursor</h2>
       <p>
         Save this as <code>.cursor/mcp.json</code> in your project.
       </p>
       <Snippet text={JSON.stringify(cursor, null, 2)} />
-      <h2>Anything else</h2>
-      <p>Use Streamable HTTP with the address below and send the token as a bearer header.</p>
+      <h2>Other MCP clients</h2>
+      <p>Point any Streamable HTTP client at the address below and send your token as a Bearer header.</p>
       <Snippet text={url} />
     </main>
   );

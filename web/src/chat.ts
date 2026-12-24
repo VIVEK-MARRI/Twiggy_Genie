@@ -113,11 +113,11 @@ export function statusUpdate(order: Order): string {
     case "ACCEPTED":
       return `${order.restaurant_name} accepted your order.`;
     case "PREPARING":
-      return `${order.restaurant_name} is cooking your food. About ${order.minutes_remaining} minutes left.`;
+      return `${order.restaurant_name} is cooking your food. About ${order.minutes_remaining} minutes to go.`;
     case "OUT_FOR_DELIVERY":
-      return `Your food is on the way. About ${order.minutes_remaining} minutes left.`;
+      return `Your food is on its way. About ${order.minutes_remaining} minutes to go.`;
     case "DELIVERED":
-      return "Delivered. Enjoy your meal!";
+      return "Delivered. Enjoy every bite!";
     case "CANCELLED":
       return "Your order was cancelled.";
     default:

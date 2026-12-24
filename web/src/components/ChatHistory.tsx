@@ -66,9 +66,9 @@ export function ChatHistory({ activeId, busy, version, onOpen, onNew, onDeleted,
           <Icon name="close" />
         </button>
       </div>
-      {failed && <p className="history-note">Your chats could not be loaded. Try again in a moment.</p>}
+      {failed && <p className="history-note">We couldn’t load your chats. Try again in a moment.</p>}
       {chats && chats.length === 0 && !failed && (
-        <p className="history-note">Your chats will appear here. Open one later to carry on ordering.</p>
+        <p className="history-note">No saved chats yet. Every conversation lands here so you can pick it up later.</p>
       )}
       <ul>
         {chats?.map((chat) => (

@@ -11,13 +11,13 @@ export function OrdersPage() {
     call<{ orders: Order[] }>("GET", "/orders?limit=30").then((r) => setOrders(r.orders), (e: ApiError) => setProblem(e.message));
   }, []);
   return (
-    <main className="page">
+    <main className="page page-orders">
       <h1>Your orders</h1>
       {problem && <p className="warning">{problem}</p>}
-      {!orders && !problem && <p role="status">Loading orders…</p>}
+      {!orders && !problem && <p role="status">Loading your orders…</p>}
       {orders?.length === 0 && (
         <p>
-          Nothing ordered yet. <Link to="/">Ask Genie for something</Link>.
+          No orders yet. <Link to="/">Tell Genie what you’re hungry for</Link>.
         </p>
       )}
       <ul className="orders">
