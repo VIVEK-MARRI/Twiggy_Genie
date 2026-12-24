@@ -16,7 +16,7 @@ export function AllergenPicker({ value, onChange }: { value: string[]; onChange:
   const all = [...ALLERGENS, ...value.filter((a) => !ALLERGENS.includes(a))];
   return (
     <fieldset className="picker">
-      <legend>I must avoid</legend>
+      <legend>Always leave out</legend>
       {all.map((allergen) => {
         const on = value.includes(allergen);
         return (

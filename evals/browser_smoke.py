@@ -52,7 +52,7 @@ def main() -> None:
         page_errors: list[str] = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
         page.goto(URL)
-        landing = page.get_by_role("heading", name="Order food from any AI assistant.")
+        landing = page.get_by_role("heading", name="Great Indian food, ordered by AI.")
         expect(landing).to_be_visible()
         capture(page, "landing-desktop")
 

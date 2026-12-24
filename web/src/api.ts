@@ -119,7 +119,7 @@ async function toError(response: Response): Promise<ApiError> {
     const field = String(first?.loc?.at(-1) ?? "").replaceAll("_", " ");
     return new ApiError("INVALID", `Check ${field || "the form"}: ${first?.msg ?? "not valid"}.`, response.status);
   }
-  return new ApiError("HTTP", "Twiggy did not answer. Check your connection and try again.", response.status);
+  return new ApiError("HTTP", "Twiggy didn’t answer. Check your connection and try again.", response.status);
 }
 
 export async function call<T>(method: string, path: string, body?: unknown, headers: HeadersInit = {}): Promise<T> {
@@ -128,7 +128,7 @@ export async function call<T>(method: string, path: string, body?: unknown, head
     headers: body === undefined ? headers : { "Content-Type": "application/json", ...headers },
     body: body === undefined ? undefined : JSON.stringify(body),
   }).catch(() => {
-    throw new ApiError("OFFLINE", "You seem to be offline. Try again when you are connected.", 0);
+    throw new ApiError("OFFLINE", "You’re offline. Reconnect and try again.", 0);
   });
   if (!response.ok) throw await toError(response);
   return response.status === 204 ? (undefined as T) : ((await response.json()) as T);

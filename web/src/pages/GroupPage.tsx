@@ -25,7 +25,7 @@ export function GroupPage() {
       else if (error instanceof ApiError && error.code === "NOT_A_GUEST") {
         localStorage.removeItem(key);
         setToken("");
-      } else setProblem(error instanceof ApiError ? error.message : "That did not work. Try again.");
+      } else setProblem(error instanceof ApiError ? error.message : "That didn’t go through. Try again.");
     },
     [key],
   );
@@ -67,12 +67,12 @@ export function GroupPage() {
           <Wordmark />
         </Link>
       </header>
-      <main className="page">
-        {!ended && !problem && !view && !info && <p role="status">Loading group order…</p>}
+      <main className="page page-group">
+        {!ended && !problem && !view && !info && <p role="status">Opening the group order…</p>}
         {ended ? (
           <>
             <h1>This group order has ended</h1>
-            <p>The host placed the order or the link expired. Ask them for a new link to add more.</p>
+            <p>The host placed the order or the invite expired. Ask them for a fresh link to add more.</p>
           </>
         ) : token ? (
           view && <GuestMenu view={view} onSet={setItem} />
@@ -96,7 +96,7 @@ function JoinForm({ info, onJoin }: { info: GroupInfo; onJoin: (e: FormEvent<HTM
       <h1>
         {hostName(info)} is ordering from {info.restaurant_name}
       </h1>
-      <p>Add your own dishes. {hostName(info)} places the order for everyone.</p>
+      <p>Add your own dishes. The menu shows only what suits both you and the host; {hostName(info)} places the order for everyone.</p>
       <form className="card" onSubmit={(e) => onJoin(e, allergens)}>
       <div className="fields">
         <Field label="Your name" name="name" maxLength={20} autoComplete="given-name" />
@@ -123,12 +123,12 @@ function JoinForm({ info, onJoin }: { info: GroupInfo; onJoin: (e: FormEvent<HTM
 function GuestMenu({ view, onSet }: { view: GroupView; onSet: (dishId: string, quantity: number) => void }) {
   const mine = new Map(view.cart.filter((i) => i.added_by === view.you).map((i) => [i.dish_id, i.quantity]));
   const safe = view.dishes.filter((d) => d.allowed);
+  const hidden = view.dishes.length - safe.length;
   return (
     <>
       <h1>{view.group.restaurant_name}</h1>
       <p>
-        {safe.length} dishes suit both you and the host. {view.dishes.length - safe.length} are hidden because of diet or
-        allergies.
+        {safe.length} of {view.dishes.length} dishes suit both of you. {hidden ? "The rest clash with a diet or allergy." : "Nothing is hidden."}
       </p>
       <ul className="lines menu card">
         {safe.map((dish) => {
@@ -158,7 +158,7 @@ function GuestMenu({ view, onSet }: { view: GroupView; onSet: (dishId: string, q
       <section className="slip" aria-label="Everyone's order">
         <h2>Everyone's order</h2>
         {view.cart.length === 0 ? (
-          <p>Nothing added yet.</p>
+          <p>Nothing here yet — add a dish to get started.</p>
         ) : (
           <ul className="lines">
             {view.cart.map((i) => (

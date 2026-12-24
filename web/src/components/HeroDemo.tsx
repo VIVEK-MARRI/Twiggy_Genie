@@ -48,14 +48,14 @@ export function HeroDemo() {
   const finished = step >= LAST_STEP;
 
   return (
-    <div className="demo" role="group" aria-label="Product demo, synthetic data">
+    <div className="demo" role="group" aria-label="Product demo with example data">
       <p className="sr-only">{SCREEN_READER_SUMMARY}</p>
 
       <div className="demo-stage" aria-hidden="true">
         <div className="demo-chat">
           <div className="chat-head">
             <span className="chat-live" />
-            <span>Your assistant</span>
+            <span>Your AI assistant</span>
             <span className="chat-conn">
               <span className="mono">twiggy-genie</span> connected
             </span>
@@ -115,7 +115,7 @@ export function HeroDemo() {
                 </div>
               ))}
               <div className="dk-foot" data-shown={step >= 3}>
-                Synthetic data. Nothing was ordered.
+                Demo data. Nothing was ordered.
               </div>
             </div>
             <div className="stamp" data-shown={step >= 6}>

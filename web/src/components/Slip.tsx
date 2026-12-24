@@ -27,7 +27,7 @@ export function Slip(props: Props) {
   return (
     <section className="slip slip-empty" aria-label="Your order">
       <h2>Your order</h2>
-      <p>Dishes appear here as Genie picks them. You can change amounts before anything is ordered.</p>
+      <p>Dishes show up here as Genie finds them. Adjust amounts until the bill looks right — nothing is placed until you say yes.</p>
     </section>
   );
 }
@@ -55,6 +55,7 @@ function CartSlip({ profile, cart, awaitingYes, busy, onCart, onSay }: Props & {
 
   const diet = DIETS.find((d) => d.value === profile.diet)?.label;
   const avoided = [...new Set([...profile.allergens, ...cart.avoid_allergens])];
+  const rules = [diet === "everything" ? "any diet" : diet, ...avoided.map((a) => `no ${plain(a)}`)];
   // One dish can have several lines in a group order; amounts are set per dish.
   const perDish = (dishId: string) =>
     cart.items.filter((i) => i.dish_id === dishId).reduce((sum, i) => sum + i.quantity, 0);
@@ -62,7 +63,7 @@ function CartSlip({ profile, cart, awaitingYes, busy, onCart, onSay }: Props & {
   return (
     <section className="slip" aria-label="Your order">
       <h2>{cart.restaurant_name}</h2>
-      {cart.eta_minutes !== null && <p className="slip-eta">Reaches you in about {cart.eta_minutes} minutes</p>}
+      {cart.eta_minutes !== null && <p className="slip-eta">At your door in about {cart.eta_minutes} minutes</p>}
       <ul className="lines">
         {cart.items.map((item) => (
           <li key={`${item.dish_id}-${item.added_by}`}>
@@ -94,10 +95,7 @@ function CartSlip({ profile, cart, awaitingYes, busy, onCart, onSay }: Props & {
         <span>Total</span>
         <strong>{rupees(cart.total)}</strong>
       </p>
-      <p className="checked">
-        Every dish is checked: {diet === "everything" ? "any diet" : diet}
-        {avoided.length > 0 && `, no ${avoided.map(plain).join(", ")}`}.
-      </p>
+      <p className="checked">Every dish passes your rules: {rules.join(", ")}.</p>
       {cart.warnings.map((w) => (
         <p key={w} className="warning">
           {w}
@@ -113,7 +111,7 @@ function CartSlip({ profile, cart, awaitingYes, busy, onCart, onSay }: Props & {
       </button>
       {invite ? (
         <p className="invite">
-          Share this link so friends can add their own dishes: <a href={invite}>{invite.replace(/^https?:\/\//, "")}</a>
+          Share this link — friends can add their own dishes: <a href={invite}>{invite.replace(/^https?:\/\//, "")}</a>
         </p>
       ) : (
         <button type="button" className="quiet" onClick={share}>
@@ -133,7 +131,7 @@ function OrderSlip({ order, onDone }: { order: Order; onDone: () => void }) {
     <section className="slip slip-order" aria-label="Your order">
       <h2>{order.restaurant_name}</h2>
       <p className="slip-eta" role="status">
-        {finished ? STATUS_TEXT[order.status] : `About ${order.minutes_remaining} minutes left`}
+        {finished ? STATUS_TEXT[order.status] : `About ${order.minutes_remaining} minutes to go`}
       </p>
       <ol className="steps">
         {steps.map((step) => (

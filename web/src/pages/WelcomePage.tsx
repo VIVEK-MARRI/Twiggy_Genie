@@ -14,7 +14,7 @@ export interface Intent {
 }
 
 const TITLES: Record<Mode, string> = {
-  try: "First, what can you eat?",
+  try: "Tell Genie how you eat",
   signup: "Create your account",
   login: "Welcome back",
 };
@@ -46,7 +46,7 @@ export function WelcomePage({ mode, onReady }: { mode: Mode; onReady: (profile: 
         onReady(await call("POST", "/auth/demo", { ...taste, budget: default_budget }));
       }
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "That did not work. Try again.");
+      setError(e instanceof ApiError ? e.message : "That didn’t go through. Try again.");
       setBusy(false);
     }
   };
@@ -64,7 +64,7 @@ export function WelcomePage({ mode, onReady }: { mode: Mode; onReady: (profile: 
         </header>
         <form onSubmit={submit} key={mode}>
           <h1>{TITLES[mode]}</h1>
-          {intent?.say && <p className="asked">Genie will start with “{intent.say}”</p>}
+          {intent?.say && <p className="asked">We’ll start with “{intent.say}”</p>}
           {mode !== "login" && (
             <>
               <p className="sentence">
@@ -82,7 +82,7 @@ export function WelcomePage({ mode, onReady }: { mode: Mode; onReady: (profile: 
                     <option key={c}>{c}</option>
                   ))}
                 </select>{" "}
-                and usually spend up to{" "}
+                and like to keep each order under{" "}
                 <span className="money">
                   ₹
                   <input aria-label="Usual budget in rupees" inputMode="numeric" value={budget} size={Math.max(3, budget.length)} onChange={(e) => setBudget(e.target.value.replace(/\D/g, "").slice(0, 6))} />
@@ -117,29 +117,31 @@ export function WelcomePage({ mode, onReady }: { mode: Mode; onReady: (profile: 
               {mode === "try" ? "Create an account instead" : "Try it without an account"}
             </Link>
           </div>
-          <p className="note">This is a demo with made-up restaurants. No real food is ordered and nothing is charged.</p>
+          <p className="note">This is a demo with made-up restaurants and a synthetic menu. No real food is ordered and nothing is charged.</p>
         </form>
       </main>
       <aside className="welcome-side" aria-label="Rules Genie will follow">
-        <section className="slip">
-          <h2>{mode === "login" ? "Kept with your account" : "Genie's rules for you"}</h2>
-          <ul className="rules">
-            {(mode === "login"
-              ? ["Your diet and allergies", "Your address and budget", "Your past orders and your usual"]
-              : [
-                  diet === "nonveg" ? "Any kind of food" : `Only ${DIETS.find((d) => d.value === diet)?.food} food`,
-                  allergens.length ? `No ${allergens.map(plain).join(", no ")}` : "No allergies to avoid",
-                  `Restaurants that deliver in ${city}`,
-                  Number(budget) ? `Asks twice above ${rupees(Math.min(Number(budget), 2000))}` : "Asks twice above ₹2,000",
-                ]
-            ).map((rule) => (
-              <li key={rule}>
-                <Icon name="check" /> {rule}
-              </li>
-            ))}
-          </ul>
-          <p className="muted">Nothing is ordered until you say yes.</p>
-        </section>
+        <div className="welcome-ticket">
+          <section className="slip">
+            <h2>{mode === "login" ? "Saved with your account" : "What Genie will remember"}</h2>
+            <ul className="rules">
+              {(mode === "login"
+                ? ["Your diet and allergies", "Your delivery address and budget", "Go-to orders you can repeat in a line"]
+                : [
+                    diet === "nonveg" ? "Any kind of food" : `Only ${DIETS.find((d) => d.value === diet)?.food} food`,
+                    allergens.length ? `No ${allergens.map(plain).join(", no ")}` : "No allergies on file",
+                    `Kitchens that deliver in ${city}`,
+                    Number(budget) ? `Asks again above ${rupees(Math.min(Number(budget), 2000))}` : "Asks again above ₹2,000",
+                  ]
+              ).map((rule) => (
+                <li key={rule}>
+                  <Icon name="check" /> {rule}
+                </li>
+              ))}
+            </ul>
+            <p className="muted">Nothing is ordered until you say yes.</p>
+          </section>
+        </div>
       </aside>
     </div>
   );

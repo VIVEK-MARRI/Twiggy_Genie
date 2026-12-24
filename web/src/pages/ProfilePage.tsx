@@ -23,17 +23,17 @@ export function ProfilePage({ profile, onSaved, onLogout }: { profile: Profile; 
         }),
       );
       setFailed(false);
-      setMessage("Profile saved. Genie uses it from your next message.");
+      setMessage("Profile saved. Genie will follow these rules from your next message.");
     } catch (e) {
       setFailed(true);
-      setMessage(e instanceof ApiError ? e.message : "That did not work. Try again.");
+      setMessage(e instanceof ApiError ? e.message : "That didn’t save. Try again.");
     }
   };
 
   return (
-    <main className="page">
+    <main className="page page-profile">
       <h1>Your profile</h1>
-      <p>Twiggy never adds a dish that breaks your diet or allergies, whatever is said in the chat.</p>
+      <p>These rules guide every dish Genie suggests — here and in any connected AI assistant.</p>
       <form className="card" onSubmit={save}>
         <div className="fields">
           <Field label="Name" name="name" defaultValue={profile.name} />

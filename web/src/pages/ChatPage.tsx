@@ -68,14 +68,14 @@ export function ChatPage({ profile }: { profile: Profile }) {
             sessionStorage.setItem(CHAT_KEY, event.data.id);
           } else show(applyEvent(reply, event));
         }
-        if (!reply.text) show({ ...reply, text: "I lost the connection before I could answer. Please send that again.", failed: true });
+        if (!reply.text) show({ ...reply, text: "The connection dropped before I could reply. Please send that again.", failed: true });
       } catch (error) {
         if (error instanceof ApiError && error.code === "CHAT_NOT_FOUND") {
           chatId.current = null; // the chat belongs to an earlier login
           setActiveId(null);
           sessionStorage.removeItem(CHAT_KEY);
         }
-        show({ ...reply, text: error instanceof ApiError ? error.message : "I lost the connection. Please send that again.", failed: true });
+        show({ ...reply, text: error instanceof ApiError ? error.message : "The connection dropped. Please send that again.", failed: true });
       }
       sending.current = false;
       setBusy(false);
@@ -241,13 +241,15 @@ export function ChatPage({ profile }: { profile: Profile }) {
           )}
         </div>
       </main>
-      <aside>{slip}</aside>
+      <aside>
+        <div className="slip-frame">{slip}</div>
+      </aside>
       {(count > 0 || live.order) && (
         <button type="button" className="slip-toggle" aria-expanded={slipOpen} onClick={() => setSlipOpen(!slipOpen)}>
           {slipOpen
             ? "Back to chat"
             : count > 0
-              ? `${count} ${count === 1 ? "item" : "items"}, ${rupees(live.cart!.total)}. See order`
+              ? `${count} ${count === 1 ? "item" : "items"} · ${rupees(live.cart!.total)} · View order`
               : "Track your order"}
         </button>
       )}
@@ -264,7 +266,7 @@ function Bubble({ message, working }: { message: Message; working: boolean }) {
       <ToolTrace tools={message.tools} />
       {working && !message.text && (
         <p className="working" role="status">
-          {message.tools.length ? "Choosing" : "Thinking"}
+          {message.tools.length ? "Checking the menu" : "Thinking it through"}
         </p>
       )}
       {preview && (
@@ -289,8 +291,8 @@ function Bubble({ message, working }: { message: Message; working: boolean }) {
       {message.text && <Words text={message.text} />}
       {stats && (
         <p className="stats">
-          {(stats.latency_ms / 1000).toFixed(1)} s, {stats.tool_calls} tool {stats.tool_calls === 1 ? "call" : "calls"}
-          {stats.llm_calls === 0 && ", handled by code without the model"}
+          {(stats.latency_ms / 1000).toFixed(1)} s · {stats.tool_calls} tool {stats.tool_calls === 1 ? "call" : "calls"}
+          {stats.llm_calls === 0 && " · handled by code, not the model"}
         </p>
       )}
     </article>
@@ -328,7 +330,7 @@ function Composer({ draft, busy, onDraft, onSend }: { draft: string; busy: boole
         <input
           ref={input}
           aria-label="Message to Genie"
-          placeholder={voice.listening ? "Listening" : "Masala dosa for two"}
+          placeholder={voice.listening ? "Listening…" : "Masala dosa for two, no peanuts"}
           value={draft}
           maxLength={1000}
           autoComplete="off"
@@ -358,13 +360,16 @@ function Ideas({ profile, onPick }: { profile: Profile; onPick: (text: string) =
   }, []);
   return (
     <section className="ideas">
+      {ideas && (
+        <p className="ideas-eyebrow">
+          {ideas.headline} · {profile.city}
+          {ideas.weather ? ` · ${ideas.weather}` : ""}
+        </p>
+      )}
       <h1>
-        What do you feel like eating? <Bonus what="suggestions by time and weather" />
+        What are we eating? <Bonus what="suggestions by time and weather" />
       </h1>
-      <p>
-        {ideas ? `${ideas.headline} in ${profile.city}${ideas.weather ? `, ${ideas.weather}` : ""}. ` : ""}
-        Say a dish, a mood, a budget or a time limit.
-      </p>
+      <p>Tell Genie a dish, a mood, a budget or a deadline — or start with one of these.</p>
       <p className="hinglish-hint">
         Hinglish works too: “kuch teekha 300 ke andar, bina moongfali” <Bonus what="Hinglish" />
       </p>

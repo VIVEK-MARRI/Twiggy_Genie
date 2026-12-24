@@ -35,7 +35,7 @@ export function App() {
         element={
           profile === undefined ? (
             <p className="loading" role="status">
-              Opening Twiggy
+              Setting the table…
             </p>
           ) : profile === null ? (
             <SignedOut problem={problem} onReady={setProfile} />
@@ -77,7 +77,7 @@ function SignedIn({ profile, onProfile }: { profile: Profile; onProfile: (p: Pro
     try {
       await call("POST", "/auth/logout");
     } catch (error) {
-      setLogoutError(error instanceof ApiError ? error.message : "Could not log out. Try again.");
+      setLogoutError(error instanceof ApiError ? error.message : "We couldn’t log you out. Try again.");
       setLoggingOut(false);
       return;
     }
