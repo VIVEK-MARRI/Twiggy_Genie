@@ -4,7 +4,7 @@ import difflib
 import time
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 from sqlalchemy import select
@@ -15,7 +15,7 @@ from twiggy.domain import schemas
 from twiggy.domain.errors import DomainError
 from twiggy.domain.geo import haversine_km, travel_minutes
 from twiggy.domain.language import Understood, tokens, understand
-from twiggy.domain.policy import Restrictions, blocked_reasons, parse_diet
+from twiggy.domain.policy import Restrictions, blocked_reasons, parse_allergens, parse_diet
 from twiggy.domain.sanitize import clean_text
 from twiggy.models import Dish, Restaurant, User
 
@@ -243,6 +243,10 @@ async def search_restaurants(
     session: AsyncSession, user: User, filters: SearchFilters
 ) -> schemas.SearchResult:
     words = understand(filters.query)
+    if filters.avoid_allergens:
+        # Order-level allergens can be loose words ("nuts", "milk") from any MCP client, just like the
+        # profile or chat text. Normalise them before merge adds the already-parsed query allergens.
+        filters = replace(filters, avoid_allergens=parse_allergens(filters.avoid_allergens))
     filters = _merge_query(filters, words)
     restrictions = restrictions_for(user).tightened(
         filters.diet or ("veg" if filters.veg_only else None), filters.avoid_allergens
