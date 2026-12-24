@@ -362,6 +362,23 @@ async def test_search_never_returns_unsafe_dishes(mcp_user):
             assert not {"peanut", "dairy"} & set(item["allergens"])
 
 
+@pytest.mark.parametrize(
+    ("word", "labels", "query"),
+    [
+        ("nuts", {"peanut", "tree_nut"}, "rava upma"),
+        ("peanuts", {"peanut"}, "lemon rice"),
+        ("milk", {"dairy"}, "pav bhaji"),
+        ("prawns", {"shellfish"}, "crab masala"),
+    ],
+)
+async def test_search_parses_allergy_words_for_this_order(mcp_user, word, labels, query):
+    user = await mcp_user(diet="nonveg", city="Mumbai")
+    found = await user.call("search_restaurants", query=query, avoid_allergens=[word])
+    listed = [d for r in found["restaurants"] for d in r["matching_dishes"]]
+    assert not any(labels & set(d["allergens"]) for d in listed)
+    assert found["withheld_for_safety"]["dish_count"] > 0
+
+
 async def test_unsafe_request_is_explained_with_alternatives(mcp_user):
     user = await mcp_user(allergens=["shellfish"], city="Chennai")
     found = await user.call("search_restaurants", query="prawn curry")
