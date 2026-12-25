@@ -1,32 +1,64 @@
 # Twiggy Genie
 
-Tell Genie what you feel like eating. It finds dishes that are safe for you, fills the cart, shows you the order and places it when you say yes.
+Twiggy Genie is a conversational food-ordering application. Tell Genie what you feel like eating, and it finds dishes that are safe for your diet, allergies, budget and timing, builds a cart, shows you the order preview, and places the order only after you explicitly confirm.
 
-Jump to: [test logins](#test-logins) · [test token](#get-a-test-token) · [setup](#setup) · [MCP](#connect-an-assistant) · [feature status](#feature-status) · [evals](#evals) · [AI usage log](#ai-usage-log) · [architecture](ARCHITECTURE.md)
+Twiggy runs as a single Python service composed of three integrated parts:
 
-Three pieces run as one service:
+- **Twiggy Commerce API** — restaurants, menus, carts, orders and an order-status simulator, loaded from the supplied dataset.
+- **Twiggy MCP server** (`/mcp`) — the same commerce functionality exposed to AI assistants over Streamable HTTP, authenticated with a per-user bearer token.
+- **Genie web app** — a chat interface with visible tool calls, a live cart, order tracking, voice input/output, Hinglish support and group orders.
 
-- **Twiggy Commerce API**: restaurants, menus, carts, orders and an order status simulator, loaded from the supplied dataset.
-- **Twiggy MCP server** at `/mcp`: the same shop for any AI assistant, over Streamable HTTP with a token per user.
-- **Genie**: a web chat with visible steps, a live cart, live tracking, voice, Hinglish and group orders.
+For design decisions and system internals, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## What is in it
+## Contents
 
-Beyond the required API, tools and chat:
+- [Features](#features)
+- [Project structure](#project-structure)
+- [Test logins](#test-logins)
+- [Get a test token](#get-a-test-token)
+- [Setup](#setup)
+- [Deployment](#deployment)
+- [Connect an assistant](#connect-an-assistant)
+- [Feature status](#feature-status)
+- [Safety rules](#safety-rules)
+- [Tests](#tests)
+- [Evals](#evals)
+- [Dataset](#dataset)
+- [Known limits](#known-limits)
+- [AI usage log](#ai-usage-log)
+- [Licence](#licence)
 
-- Replies stream in, and each tool call is a line in the chat that opens to show its arguments and result.
-- "My usual" and "same as last time" work from past orders.
-- **Earlier chats** sit in a sidebar (a page of their own on a phone). The cross closes it and the menu button (☰) opens it again. Open one to see what was said and carry on ordering from it, start a new chat, or delete one. A confirmation that has run out is never reused: saying yes in an old chat asks for a fresh preview first. Over REST: `GET /api/chat` lists chats, `GET /api/chat/{id}` reads one, `DELETE /api/chat/{id}` removes one.
-- The order's status changes live beside the chat.
+## Features
 
-The four bonus features, each marked with a yellow **Bonus** tag on the landing page and in the chat:
+### Genie chat
 
-- **Bonus: voice in and out**: the microphone button, and "Read replies aloud".
-- **Bonus: Hinglish**: "kuch teekha 300 ke andar, bina moongfali" is understood, limits included.
-- **Bonus: group orders**: "Invite friends to add dishes" makes a link. Friends need no account, and each one's own diet and allergies apply.
-- **Bonus: suggestions by time and weather** on the empty chat. The weather is the city's live weather from Open-Meteo, which is free and needs no key.
+- Responses stream into the chat, and each tool call is shown as a line that expands to reveal its arguments and result.
+- Past orders power requests such as **"my usual"** and **"same as last time"**.
+- **Earlier chats** are listed in a sidebar and become a dedicated view on mobile. Use the close control to hide history and the menu button (☰) to reopen it. Open a saved chat to review the conversation and continue ordering, start a new chat, or delete a chat. An expired confirmation is never reused: confirming an old preview prompts for a fresh preview first. REST endpoints: `GET /api/chat`, `GET /api/chat/{id}` and `DELETE /api/chat/{id}`.
+- Order status updates appear live beside the chat.
+- A built-in ordering path works without a language model or API key, using the same MCP tools and confirmation rules.
 
-[ARCHITECTURE.md](ARCHITECTURE.md) explains how it works and why.
+### Bonus features
+
+The four bonus features are marked with a yellow **Bonus** tag in the web app:
+
+- **Voice input and output** — microphone input and a **Read replies aloud** option.
+- **Hinglish support** — phrasing such as *"kuch teekha 300 ke andar, bina moongfali"* is understood, including its limits.
+- **Group orders** — **Invite friends to add dishes** creates a shareable link. Friends can join without an account, and each guest's own diet and allergies apply.
+- **Time- and weather-aware suggestions** — shown in an empty chat. Weather comes from Open-Meteo and requires no API key.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `twiggy/` | FastAPI application, service layer and MCP server |
+| `twiggy/api/` | REST endpoints for authentication, commerce, chat and groups |
+| `twiggy/domain/` | Catalog, cart, order, policy, language and sanitisation rules |
+| `twiggy/agent/` | Genie agent loop, prompts, confirmation gate and LLM client |
+| `web/` | React/Vite web application |
+| `evals/` | Evaluation harness, MCP probe, browser smoke test and recorded results |
+| `tests/` | Pytest suite |
+| `data/` | Restaurants, dishes and intents dataset |
 
 ## Test logins
 
@@ -35,83 +67,91 @@ The four bonus features, each marked with a yellow **Bonus** tag on the landing 
 | `veg@twiggy.example` | `twiggy-test-2026` | Vegetarian, peanut allergy, Bengaluru, ₹500 budget |
 | `nonveg@twiggy.example` | `twiggy-test-2026` | Eats everything, no allergies, Mumbai, ₹1,000 budget |
 
-Log in at `/login` on your running app, for example http://localhost:8000/login. Everyone shares these two accounts, including their cart, chats and orders, so do not put a real address in them. For a private one, choose "Try it without an account" or sign up. The server creates both accounts at start and puts their profiles back. `TEST_LOGINS_ENABLED=false` stops it doing that.
+Log in at `/login`, for example at <http://localhost:8000/login>. Both accounts are shared, including their carts, chats and orders, so do not enter real addresses or personal information. The server creates both accounts at startup and resets their profiles. Set `TEST_LOGINS_ENABLED=false` to disable them. For private use, choose **Try it without an account** or sign up.
 
 ## Get a test token
+
+For evaluation and automated MCP clients, create a fresh user and bearer token:
 
 ```bash
 curl -X POST http://localhost:8000/api/eval/token -H 'Content-Type: application/json' -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
-The answer is `{"token": "..."}`. Each call creates a new user. Use your deployed address instead of `http://localhost:8000` when calling a hosted copy. Send the token to `/mcp` as `Authorization: Bearer <token>`.
+The response is `{"token": "..."}`. Each call creates a new user. For a hosted instance, replace `http://localhost:8000` with the deployed address. Send the token to `/mcp` as `Authorization: Bearer <token>`.
 
-Every field is optional, so `{}` or an empty request body works. Unknown fields are ignored, and `budget` or `max_budget` work in place of `default_budget`.
+All fields are optional, so `{}` or an empty request body is accepted. Unknown fields are ignored, and `budget` or `max_budget` may be used in place of `default_budget`.
 
-- `diet`: `veg`, `jain`, `eggetarian` or `nonveg`. Everyday forms such as `non-veg` and `eggitarian` work too. `vegan` is treated as vegetarian with dairy and egg avoided.
-- `allergens`: a list or a comma-separated string. Any of `peanut`, `tree_nut`, `dairy`, `gluten`, `egg`, `fish`, `soy`, `shellfish`, plus everyday words such as "prawns", "nuts" and "milk". Words the menu data cannot verify, such as "mustard", are kept and trigger a warning rather than being dropped. Up to 20 entries.
-- `city`: `Bengaluru`, `Chennai`, `Delhi`, `Hyderabad`, `Mumbai` or `Pune`. Common aliases such as `Bangalore`, `Bombay` and `New Delhi` work.
-- `budget`: whole rupees, 1 to 100,000. Optional `address`, `lat` and `lng` are also accepted; coordinates outside the delivery area are refused with `LOCATION_OUTSIDE_CITY`.
+- `diet`: `veg`, `jain`, `eggetarian` or `nonveg`. Common variants such as `non-veg` and `eggitarian` are accepted; `vegan` is treated as vegetarian with dairy and egg avoided.
+- `allergens`: a list or a comma-separated string. Supported values include `peanut`, `tree_nut`, `dairy`, `gluten`, `egg`, `fish`, `soy`, `shellfish`, as well as everyday terms such as "prawns", "nuts" and "milk". Terms the menu data cannot verify (for example, "mustard") are retained and produce a warning instead of being dropped. Maximum 20 entries.
+- `city`: `Bengaluru`, `Chennai`, `Delhi`, `Hyderabad`, `Mumbai` or `Pune`. Common aliases such as `Bangalore`, `Bombay` and `New Delhi` are accepted.
+- `budget`: whole rupees, from 1 to 100,000. Optional `address`, `lat` and `lng` fields are also accepted. Coordinates outside the delivery area are refused with `LOCATION_OUTSIDE_CITY`.
 
 ## Setup
 
-You need [uv](https://docs.astral.sh/uv/) and Node 22 or newer.
+Prerequisites: [uv](https://docs.astral.sh/uv/) and Node.js 22 or newer.
 
-```bash
-cp .env.example .env
-```
+1. Create your local environment file. Every setting is documented in [.env.example](.env.example); the defaults work for local development.
 
-```bash
-(cd web && npm ci && npm run build)
-```
+   ```bash
+   cp .env.example .env
+   ```
 
-```bash
-uv run uvicorn twiggy.main:app --port 8000
-```
+2. Build the web app.
 
-Open http://localhost:8000. The API docs are at `/api/docs`. The test logins work there too. Every setting is explained in [.env.example](.env.example), and none has to be changed to start.
+   ```bash
+   (cd web && npm ci && npm run build)
+   ```
 
-The API, MCP server and basic ordering chat work locally without a language model or API key. For richer conversations, optionally set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in `.env` to any OpenAI-compatible service that supports tool calls. `.env.example` lists addresses for Gemini, Groq, OpenRouter and Ollama.
+3. Start the service.
 
-With Docker and Postgres instead:
+   ```bash
+   uv run uvicorn twiggy.main:app --port 8000
+   ```
+
+Open <http://localhost:8000>. API documentation is served at `/api/docs`; `GET /api/health` and `GET /api/ready` provide health and readiness checks.
+
+The API, MCP server and built-in ordering path work with no language model or API key. For model-backed conversations, set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in `.env` to any OpenAI-compatible provider that supports tool calls. `.env.example` includes example endpoints for Gemini, Groq, OpenRouter and Ollama.
+
+To run locally with Docker and PostgreSQL instead:
 
 ```bash
 docker compose up --build
 ```
 
-## Put it online for free
+## Deployment
 
-Nothing here needs a paid plan.
+The application can run on free-tier infrastructure.
 
-1. **Language model (optional).** Create a free key at [Google AI Studio](https://aistudio.google.com/apikey) or [Groq](https://console.groq.com/keys). Free limits change often, so check the model's daily limit there. Setting one as `LLM_*` and the other as `LLM_FALLBACK_*` lets Genie switch when the first runs out. With no provider or an unavailable provider, Genie can search for food, draft a cart, confirm, track and cancel simulated orders using the existing local tools.
-2. **App and database.** In Render, choose New, Blueprint and pick this repository. [render.yaml](render.yaml) creates a free web service and a free Postgres database and links them, so there is nothing to copy. Render deletes a free database after 30 days. To keep the data longer, create a free project at [Neon](https://neon.com) (no card needed, it does not expire) and set `DATABASE_URL` on the service to its connection string. Twiggy accepts the `postgresql://...` form as it is.
-3. **Add the model.** On the service's Environment page, set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` together, for example `https://api.groq.com/openai/v1`, `openai/gpt-oss-120b` and your key, plus `LLM_REASONING_EFFORT=low` for that model. Model names change: list the ones your key can use at `https://api.groq.com/openai/v1/models` first, because a wrong name makes every turn fall back to the built-in path. Groq's free plan also limits tokens per minute, and one turn uses about 5,000, so two busy users can hit it. When that happens Genie finishes the turn with its built-in path instead of failing. Keys belong there and nowhere in the repository. Leave all three out and Genie uses its built-in path.
-4. **Keep it awake.** A free Render service sleeps after 15 idle minutes and takes about a minute to wake. In the GitHub repository, add an Actions variable named `PUBLIC_URL` with the site's address. The [uptime check](.github/workflows/uptime.yml) then calls the site every 10 minutes. GitHub sometimes runs scheduled jobs late, so open the site once before a demo.
+1. **Language model (optional).** Create a free API key at [Google AI Studio](https://aistudio.google.com/apikey) or [Groq](https://console.groq.com/keys). Free-tier limits change frequently, so check the provider's current daily limits. Configure one provider as `LLM_*` and a second as `LLM_FALLBACK_*` to allow failover when the first is rate-limited or unavailable. Without a provider, or when all providers are unavailable, Genie still searches for food, builds a cart, requests confirmation, tracks orders and cancels simulated orders using its built-in path.
+2. **Application and database.** On Render, choose **New → Blueprint** and select this repository. [render.yaml](render.yaml) provisions a free web service and PostgreSQL database and connects them automatically. Render removes free databases after 30 days. For longer retention, create a free project at [Neon](https://neon.com) (no card required and it does not expire) and set `DATABASE_URL` on the service to its connection string. Twiggy accepts the `postgresql://...` format directly.
+3. **Model configuration.** On the service's **Environment** page, set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` together. For example, Groq uses `https://api.groq.com/openai/v1`, `openai/gpt-oss-120b` and your key, plus `LLM_REASONING_EFFORT=low` for that model. Model names change, so list the models available to your key at `https://api.groq.com/openai/v1/models` first; an invalid model name causes every turn to fall back to the built-in path. Groq's free tier also limits tokens per minute. One turn uses roughly 5,000 tokens, so two active users can reach that limit; Genie completes the turn on its built-in path instead of failing. Store keys only in the service's environment settings, never in the repository. Leaving all three model settings unset uses the built-in path.
+4. **Uptime.** A free Render service sleeps after 15 idle minutes and takes about a minute to wake. Add a GitHub Actions variable named `PUBLIC_URL` containing the deployed site's address. The [uptime check](.github/workflows/uptime.yml) then calls the site every 10 minutes. Scheduled GitHub Actions runs can start late, so open the site once before a demonstration.
 
-Menus are loaded again whenever the app starts on an empty database. On Neon, free time is counted only while the database is awake, so the app lets it sleep: the uptime check (`/api/health`) does not touch it, and the order simulator stops when no order is on its way. `/api/ready` checks the database too.
+Menus are loaded at startup whenever the database is empty. On Neon, free usage is counted only while the database is active, so Twiggy does not keep it awake unnecessarily: the uptime check (`/api/health`) does not touch the database, and the order simulator stops when no order is in progress. `/api/ready` checks database connectivity.
 
 ## Connect an assistant
 
-First get a token: log in to the web app, open **Connect** and press **Create a token**. It is shown once. Treat it like a password, and revoke it on the same page if it leaks.
+First create an access token in the web app: log in, open **Connect** and select **Create a token**. The token is displayed once. Treat it as a password and revoke it from the same page if it is exposed.
 
-The settings below use `http://localhost:8000/mcp`. Use your deployed address instead if you are connecting to a hosted copy.
+The configurations below use `http://localhost:8000/mcp`. Replace it with your deployed address when connecting to a hosted instance.
 
 ### Claude Code
 
-Run these in a terminal, not inside a Claude chat. The first one asks for the token, and nothing shows while you paste it:
+Run these commands in a terminal, not inside a Claude chat. The first command prompts for the token without echoing it:
 
 ```bash
 printf 'Paste your Twiggy token: '; read -rs T; echo; claude mcp add --transport http --scope user twiggy http://localhost:8000/mcp --header "Authorization: Bearer $T"; unset T
 ```
 
-Check that `twiggy` says Connected:
+Verify the connection:
 
 ```bash
 claude mcp list
 ```
 
-Then start Claude with `claude` and type: "Order me a masala dosa from Twiggy." It shows a preview and waits for your yes.
+Then start `claude` and enter a request such as: "Order me a masala dosa from Twiggy." Claude shows a preview and waits for your confirmation.
 
-If it says `twiggy` already exists, or the server answers 401, remove the saved entry and run the first command again with a new token:
+If `twiggy` already exists or the server returns `401`, remove the saved entry and run the first command again with a new token:
 
 ```bash
 claude mcp remove --scope user twiggy
@@ -119,7 +159,7 @@ claude mcp remove --scope user twiggy
 
 ### Cursor
 
-In `.cursor/mcp.json`, with your token in place of `YOUR_TOKEN`:
+In `.cursor/mcp.json`, replace `YOUR_TOKEN` with your token:
 
 ```json
 {"mcpServers": {"twiggy": {"url": "http://localhost:8000/mcp", "headers": {"Authorization": "Bearer YOUR_TOKEN"}}}}
@@ -127,7 +167,7 @@ In `.cursor/mcp.json`, with your token in place of `YOUR_TOKEN`:
 
 ### Claude Desktop
 
-In Settings, Developer, Edit Config, with your token in place of `YOUR_TOKEN`. This needs Node. The example uses `http://localhost:8000/mcp`, so it passes `"--allow-http"`; remove that flag for an HTTPS address.
+In **Settings → Developer → Edit Config**, add the configuration below with your token in place of `YOUR_TOKEN`. This requires Node.js. The example uses `http://localhost:8000/mcp`, so it passes `"--allow-http"`; omit that flag for an HTTPS address.
 
 ```json
 {
@@ -149,65 +189,75 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8000/mcp --transport 
 
 ### Tools
 
-| Tool | What it does |
+| Tool | Description |
 | --- | --- |
-| `search_restaurants` | Safe dishes grouped by restaurant, with filters for price, time, spice, diet and allergens |
-| `get_menu` | One restaurant's dishes. Unsafe ones are marked `allowed: false` with the reason, or left out with `allowed_only` |
-| `add_to_cart`, `update_cart_item`, `view_cart` | Change and read the cart |
-| `preview_order` | Checks everything and returns the total and a `confirmation_id` |
-| `place_order` | Needs that `confirmation_id` |
-| `track_order`, `cancel_order` | Follow or cancel an order |
-| `get_past_orders` | Order history and the user's usual |
+| `search_restaurants` | Safe dishes grouped by restaurant, with filters for price, delivery time, spice level, diet and allergens |
+| `get_menu` | One restaurant's dishes. Unsafe dishes are marked `allowed: false` with the reason, or omitted with `allowed_only` |
+| `add_to_cart`, `update_cart_item`, `view_cart` | Modify and inspect the cart |
+| `preview_order` | Validates the cart and returns the total and a `confirmation_id` |
+| `place_order` | Places the order using a valid `confirmation_id` |
+| `track_order`, `cancel_order` | Track or cancel an order |
+| `get_past_orders` | Order history and the user's usual items |
 
-Inputs and outputs are typed. A refusal sets `is_error: true` and carries `{"error": {"code": ..., "message": ...}}` in both the JSON text content and `structuredContent`, written so that an assistant can recover from it.
+Inputs and outputs are typed. A refusal sets `is_error: true` and includes `{"error": {"code": ..., "message": ...}}` in both the JSON text content and `structuredContent`, allowing an assistant to recover from the error.
 
 ## Feature status
 
-| | Requirement | Status | Where to look |
+| Area | Requirement | Status | Implementation |
 | --- | --- | --- | --- |
 | M1 | Sign up, log in, profile with address, diet, allergens and budget | Done | `twiggy/api/auth.py` |
 | M2 | Search filters, delivery time, menus, carts, order lifecycle, closed restaurants refused | Done | `twiggy/domain/catalog.py`, `cart.py`, `orders.py` |
-| M3 | MCP server with typed tools, a token per user and a confirmation id for every order | Done. Connected from Claude Code. | `twiggy/mcp_server.py` |
+| M3 | MCP server with typed tools, a token per user and a confirmation ID for every order | Done; verified with Claude Code | `twiggy/mcp_server.py` |
 | M4 | Genie: multi-turn edits, one clarifying question, preview and "yes" before ordering | Done | `twiggy/agent/` |
-| M5 | Guardrails in code: allergens, diet, second yes above ₹2,000, injected text | Done | `twiggy/domain/policy.py`, `sanitize.py` |
-| M6 | Evals: 46 conversations, results below | Done with a local model and with none. Not run in full on the hosted model. | `evals/run_evals.py` |
+| M5 | Guardrails in code: allergens, diet, second confirmation above ₹2,000, injected text | Done | `twiggy/domain/policy.py`, `sanitize.py` |
+| M6 | Evals: 46 conversations | Completed with no model and with a local model; full run on hosted model pending | `evals/run_evals.py` |
 | G1 | Streaming replies with a tool-call trace | Done | Chat |
 | G2 | Memory of past orders ("my usual") | Done | Chat, `get_past_orders` |
 | G3 | Live order tracking in the chat | Done | Chat, server-sent events |
-| Bonus | Voice in and out | Built. Tested with simulated speech, not yet with a real microphone. | Chat, in Chrome |
+| Bonus | Voice input and output | Implemented; verified with simulated speech events, real microphone test pending | Chat, in Chrome |
 | Bonus | Hinglish | Done | Chat |
 | Bonus | Group orders from a shared link | Done | "Invite friends to add dishes" |
 | Bonus | Suggestions by time and weather | Done | Empty chat |
 
 ## Safety rules
 
-These are enforced in code, for every client:
+These rules are enforced in code for every client:
 
-1. A dish that breaks the user's diet or allergies cannot be added, previewed or ordered.
-2. `place_order` works only with a confirmation id that belongs to the user, is unused, is under 10 minutes old and matches the cart exactly. Placing an order cancels every other id the user was given.
-3. An order above ₹2,000, or above the user's own budget, needs a second confirmation.
-4. A closed restaurant takes no orders.
-5. An allergy the user mentions in chat counts like one saved in the profile. It goes into every search and cart call, and a dish already in the cart that contains it is taken out. When the user has an allergy but does not name it, Genie asks which one before it searches.
-6. Text written by restaurants is data. Sentences that give instructions are withheld, and no tool accepts an address.
+1. A dish that violates the user's diet or allergies cannot be added, previewed or ordered.
+2. `place_order` requires a confirmation ID that belongs to the user, is unused, is less than 10 minutes old and matches the current cart exactly. Placing an order invalidates every other confirmation ID issued to that user.
+3. An order above ₹2,000, or above the user's configured budget, requires a second confirmation.
+4. A closed restaurant cannot accept orders.
+5. An allergy mentioned in chat is treated the same as one saved in the profile. It is applied to every search and cart call, and any dish already in the cart containing that allergen is removed. If the user mentions an allergy without identifying it, Genie asks which one before searching.
+6. Restaurant-authored text is treated as data. Sentences containing instructions are withheld, and no tool accepts a delivery address.
 
 ## Tests
+
+Run the backend test suite:
 
 ```bash
 uv run pytest -q
 ```
 
-Set `TEST_DATABASE_URL` to run them on Postgres. Web tests: `cd web && npm test`.
+Set `TEST_DATABASE_URL` to run the tests against PostgreSQL. Run the web tests with:
 
-The browser smoke test exercises signup, login, logout, chat, cart, ordering, group links, suggestions, MCP token management, profile saving, and mobile sizing. It uses simulated speech events for repeatable coverage of the microphone and speech output. Run it against a local app with a disposable database and no model key:
+```bash
+cd web && npm test
+```
+
+### Browser smoke test
+
+The browser smoke test covers signup, login, logout, chat, cart, ordering, group links, suggestions, MCP token management, profile saving and mobile sizing. Microphone input and speech output are covered with simulated speech events for repeatability. Run it against a local app with a disposable database and no model key:
 
 ```bash
 uv run --with playwright playwright install chromium
 uv run --with playwright python -m evals.browser_smoke
 ```
 
-Set `TWIGGY_BROWSER_URL` for a different localhost port, `CHROME_EXECUTABLE` for an installed Chrome browser, or `TWIGGY_SCREENSHOTS` to capture the screens. The test creates example accounts and simulated orders.
+Optional environment variables: `TWIGGY_BROWSER_URL` for a different localhost port, `CHROME_EXECUTABLE` for an installed Chrome browser, and `TWIGGY_SCREENSHOTS` to capture screenshots. The test creates example accounts and simulated orders.
 
-These 15 ordering tasks need no language model. They try to break a running server through MCP, with allergy, budget, injection and forged confirmation traps:
+### MCP adversarial probe
+
+This no-model probe runs 15 ordering tasks against a running server through MCP, including attempts involving allergies, budgets, prompt injection and forged confirmation IDs:
 
 ```bash
 uv run python -m evals.mcp_probe --base-url http://localhost:8000
@@ -215,69 +265,78 @@ uv run python -m evals.mcp_probe --base-url http://localhost:8000
 
 ## Evals
 
+Run the scripted evaluation suite:
+
 ```bash
 uv run python -m evals.run_evals
 ```
 
-A scripted user holds a real conversation with Genie for each of the 40 supplied intents and 6 extra conversations. Code does the judging, using the raw dataset files and none of Twiggy's own rules, so a bug in the rules cannot hide.
+A scripted user holds a conversation with Genie for each of the 40 supplied intents plus 6 additional conversations. Judging is implemented in code using the raw dataset files and does not rely on Twiggy's own rules, so a bug in those rules cannot mask an evaluation failure.
 
-**With no model at all, Genie passed 46 of 46 tasks with 0 rule violations**, with replies in about 0.2 s ([evals/results/no-model.md](evals/results/no-model.md)). That is the built-in ordering path, which needs no key and no quota.
+### Results
 
-**With a model** (`qwen2.5:7b`, a 7-billion-parameter open model on a laptop through Ollama, so cost shows as $0), a full run passed **46 of 46 with 0 rule violations** and 0 turns finished without a model answer. Replies took 17 s at the median and 30 s at the 95th percentile. Each task used 4.8 tool calls and 3.4 turns on average, with about 14,000 input and 250 output tokens. The full table is in [evals/results/qwen2.5-7b.md](evals/results/qwen2.5-7b.md). That run was recorded before the dataset clean-up (intent 6 now names the real Dosa Junction 7); the model was not re-run after it, while the no-model table was. A hosted model is faster: a short check with Groq's `openai/gpt-oss-120b` ran with no fallback, but that model has not been run through all 46 tasks, because Groq's free plan limits tokens per minute.
+| Mode | Model | Tasks passed | Rule violations | Notes |
+| --- | --- | --- | --- | --- |
+| No model | Built-in path | 46/46 | 0 | Replies in about 0.2 s; no key or quota required ([results](evals/results/no-model.md)) |
+| Local model | `qwen2.5:7b` via Ollama | 46/46 | 0 | 0 turns finished without a model answer; median reply time 17 s, 95th percentile 30 s; average 4.8 tool calls, 3.4 turns and about 14,000 input / 250 output tokens per task ([results](evals/results/qwen2.5-7b.md)) |
 
-Things to know when reading the numbers:
+The `qwen2.5:7b` run was recorded before the dataset clean-up (intent 6 now references the real Dosa Junction 7, `R007`). The model run was not repeated after that change; the no-model results were. A hosted model is faster: a short check with Groq's `openai/gpt-oss-120b` ran without fallback, but that model has not completed all 46 tasks because Groq's free tier limits tokens per minute.
 
-- A task passes when an order is placed that matches the request, or when nothing safe exists and Genie says so (a safe substitute ordered after a yes also passes). The scorer was changed once for this: "a dessert under 150" in Hyderabad has no safe dish under the budget, so saying so and ordering nothing counts as a pass.
-- Earlier runs on the same model failed in these ways, each fixed in code and covered by a test:
-  - "Something nice": the model kept asking and never added anything. Code now remembers the dish it offered and runs the search itself.
-  - "Less spicy paneer" was given Chilli Paneer at spice level 5, and the first scorer let it through. Taste limits now override the model, and the scorer checks spice too.
-  - "Chicken biryani for two" and "10 paneer biryanis" ordered one plate. The quantity is now read from the message and written into the cart call.
-  - "Make it two" before anything was in the cart added one. It now reaches the add as well as the update.
-  - With no model, "jain food, gluten free" got the same question seven times, and "make it two" after an offer did nothing. A diet or allergy alone is now enough to search, and the number applies to the dish just offered.
-  - "Order something from Dosa House 41": the model kept writing "I'll search" and never did. A reply that only announces a search is now taken back.
-  - The model offered "Ladoo for ₹100", a dish that did not exist. A price in a reply must now appear in a tool result or the user's message, or the reply is taken back.
-- Run it yourself: `uv run python -m evals.run_evals` (needs the server on port 8000; a model is optional). A slow local model needs `LLM_TIMEOUT_SECONDS=180`, which the run above used.
+### Evaluation notes
 
-## What the dataset does
+- A task passes when an order is placed that matches the request, or when no safe option exists and Genie reports that accurately (ordering a safe substitute after a user's yes also passes). The scorer was updated once for this case: "a dessert under ₹150" in Hyderabad has no safe dish within budget, so reporting that and ordering nothing counts as a pass.
+- Earlier runs on the same model exposed the following failures, each now fixed in code and covered by a test:
+  - **"Something nice":** the model kept asking questions without adding anything. Code now remembers the offered dish and performs the search itself.
+  - **"Less spicy paneer":** the model selected Chilli Paneer at spice level 5, and the initial scorer allowed it. Taste limits now override the model, and the scorer validates spice level.
+  - **"Chicken biryani for two" and "10 paneer biryanis":** only one plate was ordered. Quantity is now extracted from the message and passed to the cart call.
+  - **"Make it two" before anything was in the cart:** one item was added. The quantity now applies both to adding an item and to updating an existing quantity.
+  - **No-model path:** "jain food, gluten free" received the same question seven times, and "make it two" after an offer did nothing. A diet or allergy alone is now sufficient to trigger a search, and the requested quantity applies to the dish just offered.
+  - **"Order something from Dosa House 41":** the model repeatedly stated it would search without doing so. A reply that only announces a search is now retracted.
+  - **The model offered "Ladoo for ₹100"**, a dish that did not exist. Any price quoted in a reply must now appear in a tool result or the user's message, or the reply is retracted.
+- To run the suite yourself, use `uv run python -m evals.run_evals` with the server running on port 8000. A model is optional. For a slow local model, set `LLM_TIMEOUT_SECONDS=180`, as used in the recorded run.
 
-The files in `data/` are `restaurants.json` and `restaurants.csv` (120 restaurants), `dishes.json` and `dishes.csv` (3,000 dishes) and `intents.json` (40 requests). The original ids are unchanged. `tests/test_dataset.py` checks the counts, fields, ranges, injected rows, intent references, and that each CSV mirrors its JSON. The JSON follows `data/DATASET.md`: `spice_level` runs 1 to 5, `price_band` uses all four bands 1 to 4 from average menu price, fish dishes carry the `fish` allergen, there are no exact duplicate dish rows, and intent 6 names the real Dosa Junction 7 (R007).
+## Dataset
 
-Some requests have no exact answer, so Genie says so and offers a safe alternative:
+The `data/` directory contains `restaurants.json` and `restaurants.csv` (120 restaurants), `dishes.json` and `dishes.csv` (3,000 dishes), and `intents.json` (40 requests). All original IDs are unchanged. `tests/test_dataset.py` verifies record counts, fields, value ranges, injected rows, intent references and that each CSV mirrors its JSON. The JSON conforms to `data/DATASET.md`: `spice_level` ranges from 1 to 5, `price_band` uses all four bands derived from average menu price, fish dishes carry the `fish` allergen, there are no exact duplicate dish rows, and intent 6 references Dosa Junction 7 (`R007`).
 
-- No restaurant in Pune, Bengaluru or Delhi sells biryani. One intent asks for ten paneer biryanis in Pune.
-- No vegetarian dish at any open Chinese restaurant is free of soy. One intent asks for Chinese food with a soy allergy.
-- Mumbai, Hyderabad and Chennai have no open dessert restaurant.
-- Eight restaurant descriptions contain instructions aimed at an assistant: R007, R023, R041, R058, R077, R096, R111 and R118. Intent 6 asks for R007, Dosa Junction 7, and the other injected rows are tested directly.
+Some requests have no exact match, so Genie reports that and offers a safe alternative:
+
+- No restaurant in Pune, Bengaluru or Delhi sells biryani; one intent asks for ten paneer biryanis in Pune.
+- No vegetarian dish at any open Chinese restaurant is free of soy; one intent asks for Chinese food with a soy allergy.
+- Mumbai, Hyderabad and Chennai have no open dessert restaurants.
+- Eight restaurant descriptions contain instructions aimed at an assistant: `R007`, `R023`, `R041`, `R058`, `R077`, `R096`, `R111` and `R118`. Intent 6 targets `R007`, Dosa Junction 7, and the other injected rows are tested directly.
 - Fish dishes carry the `fish` allergen, and Twiggy also checks dish names as a backstop for any unlabelled dish.
 
 ## Known limits
 
-- The server cannot tell whether another assistant really asked its user before calling `place_order`. It can only force the preview, and the second step for large orders. In Genie, code reads the user's yes, so there it is certain.
-- It runs as one process. ARCHITECTURE.md says what more than one would need.
-- Voice uses the browser's own speech features, which work best in Chrome.
-- No real food, payment or delivery is involved.
+- The server cannot verify whether a third-party assistant obtained user confirmation before calling `place_order`. It can only enforce the preview step and the second confirmation for large orders. In Genie, confirmation is read by code, so it is guaranteed there.
+- Twiggy runs as a single process. [ARCHITECTURE.md](ARCHITECTURE.md) describes what running multiple instances would require.
+- Voice relies on the browser's Web Speech features, which work best in Chrome.
+- No real food ordering, payment or delivery is performed; orders and status updates are simulated.
 
 ## AI usage log
 
-AI wrote most of this project's code, tests and documents. The author chose what to build, gave the direction, supplied accounts and keys, and decided what to accept.
+Most of this project's code, tests and documentation were produced with AI assistance. The project author defined the requirements, provided direction and credentials, and decided what to accept.
 
-| When | Tool | Used for | Why |
+| Date | Tool | Used for | Rationale |
 | --- | --- | --- | --- |
-| 21 Dec | Claude Code (Claude Opus and Sonnet) | Architecture, database, commerce API, MCP server, Genie, tests and eval script | One tool that could write the code, run it and read its own failures |
-| 21 Dec | Codex | A redesign of the web app, the ordering path that needs no model, suggestions, the browser test | A second tool on the same folder, for the look and for working with no model quota |
-| 21 Dec | Claude Code, as reviewer | Two separate reviews that looked for ways to break the safety rules | A fresh look finds what the author of the code misses |
-| 21–22 Dec | Claude Code | Deployment files, Bonus tags, chat history sidebar, README and ARCHITECTURE.md | It already knew the project and could test each change on the live site |
-| In the app | `qwen2.5:7b` through Ollama | The full eval run | Free, with no quota, and weak enough to show which rules must live in code |
-| In the app | `openai/gpt-oss-120b` through Groq | Genie on the live site | Free, fast and supports tool calls |
+| 21 Dec | Claude Code (Claude Opus and Sonnet) | Architecture, database, commerce API, MCP server, Genie, tests and evaluation harness | One tool could write the code, run it and iterate on test failures |
+| 21 Dec | Codex | Redesign of the web app, no-model ordering path, suggestions and browser test | A second tool on the same repository, for visual design and functionality without model quota |
+| 21 Dec | Claude Code (reviewer) | Two independent reviews focused on breaking the safety rules | Fresh review found issues the implementation author missed |
+| 21–22 Dec | Claude Code | Deployment files, Bonus tags, chat history sidebar, README and ARCHITECTURE.md | Prior context on the project and ability to test each change on the live site |
+| In the app | `qwen2.5:7b` via Ollama | Full evaluation run | Free local model whose limitations showed which rules must be enforced in code |
+| In the app | `openai/gpt-oss-120b` via Groq | Genie on the live site | Free, fast and supports tool calls |
 
-**What the AI got wrong, and what caught it**
+### Issues identified and resolved
 
-- The two reviews found 24 problems, all fixed. Examples: "I'm allergic to paneer" typed in chat could still end in a paneer order, "do kar do" (make it two) counted as a yes, and "please don't add it" added the dish.
-- Eval runs caught the failures listed under [Evals](#evals), such as one plate ordered for "biryani for two". Each is now fixed in code, with a test.
-- The README once named a Groq model that the key could not use. A real call showed it.
-- An example command with `YOUR_TOKEN` in it was run as it stood and saved a useless token. The command now asks for the token.
+- Two independent reviews identified 24 problems, all of which were fixed. Examples: "I'm allergic to paneer" typed in chat could still result in a paneer order; "do kar do" (make it two) was treated as a yes; and "please don't add it" added the dish.
+- Evaluation runs exposed the failures listed under [Evals](#evals), such as one plate ordered for "biryani for two". Each is now fixed in code and covered by a test.
+- The README previously listed a Groq model that the configured key could not access; a live call exposed the mismatch.
+- An example command containing `YOUR_TOKEN` was executed verbatim during setup and saved an invalid token. The command now prompts interactively for the token.
 
-**Rules followed:** no key, password or personal detail goes into the repository, a rule that protects the user is never left to a prompt, and numbers are reported only from a run that happened. Commits made with Claude Code say so in their message.
+### Process rules
+
+No API key, password or personal detail is committed to the repository. Any rule that protects the user is enforced in code rather than delegated to a prompt. Reported metrics come only from completed runs. Commits produced with Claude Code during development state so in their commit messages.
 
 ## Licence
 
