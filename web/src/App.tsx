@@ -89,7 +89,7 @@ function SignedIn({ profile, onProfile }: { profile: Profile; onProfile: (p: Pro
   return (
     <div className="app">
       <header className="bar">
-        <Link to="/" aria-label="Twiggy Genie home">
+        <Link to="/" aria-label="TwiggyGenie home">
           <Wordmark />
         </Link>
         <nav aria-label="Main">

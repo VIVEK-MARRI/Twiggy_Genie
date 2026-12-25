@@ -63,7 +63,7 @@ export function GroupPage() {
   return (
     <div className="app">
       <header className="bar">
-        <Link to="/" aria-label="Twiggy Genie home">
+        <Link to="/" aria-label="TwiggyGenie home">
           <Wordmark />
         </Link>
       </header>

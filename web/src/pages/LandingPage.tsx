@@ -33,15 +33,17 @@ export function LandingPage({ problem }: { problem: string }) {
       </main>
       <footer className="close">
         <div className="wrap">
-          <p className="kicker">Ready when you are</p>
-          <h2>Say it. Genie orders it.</h2>
-          <div className="close-actions">
-            <Link className="button" to="/start">
-              Start ordering
-            </Link>
-            <Link className="button button-paper" to="/signup">
-              Create an account
-            </Link>
+          <div className="close-card">
+            <p className="kicker">Ready when you are</p>
+            <h2>Say it. Genie orders it.</h2>
+            <div className="close-actions">
+              <Link className="button" to="/start">
+                Start ordering <Icon name="arrow" />
+              </Link>
+              <Link className="button button-paper" to="/signup">
+                Create an account
+              </Link>
+            </div>
           </div>
           <div className="foot">
             <Wordmark />
@@ -69,7 +71,7 @@ function Header() {
   return (
     <header className="top" data-scrolled={scrolled}>
       <div className="wrap">
-        <a href="#main" aria-label="Twiggy Genie, top of page">
+        <a href="#main" aria-label="TwiggyGenie, top of page">
           <Wordmark />
         </a>
         <nav aria-label="Main">
@@ -110,7 +112,7 @@ function Hero() {
       <div className="wrap">
         <div className="hero-text">
           <h1>
-            Great Indian food,{" "}
+            <span className="hero-line">Great Indian food,</span>{" "}
             <span className="hero-line">
               ordered by <span className="hero-accent">AI.</span>
             </span>
@@ -120,8 +122,22 @@ function Hero() {
             anything that clashes with your diet or allergies, shows you the full bill, and places the order only when you say yes.
           </p>
           <form className="ask" onSubmit={submit}>
+            <span className="ask-place" aria-hidden="true">
+              <Icon name="pin" />
+              <span>
+                <small>Ordering in</small>
+                <strong>6 Indian cities</strong>
+              </span>
+            </span>
+            <span className="ask-divider" aria-hidden="true" />
+            <span className="ask-search" aria-hidden="true">
+              <Icon name="search" />
+            </span>
             <input name="say" aria-label="What do you feel like eating?" placeholder="Masala dosa for two, no peanuts…" maxLength={300} autoComplete="off" />
-            <button className="button">Start ordering</button>
+            <button className="button" type="submit">
+              Start ordering
+              <Icon name="arrow" />
+            </button>
           </form>
           <div className="examples-row">
             <span className="examples-label">Try</span>
@@ -211,7 +227,7 @@ function Scene({ upTo, only = false }: { upTo: number; only?: boolean }) {
       <li>Checked the bill, address and allergy rules</li>
     </ol>,
     <div className="scene-bill">
-      <strong>Sweet Corner 85</strong>
+      <strong>Udupi Tiffins</strong>
       <div>
         <VegMark type="veg" />
         <span>2 × Masala Dosa</span>
@@ -221,7 +237,7 @@ function Scene({ upTo, only = false }: { upTo: number; only?: boolean }) {
     </div>,
     <>
       <p className="you">Yes</p>
-      <p className="scene-update">Sweet Corner 85 is cooking your food</p>
+      <p className="scene-update">Udupi Tiffins is cooking your food</p>
     </>,
   ];
   return (
@@ -400,7 +416,7 @@ function MoreWays() {
           <article className="way way-usual">
             <div className="scene">
               <p className="you">My usual, please</p>
-              <p className="usual-reply">2 × Masala Dosa from Sweet Corner 85, {rupees(544)}. Shall I place it?</p>
+              <p className="usual-reply">2 × Masala Dosa from Udupi Tiffins, {rupees(544)}. Shall I place it?</p>
             </div>
             <div>
               <h3>Your usual, one message away</h3>
@@ -448,11 +464,11 @@ function Assistants() {
           <p className="kicker">04 — AI assistants</p>
           <h2>Plug Genie into your own AI assistant.</h2>
           <p className="lead">
-            Twiggy speaks MCP. Add it to Claude Desktop, Cursor or any compatible assistant with a personal token — same menus, same
+            TwiggyGenie speaks MCP. Add it to Claude Desktop, Cursor or any compatible assistant with a personal token — same menus, same
             safety rules, same yes-before-ordering. Your cart on this page updates live.
           </p>
           <Link className="button" to="/start" state={{ next: "/connect" }}>
-            Connect an assistant
+            Connect an assistant <Icon name="arrow" />
           </Link>
         </div>
         <div className="calls-card">

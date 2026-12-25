@@ -1,6 +1,6 @@
-# Twiggy Genie
+# TwiggyGenie
 
-Twiggy Genie is a conversational food-ordering application. Tell Genie what you feel like eating, and it finds dishes that are safe for your diet, allergies, budget and timing, builds a cart, shows you the order preview, and places the order only after you explicitly confirm.
+TwiggyGenie is a conversational food-ordering application. Tell Genie what you feel like eating, and it finds dishes that are safe for your diet, allergies, budget and timing, builds a cart, shows you the order preview, and places the order only after you explicitly confirm.
 
 Twiggy runs as a single Python service composed of three integrated parts:
 

@@ -55,7 +55,7 @@ export function WelcomePage({ mode, onReady }: { mode: Mode; onReady: (profile: 
     <div className="welcome" data-mode={mode}>
       <main>
         <header>
-          <Link to="/" aria-label="Twiggy Genie home">
+          <Link to="/" aria-label="TwiggyGenie home">
             <Wordmark />
           </Link>
           <Link to={mode === "login" ? "/signup" : "/login"} state={intent} replace className="quiet">
