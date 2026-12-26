@@ -47,7 +47,6 @@ export function LandingPage({ problem }: { problem: string }) {
           </div>
           <div className="foot">
             <Wordmark />
-            <p>A demo with made-up restaurants and a synthetic menu. No real food is ordered and nothing is charged.</p>
             <nav aria-label="Footer">
               <a href="#order">How it works</a>
               <a href="#safety">Food safety</a>
@@ -197,7 +196,6 @@ function Hero() {
               ))}
             </ul>
           </div>
-          <p className="hero-note">A demo with made-up restaurants and a synthetic menu. Nothing is ordered or charged.</p>
         </div>
         <div className="hero-demo">
           <HeroDemo />

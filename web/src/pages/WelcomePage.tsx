@@ -121,7 +121,6 @@ export function WelcomePage({ mode, onReady }: { mode: Mode; onReady: (profile: 
               {mode === "try" ? "Create an account instead" : "Try it without an account"}
             </Link>
           </div>
-          <p className="note">This is a demo with made-up restaurants and a synthetic menu. No real food is ordered and nothing is charged.</p>
         </form>
       </main>
       <aside className="welcome-side" aria-label="Rules Genie will follow">
