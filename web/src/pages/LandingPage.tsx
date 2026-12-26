@@ -60,32 +60,78 @@ export function LandingPage({ problem }: { problem: string }) {
   );
 }
 
+const NAV_LINKS = [
+  { href: "#order", label: "How it works" },
+  { href: "#safety", label: "Food safety" },
+  { href: "#ways", label: "Group & voice" },
+  { href: "#assistants", label: "AI assistants" },
+];
+
 function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     const check = () => setScrolled(window.scrollY > 24);
     check();
     window.addEventListener("scroll", check, { passive: true });
     return () => window.removeEventListener("scroll", check);
   }, []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+  const closeMenu = () => setMenuOpen(false);
   return (
-    <header className="top" data-scrolled={scrolled}>
+    <header className="top" data-scrolled={scrolled} data-menu={menuOpen ? "open" : "closed"}>
       <div className="wrap">
-        <a href="#main" aria-label="TwiggyGenie, top of page">
+        <a href="#main" aria-label="TwiggyGenie, top of page" onClick={closeMenu}>
           <Wordmark />
         </a>
         <nav aria-label="Main">
-          <a href="#order">How it works</a>
-          <a href="#safety">Food safety</a>
-          <a href="#ways">Group &amp; voice</a>
-          <a href="#assistants">AI assistants</a>
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
         </nav>
         <div className="top-actions">
-          <Link to="/login" className="top-login">
+          <Link to="/login" className="top-login" onClick={closeMenu}>
             Log in
           </Link>
-          <Link to="/start" className="button">
+          <Link to="/start" className="button" onClick={closeMenu}>
             Start ordering
+          </Link>
+          <button
+            type="button"
+            className="landing-menu-toggle"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="landing-mobile-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <Icon name={menuOpen ? "close" : "menu"} />
+          </button>
+        </div>
+      </div>
+      <div className="landing-mobile-nav" id="landing-mobile-nav" data-open={menuOpen}>
+        <nav aria-label="Mobile">
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} href={link.href} onClick={closeMenu}>
+              <span>{link.label}</span>
+              <Icon name="chevron" />
+            </a>
+          ))}
+        </nav>
+        <div className="landing-mobile-actions">
+          <Link to="/login" className="button button-paper" onClick={closeMenu}>
+            Log in
+          </Link>
+          <Link to="/start" className="button" onClick={closeMenu}>
+            Start ordering <Icon name="arrow" />
           </Link>
         </div>
       </div>

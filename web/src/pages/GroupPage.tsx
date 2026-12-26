@@ -1,6 +1,7 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { ApiError, call, type Diet, type GroupInfo, type GroupView, rupees } from "../api";
+import { BackButton } from "../components/BackButton";
 import { AllergenPicker, DIETS } from "../components/ProfileFields";
 import { VegMark } from "../components/VegMark";
 import { Wordmark } from "../components/Wordmark";
@@ -62,10 +63,13 @@ export function GroupPage() {
 
   return (
     <div className="app">
-      <header className="bar">
-        <Link to="/" aria-label="TwiggyGenie home">
-          <Wordmark />
-        </Link>
+      <header className="bar bar-simple">
+        <div className="bar-left">
+          <BackButton fallback="/" />
+          <Link to="/" aria-label="TwiggyGenie home" className="bar-brand">
+            <Wordmark />
+          </Link>
+        </div>
       </header>
       <main className="page page-group">
         {!ended && !problem && !view && !info && <p role="status">Opening the group order…</p>}

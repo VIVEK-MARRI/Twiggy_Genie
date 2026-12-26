@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from "react-router";
 import { ApiError, call, type Profile, SIGNED_OUT } from "./api";
+import { BackButton } from "./components/BackButton";
 import { Wordmark } from "./components/Wordmark";
 import { ChatPage } from "./pages/ChatPage";
 import { ConnectPage } from "./pages/ConnectPage";
@@ -68,6 +69,8 @@ function CarryOn() {
 
 function SignedIn({ profile, onProfile }: { profile: Profile; onProfile: (p: Profile | null) => void }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isHome = location.pathname === "/";
   const [logoutError, setLogoutError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
   const logout = async () => {
@@ -88,10 +91,13 @@ function SignedIn({ profile, onProfile }: { profile: Profile; onProfile: (p: Pro
   };
   return (
     <div className="app">
-      <header className="bar">
-        <Link to="/" aria-label="TwiggyGenie home">
-          <Wordmark />
-        </Link>
+      <header className="bar bar-app">
+        <div className="bar-left">
+          {!isHome && <BackButton fallback="/" />}
+          <Link to="/" aria-label="TwiggyGenie home" className="bar-brand">
+            <Wordmark />
+          </Link>
+        </div>
         <nav aria-label="Main">
           <NavLink to="/" end>
             Chat
@@ -100,9 +106,11 @@ function SignedIn({ profile, onProfile }: { profile: Profile; onProfile: (p: Pro
           <NavLink to="/connect">Connect</NavLink>
           <NavLink to="/profile">Profile</NavLink>
         </nav>
-        <button type="button" className="bar-logout" onClick={logout} disabled={loggingOut}>
-          {loggingOut ? "Logging out…" : "Log out"}
-        </button>
+        <div className="bar-actions">
+          <button type="button" className="bar-logout" onClick={logout} disabled={loggingOut}>
+            {loggingOut ? "Logging out…" : "Log out"}
+          </button>
+        </div>
       </header>
       {logoutError && <p className="warning" role="alert">{logoutError}</p>}
       <Routes>
