@@ -8,10 +8,10 @@ on:
 permissions: {}
 jobs:
   health:
-    if: vars.PUBLIC_URL != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - run: curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 90 "$PUBLIC_URL/api/health"
         env:
-          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+          # Set the PUBLIC_URL repository variable to point at another deployment.
+          PUBLIC_URL: ${{ vars.PUBLIC_URL || 'https://twiggy-genie-silk-delta.vercel.app' }}
