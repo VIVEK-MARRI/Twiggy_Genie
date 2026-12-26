@@ -32,7 +32,7 @@ flowchart LR
 | Part | Address |
 | --- | --- |
 | Web app, on Vercel | https://twiggy-genie-silk-delta.vercel.app |
-| API, MCP and a second copy of the web app, on Render | https://twiggy-genie-rbpu.onrender.com |
+| API, MCP and a second copy of the web app, on Render | https://twiggy-genie-u8uv.onrender.com |
 
 - **Vercel only serves files.** [web/vercel.json](web/vercel.json) passes `/api` and `/mcp` on to Render, so the browser sees one site and the login cookie needs no cross-site rules. All logic and data are on Render.
 - **Assistants connect to Render directly.** `/mcp` also works through Vercel, but that adds a hop for nothing.
