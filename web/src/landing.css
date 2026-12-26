@@ -2982,3 +2982,168 @@
     transform: none !important;
   }
 }
+
+/* ---------- Mobile navigation ---------- */
+.landing .landing-menu-toggle {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1.5px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  padding: 0;
+  background: rgb(255 255 255 / 0.1);
+  color: inherit;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease-out);
+}
+.landing .landing-menu-toggle .icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.landing .landing-menu-toggle:active {
+  transform: scale(0.95);
+}
+.landing .top[data-scrolled="true"] .landing-menu-toggle,
+.landing .top[data-menu="open"] .landing-menu-toggle {
+  border-color: var(--z-line);
+  background: #fff;
+  box-shadow: 0 10px 20px -16px rgb(33 23 21 / 0.35);
+  color: var(--z-ink);
+}
+.landing .landing-mobile-nav {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 0;
+  left: 0;
+  gap: 0.8rem;
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
+  border-bottom: 1px solid var(--z-line);
+  padding: 0.8rem 1.125rem 1.15rem;
+  background: var(--z-paper);
+  box-shadow: 0 28px 48px -30px rgb(40 2 8 / 0.55);
+  color: var(--z-ink);
+}
+.landing .top[data-menu="open"] {
+  border-bottom-color: var(--z-line);
+  background: rgb(255 253 251 / 0.97);
+  box-shadow: 0 14px 36px -28px rgb(80 20 20 / 0.4);
+  color: var(--z-ink);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+.landing .top[data-menu="open"] .wordmark svg rect {
+  fill: var(--z-ink);
+}
+.landing .top[data-menu="open"] .wordmark-text > span {
+  color: var(--z-red);
+}
+.landing .top[data-menu="open"] .top-actions .button {
+  background: var(--z-red);
+  box-shadow: 0 12px 24px -14px rgb(226 55 68 / 0.8);
+  color: #fff;
+}
+.landing .top .landing-mobile-nav nav {
+  display: grid;
+  gap: 0.15rem;
+}
+.landing .top .landing-mobile-nav nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 14px;
+  padding: 0.78rem 0.9rem;
+  color: var(--z-ink);
+  font-size: 0.96rem;
+  font-weight: 650;
+  text-decoration: none;
+  opacity: 1;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.landing .top .landing-mobile-nav nav a .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--z-red);
+  transition: transform 160ms var(--ease-out);
+}
+.landing .landing-mobile-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  border-top: 1px solid var(--z-line);
+  padding-top: 0.85rem;
+}
+.landing .top .landing-mobile-actions .button {
+  display: inline-flex;
+  width: 100%;
+  min-height: 2.9rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 0.8rem;
+  background: var(--z-red);
+  box-shadow: 0 12px 24px -14px rgb(226 55 68 / 0.8);
+  color: #fff;
+  font-size: 0.9rem;
+}
+.landing .top .landing-mobile-actions .button-paper {
+  border: 1.5px solid var(--z-line);
+  background: #fff;
+  box-shadow: 0 10px 22px -18px rgb(33 23 21 / 0.35);
+  color: var(--z-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing .landing-menu-toggle:hover {
+    border-color: rgb(255 255 255 / 0.6);
+    background: rgb(255 255 255 / 0.18);
+  }
+  .landing .top[data-scrolled="true"] .landing-menu-toggle:hover,
+  .landing .top[data-menu="open"] .landing-menu-toggle:hover {
+    border-color: rgb(226 55 68 / 0.3);
+    background: var(--z-cream);
+    color: var(--z-red-dark);
+  }
+  .landing .top .landing-mobile-nav nav a:hover {
+    background: var(--z-cream);
+    color: var(--z-red-dark);
+  }
+  .landing .top .landing-mobile-nav nav a:hover .icon {
+    transform: translateX(2px);
+  }
+  .landing .top .landing-mobile-actions .button:hover {
+    background: var(--z-red-dark);
+  }
+  .landing .top .landing-mobile-actions .button-paper:hover {
+    background: var(--z-cream);
+    color: var(--z-red-dark);
+  }
+}
+
+@media (max-width: 62rem) {
+  .landing .top .top-actions .top-login,
+  .landing .top .top-actions > .button {
+    display: none;
+  }
+  .landing .landing-menu-toggle {
+    display: grid;
+  }
+  .landing .landing-mobile-nav[data-open="true"] {
+    display: grid;
+    animation: mobile-nav-in 220ms var(--ease-out);
+  }
+}
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

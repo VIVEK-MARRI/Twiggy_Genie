@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { ApiError, call, type Diet, type Profile, rupees } from "../api";
+import { BackButton } from "../components/BackButton";
 import { Icon } from "../components/Icon";
 import { AllergenPicker, CITIES, DIETS, plain } from "../components/ProfileFields";
 import { Wordmark } from "../components/Wordmark";
@@ -55,9 +56,12 @@ export function WelcomePage({ mode, onReady }: { mode: Mode; onReady: (profile: 
     <div className="welcome" data-mode={mode}>
       <main>
         <header>
-          <Link to="/" aria-label="TwiggyGenie home">
-            <Wordmark />
-          </Link>
+          <div className="welcome-head-left">
+            <BackButton fallback="/" />
+            <Link to="/" aria-label="TwiggyGenie home">
+              <Wordmark />
+            </Link>
+          </div>
           <Link to={mode === "login" ? "/signup" : "/login"} state={intent} replace className="quiet">
             {mode === "login" ? "Create an account" : "Log in"}
           </Link>
