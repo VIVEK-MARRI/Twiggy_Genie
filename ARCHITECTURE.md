@@ -31,7 +31,7 @@ flowchart LR
 
 | Part | Address |
 | --- | --- |
-| Web app, on Vercel | https://twiggy-ai-order-assistant.vercel.app |
+| Web app, on Vercel | https://twiggy-genie-silk-delta.vercel.app |
 | API, MCP and a second copy of the web app, on Render | https://twiggy-genie-rbpu.onrender.com |
 
 - **Vercel only serves files.** [web/vercel.json](web/vercel.json) passes `/api` and `/mcp` on to Render, so the browser sees one site and the login cookie needs no cross-site rules. All logic and data are on Render.
