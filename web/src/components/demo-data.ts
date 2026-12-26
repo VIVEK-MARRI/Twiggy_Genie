@@ -33,7 +33,7 @@ export const PHASES: readonly Phase[] = [
     key: "plate",
     label: "Match plated",
     title: "Match plated",
-    detail: "Udupi Tiffins · 2 × Masala Dosa · ₹544",
+    detail: "Sweet Corner 85 · 2 × Masala Dosa · ₹544",
     tool: "add_to_cart",
   },
   {
@@ -54,7 +54,7 @@ export const PHASES: readonly Phase[] = [
     key: "track",
     label: "Cooking & on the way",
     title: "Cooking & on the way",
-    detail: "Udupi Tiffins → your door · 23 min",
+    detail: "Sweet Corner 85 → your door · 23 min",
     tool: "track_order",
   },
 ];
@@ -101,4 +101,4 @@ export const DEMO_DISHES: readonly DemoDish[] = [
 ];
 
 export const SCREEN_READER_SUMMARY =
-  "Animated kitchen pass. You ask for two vegetarian masala dosas under ₹600 with no peanuts. Genie scans menus across six Indian cities — 120 kitchens and 3,000 dishes — then code checks every dish: peanut, egg and meat dishes are stamped out, while masala dosa and idli sambar stay safe. Two masala dosas from Udupi Tiffins are plated with sambar and chutney. The full bill is ₹544 of your ₹600 budget, and nothing is placed until you press YES. After you confirm, the order is placed and a delivery auto-rickshaw carries a tiffin from Udupi Tiffins to your door in 23 minutes. This is a demo; nothing is ordered.";
+  "Animated kitchen pass. You ask for two vegetarian masala dosas under ₹600 with no peanuts. Genie scans menus across six Indian cities — 120 kitchens and 3,000 dishes — then code checks every dish: peanut, egg and meat dishes are stamped out, while masala dosa and idli sambar stay safe. Two masala dosas from Sweet Corner 85 are plated with sambar and chutney. The full bill is ₹544 of your ₹600 budget, and nothing is placed until you press YES. After you confirm, the order is placed and a delivery auto-rickshaw carries a tiffin from Sweet Corner 85 to your door in 23 minutes. This is a demo; nothing is ordered.";
