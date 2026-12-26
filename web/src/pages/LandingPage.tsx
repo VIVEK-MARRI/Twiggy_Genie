@@ -227,7 +227,7 @@ function Scene({ upTo, only = false }: { upTo: number; only?: boolean }) {
       <li>Checked the bill, address and allergy rules</li>
     </ol>,
     <div className="scene-bill">
-      <strong>Udupi Tiffins</strong>
+      <strong>Sweet Corner 85</strong>
       <div>
         <VegMark type="veg" />
         <span>2 × Masala Dosa</span>
@@ -237,7 +237,7 @@ function Scene({ upTo, only = false }: { upTo: number; only?: boolean }) {
     </div>,
     <>
       <p className="you">Yes</p>
-      <p className="scene-update">Udupi Tiffins is cooking your food</p>
+      <p className="scene-update">Sweet Corner 85 is cooking your food</p>
     </>,
   ];
   return (
@@ -416,7 +416,7 @@ function MoreWays() {
           <article className="way way-usual">
             <div className="scene">
               <p className="you">My usual, please</p>
-              <p className="usual-reply">2 × Masala Dosa from Udupi Tiffins, {rupees(544)}. Shall I place it?</p>
+              <p className="usual-reply">2 × Masala Dosa from Sweet Corner 85, {rupees(544)}. Shall I place it?</p>
             </div>
             <div>
               <h3>Your usual, one message away</h3>

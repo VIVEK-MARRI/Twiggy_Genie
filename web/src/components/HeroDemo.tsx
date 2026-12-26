@@ -561,7 +561,7 @@ export function HeroDemo() {
                     <path d="M 340 164 L 516 164 L 497 186 L 516 208 L 340 208 Z" fill="#7b1421" />
                     <circle cx="354" cy="186" r="4" fill="#ffc247" />
                     <text className="pass-body" x="368" y="191.5" fontSize="16.5" fontWeight="800" fill="#fff8ea">
-                      Udupi Tiffins
+                      Sweet Corner 85
                     </text>
                   </g>
                 </g>
@@ -593,7 +593,7 @@ export function HeroDemo() {
                       ORDER PLACED
                     </text>
                     <text className="pass-display bill-store" x="24" y="76" fontSize="18.5" fontWeight="800" fill="#57101c">
-                      Udupi Tiffins
+                      Sweet Corner 85
                     </text>
                     <text className="pass-body" x="24" y="98" fontSize="13.2" fill="#8a6159">
                       Bengaluru · about 23 min
@@ -692,7 +692,7 @@ export function HeroDemo() {
               </g>
             </g>
 
-            {/* 07 — Tracking: from Udupi Tiffins to a doorstep in 23 minutes */}
+            {/* 07 — Tracking: from Sweet Corner 85 to a doorstep in 23 minutes */}
             <g className="act act-track">
               <circle className="track-sun" cx="500" cy="276" r="94" fill="url(#passSun)" />
               <circle className="track-orbit" cx="500" cy="276" r="104" fill="none" stroke="#e7b75e" strokeOpacity=".7" strokeWidth="1.8" strokeDasharray="2 8" strokeLinecap="round" />
@@ -747,7 +747,7 @@ export function HeroDemo() {
                   </g>
                 ))}
 
-              {/* Udupi Tiffins */}
+              {/* Sweet Corner 85 */}
               <g className="track-store">
                 <ellipse cx="163" cy="354" rx="98" ry="10" fill="#57101c" opacity=".12" />
                 <rect x="90" y="260" width="148" height="94" rx="13" fill="#fffdf8" stroke="#ecd3ab" strokeWidth="1.6" />
@@ -772,7 +772,7 @@ export function HeroDemo() {
                   <circle cx="96" cy="195" r="3" fill="#ffc247" />
                   <circle cx="230" cy="195" r="3" fill="#ffc247" />
                   <text className="pass-body" x="163" y="200" textAnchor="middle" fontSize="14.8" fontWeight="800" fill="#fff8ea">
-                    Udupi Tiffins
+                    Sweet Corner 85
                   </text>
                 </g>
               </g>
