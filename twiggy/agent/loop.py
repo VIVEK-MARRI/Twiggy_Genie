@@ -57,6 +57,7 @@ _CART_EDITS = ("add_to_cart", "update_cart_item")
 _HISTORY_MESSAGES = 24
 _SOMETHING_ELSE = re.compile(r"\b(?:something|anything) else\b|\bkuch aur\b|\banother (?:one|option)\b", re.I)
 _OLD_RESULT_CHARS = 700
+_ORDER_ID = re.compile(r'"order_id"\s*:\s*"([^"]+)"')
 
 
 @dataclass
@@ -130,6 +131,7 @@ class Turn:
         self.corrected = False
         self.new_quantity: int | None = None
         self.had_preview = state.pending is not None  # "cancel" then most likely means that card
+        self.known_orders = self._order_ids(history)  # ids a reply may speak of without placing one
         self.prompt_text = ""  # the cart and budget the prompt states, so those prices are known too
         self.reply_text = ""
 
@@ -506,11 +508,22 @@ class Turn:
         """Does any tool result in this chat contain this text?"""
         return any(needle in str(m.get("content")) for m in [*self.history, *self.new] if m["role"] == "tool")
 
+    def _order_ids(self, messages: list[dict[str, Any]]) -> set[str]:
+        """The order ids in these tool results. Ids of orders, never the word in a sentence."""
+        return {
+            found
+            for m in messages
+            if m["role"] == "tool"
+            for found in _ORDER_ID.findall(str(m.get("content")))
+        }
+
     def _problem(self, reply: str) -> str | None:
         """What is wrong with ending the turn on these words, or None when they are fine."""
         if not reply.strip():
             return "You answered with nothing. Do what the user asked, or say what is missing."
-        ordered = self._in_results('"order_id"')
+        # An order placed in an earlier turn does not make this turn's claim true, and neither does
+        # reading an old order's id with track_order: only a new id this turn counts.
+        ordered = bool(self._order_ids(self.new) - self.known_orders)
         if claim := false_claim(reply, cart_changed=self.cart_changed, order_exists=ordered):
             return f"{claim} Call the tools now to do what the user asked."
         known_from_tools = f"{self._tool_text()}\n{self.prompt_text}"

@@ -5,7 +5,7 @@ import json
 from collections.abc import AsyncIterator
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import text
@@ -16,9 +16,20 @@ from twiggy.db import SessionLocal
 from twiggy.domain import schemas
 from twiggy.domain.catalog import SearchFilters, SortBy
 from twiggy.domain.suggestions import weather_in
-from twiggy.events import subscribe
+from twiggy.events import check_stream_limit, release_stream_limit, subscribe
+from twiggy.security import api_limit
 
-router = APIRouter(prefix="/api", tags=["commerce"])
+# One shared limit for the commerce routes and the MCP tools, per user and per minute.
+_limit = api_limit
+
+
+async def _throttle(user: CurrentUser) -> None:
+    """One shared limit for every logged-in commerce call, per user."""
+    _limit.check(user.id)
+
+
+router = APIRouter(prefix="/api", tags=["commerce"], dependencies=[Depends(_throttle)])
+public_router = APIRouter(prefix="/api", tags=["commerce"])
 
 
 class AddItem(BaseModel):
@@ -134,17 +145,21 @@ async def suggestions(user: CurrentUser) -> schemas.SuggestionsResult:
 @router.get("/events")
 async def events(user: CurrentUser) -> StreamingResponse:
     """Server-sent events: live order status and cart changes for the logged-in user."""
+    check_stream_limit(user.id)
 
     async def stream() -> AsyncIterator[str]:
-        with subscribe(user.id) as queue:
-            yield "retry: 2000\n\n"
-            while True:
-                try:
-                    event = await asyncio.wait_for(queue.get(), timeout=15)
-                except TimeoutError:
-                    yield ": keep-alive\n\n"  # stops proxies from closing an idle stream
-                else:
-                    yield sse(event["type"], event["data"])
+        try:
+            with subscribe(user.id) as queue:
+                yield "retry: 2000\n\n"
+                while True:
+                    try:
+                        event = await asyncio.wait_for(queue.get(), timeout=15)
+                    except TimeoutError:
+                        yield ": keep-alive\n\n"  # stops proxies from closing an idle stream
+                    else:
+                        yield sse(event["type"], event["data"])
+        finally:
+            release_stream_limit(user.id)
 
     return StreamingResponse(
         stream(),
@@ -153,13 +168,13 @@ async def events(user: CurrentUser) -> StreamingResponse:
     )
 
 
-@router.api_route("/health", methods=["GET", "HEAD"])
+@public_router.api_route("/health", methods=["GET", "HEAD"])
 async def health() -> dict[str, str]:
     """The process is up. No database call, so uptime checks do not keep a free database awake."""
     return {"status": "ok"}
 
 
-@router.get("/ready")
+@public_router.get("/ready")
 async def ready() -> dict[str, str]:
     """The database answers too."""
     async with SessionLocal() as session:

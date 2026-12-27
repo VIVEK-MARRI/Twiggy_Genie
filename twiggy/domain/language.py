@@ -21,17 +21,35 @@ _ALLERGEN_WORD = (
 )
 _ALLERGEN_LIST = rf"{_ALLERGEN_WORD}(?:\s*(?:,|/|&|and|or|aur|ya|nor)\s*(?:no\s+)?{_ALLERGEN_WORD})*"
 _ALLERGY_TRIGGER = re.compile(
-    r"\b(?P<adjective>(?:all?erg(?:ic|ik)|anaphylactic)(?:\s+reactions?)?)\b|"
-    r"\b(?P<noun>all?erg(?:y|ies)|intoleran(?:t|ces?))\b|(?P<hindi>एलर्जी)|\b(?P<list>allergens?)\b"
+    r"\b(?P<adjective>(?:all?erg(?:ic|ik)|anaphylactic|sensitiv(?:e)?)(?:\s+reactions?)?)\b|"
+    r"\b(?P<noun>all?erg(?:y|ies)|intoleran(?:t|ces?)|sensitivit(?:y|ies))\b|"
+    r"(?P<hindi>एलर्जी)|\b(?P<list>allergens?)\b"
 )
 # What must stand between the trigger and a list that follows it: "allergic to", "allergies:", "allergy is".
 _ALLERGY_LINK = re.compile(r"\s*(?:(?:to|for|of|from|is|are|hai|with)\b\s*:?|[:\-])")
+_ANYTHING = rf"(?:{_ALLERGEN_LIST}|anything|nothing|something|some\s+foods?|many\s+foods?|certain\s+foods?)"
 _NO_ALLERGY_SAID = re.compile(
-    r"\b(?:no|not|without|isn't|don't have|do not have)\s+(?:(?:any|a|an|really|known|food|have|got)\s+){0,3}"
-    r"all?erg\w*(?:\s+to\s+(?:anything|nothing))?|\ball?erg\w*\s*:?\s*(?:to\s+)?(?:nothing|none|nahi+n?)\b"
+    # "I am not allergic to peanuts", "never allergic to dairy", "not intolerant to anything"
+    rf"\b(?:i(?:'m|\s+am|m)?\s+)?(?:not|never|no longer)\s+"
+    rf"(?:all?erg(?:ic|ik)|intoleran(?:t)?|sensitiv(?:e)?)(?:\s+to)?\s*"
+    rf"(?:any\s+)?{_ANYTHING}?|"
+    # "I don't have a peanut allergy", "do not have any allergies"
+    rf"\b(?:i\s+)?(?:don'?t|do not|doesn'?t|does not|didn'?t|did not|never)\s+(?:have|has|got|had)\s+"
+    rf"(?:(?:any|a|an|food|known|really)\s+){{0,3}}(?:{_ALLERGEN_LIST}\s+)?all?erg\w*"
+    rf"(?:\s+(?:to|for)\s+{_ANYTHING})?|"
+    # "no peanut allergy", "without allergies", "isn't allergic"
+    rf"\b(?:no|not|without|isn'?t|aren'?t|zero)\s+"
+    rf"(?:(?:any|a|an|really|known|food|have|got)\s+){{0,3}}"
+    rf"(?:{_ALLERGEN_LIST}\s+)?all?erg\w*(?:\s+(?:to|for)\s+{_ANYTHING})?|"
+    # "allergy: none", "allergy to nothing", "peanut allergy: none"
+    rf"\b(?:{_ALLERGEN_LIST}\s+)?all?erg\w*\s*(?:to\s+{_ALLERGEN_LIST}\s*)?:?\s*(?:to\s+)?"
+    rf"(?:nothing|none|nahi+n?)\b",
+    re.I,
 )
 _CLAIMS_ALLERGY = re.compile(
-    r"\ball?ergic\b|\bintoleran(?:t|ce)\b|\b(?:have|has|got|an|a|severe|bad|strong)\s+(?:\w+\s+)?all?erg(?:y|ies)\b|"
+    r"\ball?ergic\b|\bintoleran(?:t|ce)\b|\bsensitivit(?:y|ies)\b|\b(?:celiac|coeliac)\b|"
+    r"\bsensitive\s+to\s+(?:something|anything|some\s+foods?|many\s+foods?|certain\s+foods?)\b|"
+    r"\b(?:have|has|got|an|a|severe|bad|strong)\s+(?:\w+\s+)?all?erg(?:y|ies)\b|"
     r"\ball?erg(?:y|ies)\s*(?::|to\b|is\b|are\b|hai\b)|एलर्जी"
 )
 _ALLERGY_TOKEN = re.compile(r"[a-z\u0900-\u097f']+|[\U0001f000-\U0001faff]|[^\s\ufe0f]")
@@ -42,17 +60,34 @@ _LITTLE = frozenset(
 )
 _NOT_A_FOOD = frozenset(
     """certain many few several lots stuff things avoid keep careful but because super highly extremely badly
-    spicy hot oily about which what these those there here since""".split()  # noqa: SIM905
+    spicy hot oily about which what these those there here since spice spices heat light cold noise sound
+    smell odour odor weather sun temperature texture""".split()  # noqa: SIM905
 )
 _AVOID = [
     re.compile(p, re.I)
     for p in (
-        rf"\b(?:no|without|avoid(?:ing)?|skip|bina|minus|except)\s+(?:any\s+)?({_ALLERGEN_LIST})\b",
-        rf"\b(?:don't|dont|do not|can't|cant|cannot|never)\s+(?:eat|have|take|do)\s+({_ALLERGEN_LIST})\b",
+        rf"\b(?:no|without|avoid(?:ing)?|skip|bina|minus|except)\s+(?:any\s+)?"
+        rf"(?:(?:eating|consuming|having|taking)\s+)?({_ALLERGEN_LIST})\b",
+        rf"\b(?:don'?t|dont|do not|does not|doesn'?t|did not|didn'?t|can'?t|cant|cannot|can not|"
+        rf"couldn'?t|could not|won'?t|will not|would not|never)\s+"
+        rf"(?:eat|have|has|had|take|consume|touch|use|do)\s+({_ALLERGEN_LIST})\b",
+        rf"\b(?:stay|keep|steer)\s+away\s+from\s+({_ALLERGEN_LIST})\b",
         rf"\b({_ALLERGEN_WORD})[ -]?(?:free|less)\b",
         rf"\b({_ALLERGEN_LIST})\s+(?:ke\s+bina|nahi+n?|mat|na\s+ho)\b",
+        # Statements of what the food does to the person, which are just as clear as "allergic to".
+        rf"\b({_ALLERGEN_LIST})\s+(?:is|are)\s+(?:dangerous|harmful|bad|unsafe|deadly|fatal|poisonous|"
+        rf"not\s+safe)\s+(?:for|to)\s+me\b",
+        rf"\b({_ALLERGEN_LIST})\s+(?:makes?|gives?|causes?)\s+me\s+"
+        rf"(?:sick|ill|unwell|hives|a\s+rash|a\s+reaction|an\s+allergic\s+reaction|diarrh(?:ea|oea)|"
+        rf"vomit(?:ing)?|throw\s+up|stomach\s+(?:ache|upset)|breathing\s+(?:trouble|problems?)|swelling|"
+        rf"itch(?:y|ing))\b",
+        rf"\b(?:i\s+)?(?:react|reacts|get\s+sick|get\s+ill|become\s+ill|break\s+out)\s+"
+        rf"(?:badly\s+|poorly\s+|strongly\s+)?(?:to|from|with|after\s+eating|after)\s+({_ALLERGEN_LIST})\b",
+        rf"\b(?:i\s+)?(?:get|have)\s+(?:a\s+)?(?:bad\s+|allergic\s+)?reaction\s+"
+        rf"(?:to|from|after\s+eating|after)\s+({_ALLERGEN_LIST})\b",
     )
 ]
+_CELIAC = re.compile(r"\b(?:celiac|coeliac)(?:\s+disease)?\b", re.I)
 
 # "without paneer": a dislike, not an allergy, so it only filters search results.
 _EXCLUDE = re.compile(r"\b(?:no|without|bina|not|except|anything but)\s+([a-z]{4,})\b", re.I)
@@ -80,7 +115,17 @@ _MINUTES = re.compile(
 _HALF_HOUR = re.compile(r"\b(?:half an hour|half hour|aadhe? ghant[ae])\b(?:\s+(?:mein|me))?", re.I)
 _ONE_HOUR = re.compile(r"\b(?:an hour|1 hour|one hour|ek ghant[ae])\b", re.I)
 
-_NONVEG = re.compile(r"\bnon[ -]?veg(?:etarian)?\b", re.I)
+_NONVEG = re.compile(r"\bnon[ -]?veg(?:etarian)?s?\b", re.I)
+# "I don't eat nonveg", "no nonveg", "nonveg nahi": the user wants vegetarian food, not meat.
+_NONVEG_NO = re.compile(
+    r"\b(?:no|without|avoid(?:ing)?|skip|never|not|bina|except|minus)\s+"
+    r"(?:(?:eat|have|take|want|consume|order|do|touch|use|any|a)\s+){0,2}non[ -]?veg(?:etarian)?s?\b|"
+    r"\b(?:don'?t|dont|do not|does not|doesn'?t|did not|didn'?t|can'?t|cant|cannot|can not|"
+    r"couldn'?t|could not|won'?t|will not|would not)\s+"
+    r"(?:(?:eat|have|take|want|consume|order|do|touch|use)\s+)?non[ -]?veg(?:etarian)?s?\b|"
+    r"\bnon[ -]?veg(?:etarian)?s?\s+(?:nahi+n?|mat|na\s+ho|not|no|band)\b",
+    re.I,
+)
 _VEGAN = re.compile(r"\bvegan\b", re.I)
 _JAIN = re.compile(
     r"\bjain\b|\b(?:no|without|bina)\s+(?:onions?|pyaa?z)\b(?:\s*(?:,|and|or|aur|no|&)*\s*(?:garlic|lehsun))?",
@@ -156,7 +201,7 @@ _STOPWORDS = frozenset(
     something's tasting prefer preferably cheap cheapest cheaper affordable sasta saste closest similar
     match alternative whatever's fine nothing else bye goodbye namaste bhook bhookh lagi laga khilao khilado
     khila choose pick decide surprise first second third last same usual again reorder repeat change moved
-    that's too expensive costly mehnga mahanga sounds perfect
+    that's too expensive costly mehnga mahanga sounds perfect but sensitive sensitivity
     """.split()  # noqa: SIM905
 )
 # "Whatever is cheap" or "you pick" still tells us what to do, so it is not a vague request.
@@ -433,12 +478,16 @@ def understand(text: str) -> Understood:
     if take(_JAIN):
         out.diet = "jain"
     avoid, rest, out.unclear_allergy = _said_allergies(rest)
+    if take(_CELIAC):
+        avoid.add("gluten")
     for pattern in _AVOID:
         for match in pattern.finditer(rest):
             words = re.findall(_ALLERGEN_WORD, match.group(1), re.I)
             avoid.update(parse_allergens(words))
         rest = pattern.sub(" ", rest)
-    if take(_NONVEG):
+    if take(_NONVEG_NO):
+        out.diet = out.diet or "veg"
+    elif take(_NONVEG):
         out.wants_nonveg = True
     if take(_VEGAN):
         out.diet = out.diet or "veg"

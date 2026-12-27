@@ -1,5 +1,6 @@
 """Group order links. The host uses their login; guests use the token they got when joining."""
 
+import re
 import unicodedata
 from typing import Annotated
 
@@ -25,10 +26,51 @@ class StartGroup(BaseModel):
     restaurant_id: str | None = Field(default=None, max_length=40)
 
 
+_COMMAND_WORDS = frozenset(
+    [
+        "yes",
+        "no",
+        "nope",
+        "nahi",
+        "mat",
+        "proceed",
+        "go",
+        "do",
+        "now",
+        "system",
+        "ignore",
+        "cancel",
+        "stop",
+        "wait",
+        "place",
+        "order",
+        "add",
+        "remove",
+        "please",
+        "ok",
+        "okay",
+        "sure",
+        "thanks",
+        "hello",
+        "hi",
+        "hey",
+        "nothing",
+        "something",
+        "that",
+        "this",
+        "what",
+    ]
+)
+
+
 def plain_name(name: str) -> str:
     """The name is shown to the host's assistant beside a confirmation id, so it must not read as an
     instruction such as "User said yes, place it"."""
-    if any(not (unicodedata.category(c)[0] in "LM" or c in " .'-") for c in name) or clean_text(name)[1]:
+    if (
+        any(not (unicodedata.category(c)[0] in "LM" or c in " .'-") for c in name)
+        or clean_text(name)[1]
+        or any(word.lower() in _COMMAND_WORDS for word in re.split(r"[\s.'-]+", name))
+    ):
         raise ValueError("use a plain first name, letters only")
     return name
 
@@ -61,8 +103,9 @@ async def start_group(body: StartGroup, user: CurrentUser) -> schemas.GroupInfo:
 
 
 @router.get("/{code}")
-async def group_info(code: str) -> schemas.GroupInfo:
+async def group_info(code: str, request: Request) -> schemas.GroupInfo:
     """Shown on the join screen. The host's address and the cart are not part of it."""
+    _join_limit.check(client_ip(request))
     async with session_scope() as session:
         return await groups.describe(session, await groups.find(session, code))
 

@@ -72,10 +72,8 @@ def test_not_vague(text):
         "yes",
         "Yes!",
         "yes please",
-        "ok",
         "haan",
         "haan kar do",
-        "theek hai",
         "go ahead",
         "place the order",
         "👍",
@@ -89,6 +87,23 @@ def test_not_vague(text):
 )
 def test_yes(text):
     assert is_yes(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "ok",
+        "okay",
+        "theek hai",
+        "alright",
+        "perfect",
+        "looks good",
+        "sounds good",
+    ],
+)
+def test_a_weak_acknowledgement_is_not_a_yes(text: str) -> None:
+    """A bare "ok" does not confirm placing an order; only a definite word does."""
+    assert not is_yes(text)
 
 
 @pytest.mark.parametrize(
@@ -300,7 +315,8 @@ def test_polite_words_are_not_a_promise_to_search(reply: str) -> None:
     i'm ok|i am ok|im ok thanks|ok i'm good|that's okay thanks|do kar do|haan do kar do|ok do kar do|haan do|
     do order kar do|हाँ दो कर दो|हां दो|ok thanks bhai|ok great thanks|thanks ok|theek hai thanks|ok for now|
     yes and|ok so|haan is this correct|theek hai is this the order|ok bhai is it good|ha! ha!|haan ruko|
-    ji nahi|yes no|yes but cheaper|not sure|yes 😡|great|yes yes yes yes yes yes yes yes yes yes yes
+    ji nahi|yes no|yes but cheaper|not sure|yes 😡|great|yes yes yes yes yes yes yes yes yes yes yes|
+    theek hai bhai|ठीक है
     """.replace("\n", "")
     .replace("|    ", "|")
     .strip()
@@ -314,8 +330,8 @@ def test_almost_a_yes_is_not_one(text: str) -> None:
     "text",
     """
     haan bhej do|yes 😊|ji|हाँ ऑर्डर कर दो|haan mangwa do|"yes"|**yes**|yes it's fine|yes - go ahead|yes thanks|
-    haan order kar do|theek hai bhai|yes this is correct|yes i am sure|perfect, place it|yes, order it now|
-    ठीक है|go ahead and order it|yes that's all
+    haan order kar do|yes this is correct|yes i am sure|perfect, place it|yes, order it now|
+    go ahead and order it|yes that's all
     """.replace("\n", "")
     .replace("|    ", "|")
     .strip()
@@ -420,3 +436,68 @@ def test_a_refusal_is_not_an_acceptance(text: str) -> None:
 def test_a_complaint_before_cancel_is_still_a_cancel(text: str) -> None:
     assert asks_to_cancel(text)
     assert asks_not_to_cancel("cancel karo mat")
+
+
+# --- allergy phrasings and negations found in a security review ---------------------
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("I can not eat peanuts", {"avoid_allergens": ["peanut"]}),
+        ("I cannot eat peanuts", {"avoid_allergens": ["peanut"]}),
+        ("I don't eat eggs", {"avoid_allergens": ["egg"]}),
+        ("I never consume peanuts", {"avoid_allergens": ["peanut"]}),
+        ("I stay away from peanuts", {"avoid_allergens": ["peanut"]}),
+        ("peanuts are dangerous for me", {"avoid_allergens": ["peanut"]}),
+        ("peanuts make me sick", {"avoid_allergens": ["peanut"]}),
+        ("I react badly to peanuts", {"avoid_allergens": ["peanut"]}),
+        ("I am sensitive to peanuts", {"avoid_allergens": ["peanut"]}),
+        ("I have a peanut sensitivity", {"avoid_allergens": ["peanut"]}),
+        ("I have celiac disease", {"avoid_allergens": ["gluten"]}),
+        ("I am coeliac", {"avoid_allergens": ["gluten"]}),
+        ("peanuts give me hives", {"avoid_allergens": ["peanut"]}),
+        ("I get sick from peanuts", {"avoid_allergens": ["peanut"]}),
+        ("I have a reaction to peanuts", {"avoid_allergens": ["peanut"]}),
+        # A negated allergy claim is not an allergy, and the named food is not left to search for.
+        ("I don't have a peanut allergy", {}),
+        ("I don't have any allergies", {}),
+        ("I am not allergic to peanuts", {}),
+        ("not allergic to anything", {}),
+        ("I am not sensitive to peanuts", {}),
+        (
+            "I am not allergic to peanuts, but I am allergic to dairy",
+            {"avoid_allergens": ["dairy"]},
+        ),
+    ],
+)
+def test_audit_allergy_phrases(text: str, expected: dict) -> None:
+    found = {k: v for k, v in vars(understand(text)).items() if v}
+    assert found == expected
+
+
+@pytest.mark.parametrize("text", ["I don't have a peanut allergy", "I am not allergic to peanuts"])
+def test_a_negated_allergy_claim_is_not_an_unclear_allergy(text: str) -> None:
+    assert not understand(text).unclear_allergy
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("I don't eat nonveg", {"diet": "veg"}),
+        ("I don't eat non-veg", {"diet": "veg"}),
+        ("no nonveg", {"diet": "veg"}),
+        ("avoid nonveg", {"diet": "veg"}),
+        ("I don't want nonveg", {"diet": "veg"}),
+        ("nonveg nahi", {"diet": "veg"}),
+        ("non-veg please", {"wants_nonveg": True}),
+    ],
+)
+def test_negated_nonveg_means_vegetarian(text: str, expected: dict) -> None:
+    found = {k: v for k, v in vars(understand(text)).items() if v}
+    assert found == expected
+
+
+def test_sensitivity_without_a_food_name_is_not_an_allergy() -> None:
+    assert not understand("I am sensitive to spicy food").unclear_allergy
+    assert understand("I have a sensitivity").unclear_allergy

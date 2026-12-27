@@ -106,6 +106,22 @@ def check_order_limit(cart: Cart) -> None:
         )
 
 
+def check_line_totals(cart: Cart) -> None:
+    """One dish may not have more than MAX_QUANTITY across all of its lines, whoever added them.
+
+    Guests each add their own portion, so a group could otherwise push one dish past the cap.
+    """
+    totals: dict[str, int] = {}
+    for item in cart.items:
+        totals[item.dish_id] = totals.get(item.dish_id, 0) + item.quantity
+    for dish_id, total in totals.items():
+        if total > MAX_QUANTITY:
+            raise DomainError(
+                "INVALID_QUANTITY",
+                f"{total} of {dish_id} is more than the cap of {MAX_QUANTITY}.",
+            )
+
+
 def _check_quantity(quantity: int, *, minimum: int) -> None:
     if not minimum <= quantity <= MAX_QUANTITY:
         raise DomainError(
@@ -175,6 +191,7 @@ async def add_to_cart(
     else:
         _check_quantity(line.quantity + quantity, minimum=1)
         line.quantity += quantity
+    check_line_totals(cart)
     cart.restaurant_id = restaurant.id
     check_order_limit(cart)
     await session.flush()
@@ -198,7 +215,13 @@ async def set_guest_quantity(
             reset_cart(cart)
     else:
         line.quantity = quantity
+        # The new amount still has to be allowed for the guest and the host, and the place must be open.
+        check_dish(line.dish, cart_restrictions(host, cart))
+        if guest is not None:
+            check_dish(line.dish, guest)
+        check_line_totals(cart)
         check_order_limit(cart)
+        check_restaurant(host, await session.get_one(Restaurant, line.dish.restaurant_id))
     await session.flush()
     return cart
 
@@ -237,6 +260,7 @@ async def set_quantity(
     if quantity > 0:
         check_dish(lines[0].dish, cart_restrictions(user, cart))
         check_order_limit(cart)
+    check_line_totals(cart)
     if not cart.items:
         reset_cart(cart)
     await session.flush()

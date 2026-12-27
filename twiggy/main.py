@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
+from sqlalchemy import delete, select
 from starlette.datastructures import MutableHeaders
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
@@ -14,9 +15,10 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from twiggy import service
 from twiggy.api import auth, chat, commerce, groups
 from twiggy.config import ROOT, get_settings
-from twiggy.db import create_schema, engine
+from twiggy.db import create_schema, engine, session_scope
 from twiggy.domain.errors import DomainError
 from twiggy.mcp_server import build_mcp_app, mcp
+from twiggy.models import ApiToken, GroupGuest, GroupOrder, utcnow
 from twiggy.seed import seed_catalogue, seed_test_logins
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -37,6 +39,30 @@ async def run_simulator() -> None:
         await asyncio.sleep(get_settings().sim_tick_seconds)
 
 
+CLEANUP_SECONDS = 600
+
+
+async def cleanup_once() -> None:
+    """Drop what can never be used again: tokens that ran out and guests of closed group links.
+
+    Orders keep their own snapshots, and guests go before their group so foreign keys stay happy.
+    """
+    async with session_scope() as session:
+        await session.execute(delete(ApiToken).where(ApiToken.expires_at <= utcnow()))
+        ended = select(GroupOrder.code).where(GroupOrder.expires_at <= utcnow())
+        await session.execute(delete(GroupGuest).where(GroupGuest.group_code.in_(ended)))
+        await session.execute(delete(GroupOrder).where(GroupOrder.expires_at <= utcnow()))
+
+
+async def run_cleanup() -> None:
+    while True:
+        await asyncio.sleep(CLEANUP_SECONDS)
+        try:
+            await cleanup_once()
+        except Exception:
+            logger.exception("cleanup failed, will try again")
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     await create_schema()
@@ -44,9 +70,11 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     if get_settings().test_logins_enabled:
         await seed_test_logins()
     simulator = asyncio.create_task(run_simulator())
+    cleaner = asyncio.create_task(run_cleanup())
     async with mcp.session_manager.run():  # a wrapped app's own lifespan would never run
         yield
     simulator.cancel()
+    cleaner.cancel()
     await engine.dispose()
 
 
@@ -67,6 +95,10 @@ class McpRouter:
 MAX_BODY_BYTES = 256 * 1024
 
 
+class _BodyTooLarge(Exception):
+    """Raised inside the app while it reads an oversized chunked upload."""
+
+
 class BodyLimit:
     """Refuse large uploads before anything parses them. The longest honest request is a few kilobytes."""
 
@@ -79,19 +111,47 @@ class BodyLimit:
             return
         length = dict(scope["headers"]).get(b"content-length", b"0")
         if not length.isdigit() or int(length) > MAX_BODY_BYTES:
-            error = DomainError("TOO_LARGE", "The request is too large.", status=413)
-            await JSONResponse(error.as_dict(), status_code=413)(scope, receive, send)
+            await self._refuse(scope, receive, send)
             return
         seen = 0
+        too_large = False
 
         async def limited() -> Message:
-            nonlocal seen
+            nonlocal seen, too_large
             message = await receive()
             seen += len(message.get("body", b""))
-            # A chunked upload states no length, so it is cut off instead.
-            return {"type": "http.disconnect"} if seen > MAX_BODY_BYTES else message
+            # A chunked upload states no length, so the limit is only known while reading it.
+            # FastAPI turns an error from receive() into a 400 body-parsing error, so the flag
+            # below swaps that reply for a clean 413 as well.
+            if seen > MAX_BODY_BYTES:
+                too_large = True
+                raise _BodyTooLarge
+            return message
 
-        await self.app(scope, limited, send)
+        started = False
+        refused = False
+
+        async def send_checked(message: Message) -> None:
+            nonlocal started, refused
+            if too_large and not started:
+                if not refused:
+                    refused = True
+                    await self._refuse(scope, receive, send)
+                return
+            if message["type"] == "http.response.start":
+                started = True
+            await send(message)
+
+        try:
+            await self.app(scope, limited, send_checked)
+        except _BodyTooLarge:
+            # No response has started yet: the app was still reading the request body.
+            if not started and not refused:
+                await self._refuse(scope, receive, send)
+
+    async def _refuse(self, scope: Scope, receive: Receive, send: Send) -> None:
+        error = DomainError("TOO_LARGE", "The request is too large.", status=413)
+        await JSONResponse(error.as_dict(), status_code=413)(scope, receive, send)
 
 
 SECURITY_HEADERS = {
@@ -143,6 +203,7 @@ app.add_middleware(BodyLimit)
 app.add_middleware(SecurityHeaders)
 app.include_router(auth.router)
 app.include_router(commerce.router)
+app.include_router(commerce.public_router)
 app.include_router(chat.router)
 app.include_router(groups.router)
 

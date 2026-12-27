@@ -76,12 +76,39 @@ class McpUser:
         return caught.value.error
 
 
+@pytest.fixture(autouse=True)
+def _fresh_rate_limits() -> None:
+    """Every test starts with empty sliding windows, so shared test clients never trip a limit."""
+    from twiggy import mcp_server
+    from twiggy.api import auth as auth_api
+    from twiggy.api import commerce, groups
+
+    for limiter in (
+        auth_api._login_ip_limit,
+        auth_api._account_limit,
+        auth_api._login_all_limit,
+        auth_api._signup_limit,
+        auth_api._eval_limit,
+        auth_api._all_accounts_limit,
+        commerce._limit,
+        groups._join_limit,
+        mcp_server._mcp_limit,
+    ):
+        limiter._hits.clear()
+
+
 @pytest.fixture(scope="session", autouse=True)
 async def server() -> AsyncIterator[None]:
     from twiggy.main import app
 
     instance = uvicorn.Server(
-        uvicorn.Config(app, port=PORT, log_level="warning", proxy_headers=True, forwarded_allow_ips="*")
+        uvicorn.Config(
+            app,
+            port=PORT,
+            log_level="warning",
+            proxy_headers=True,
+            forwarded_allow_ips="127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+        )
     )
     task = asyncio.create_task(instance.serve())
     while not instance.started:

@@ -63,12 +63,16 @@ async def user_for_token(session: AsyncSession, token: str) -> tuple[User, ApiTo
 
 
 class RateLimiter:
-    """Sliding window per key, one minute unless said otherwise, in memory. Enough for a single process."""
+    """Sliding window per key, one minute unless said otherwise, in memory. Enough for a single process.
 
-    def __init__(self, limit: int, seconds: int = 60) -> None:
+    The dict is bounded: keys are pruned, so many different addresses cannot grow it without limit."""
+
+    def __init__(self, limit: int, seconds: int = 60, max_keys: int = 10_000) -> None:
         self.limit = limit
         self.seconds = seconds
+        self.max_keys = max_keys
         self._hits: dict[str, deque[float]] = defaultdict(deque)
+        self._last_prune = float("-inf")
 
     def check(self, key: str) -> None:
         now = time.monotonic()
@@ -78,6 +82,21 @@ class RateLimiter:
         if len(hits) >= self.limit:
             raise DomainError("RATE_LIMITED", "Too many requests. Try again in a minute.", status=429)
         hits.append(now)
-        if len(self._hits) > 10_000:
-            for stale in [k for k, v in self._hits.items() if not v or v[-1] < now - self.seconds]:
-                del self._hits[stale]
+        if len(self._hits) > self.max_keys:
+            self._prune(now)
+
+    def _prune(self, now: float) -> None:
+        # One sweep for stale keys per window. If that is not enough (or is not due yet because a
+        # burst of brand-new keys arrived in one window), drop the oldest keys, so the dict can
+        # never hold more than max_keys.
+        if now - self._last_prune >= self.seconds:
+            self._last_prune = now
+            stale = [k for k, v in self._hits.items() if not v or v[-1] < now - self.seconds]
+            for k in stale:
+                del self._hits[k]
+        while len(self._hits) > self.max_keys:
+            del self._hits[next(iter(self._hits))]
+
+
+# Shared by every signed-in REST commerce route and every MCP tool call.
+api_limit = RateLimiter(get_settings().api_rate_per_minute)

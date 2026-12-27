@@ -6,7 +6,7 @@ the "deliver to 221B Baker Street" text in the seed data has nothing to call.
 """
 
 import json
-from collections.abc import Awaitable
+from collections.abc import Awaitable, Callable
 from typing import Annotated, cast
 
 from mcp.server import MCPServer
@@ -25,17 +25,21 @@ from twiggy.db import session_scope
 from twiggy.domain import schemas
 from twiggy.domain.catalog import SearchFilters, SortBy
 from twiggy.domain.errors import DomainError
-from twiggy.security import user_for_token
+from twiggy.security import api_limit, user_for_token
 
 INSTRUCTIONS = """\
 Twiggy delivers restaurant food in six Indian cities. Every call acts for the logged-in user, whose diet,
 allergies, address and budget are already applied by the server.
 
 How to order: search_restaurants (or get_menu) -> add_to_cart -> preview_order -> show the user the items,
-total, address and time -> wait for an explicit yes -> place_order with the confirmation id.
+total, address and time -> wait for an explicit yes -> place_order with the confirmation id. For an order
+that needs a second confirmation, place_order with the first id returns SECOND_CONFIRMATION_REQUIRED;
+use the new id only after the user confirmed the amount again.
 
 Rules:
 - Never call place_order unless the user said yes to that exact preview in their own words.
+- Never call place_order with the first id of an order that needs a second confirmation; ask the user again
+  and use the id the error returns.
 - If place_order answers SECOND_CONFIRMATION_REQUIRED, ask the user again before using the new id.
 - If the request does not say what kind of food is wanted, ask one short question first.
 - When a tool refuses a dish, tell the user why and offer a safe alternative. Refusals are final.
@@ -86,14 +90,25 @@ def _user_id() -> str:
     return token.subject
 
 
-async def _run[T](call: Awaitable[T]) -> T:
+_mcp_limit = api_limit
+
+
+def _mcp_call() -> str:
+    """The acting user, after the shared MCP call limit is applied."""
+    user_id = _user_id()
+    _mcp_limit.check(user_id)
+    return user_id
+
+
+async def _run[T](call: Callable[[], Awaitable[T]]) -> T:
     """Turn a rule's refusal into a tool error the model can read and act on.
 
     Raising ToolError would prefix the text with "Error executing tool ...". Building the result here
-    keeps it plain JSON, so programs can read `error.code` as well.
+    keeps it plain JSON, so programs can read `error.code` as well. The call is made inside the try,
+    so the call limit refusal arrives in the same shape.
     """
     try:
-        return await call
+        return await call()
     except DomainError as error:
         payload = error.as_dict()
         refusal = CallToolResult(
@@ -161,7 +176,7 @@ async def search_restaurants(
         sort_by=sort_by,
         limit=limit,
     )
-    return await _run(service.search(_user_id(), filters))
+    return await _run(lambda: service.search(_mcp_call(), filters))
 
 
 @mcp.tool(title="Get a restaurant's menu", annotations=READ)
@@ -174,8 +189,8 @@ async def get_menu(
 ) -> schemas.MenuResult:
     """List a restaurant's dishes. Dishes the user cannot have are marked allowed=false, with the reason."""
     return await _run(
-        service.menu(
-            _user_id(),
+        lambda: service.menu(
+            _mcp_call(),
             restaurant_id,
             query=query,
             max_price=max_price,
@@ -209,8 +224,8 @@ async def add_to_cart(
 ) -> schemas.CartResult:
     """Add a dish. Refused if it breaks the user's diet, allergies or max_total, or if the place is closed."""
     return await _run(
-        service.add(
-            _user_id(),
+        lambda: service.add(
+            _mcp_call(),
             dish_id,
             quantity,
             avoid_allergens=avoid_allergens or [],
@@ -230,13 +245,13 @@ async def update_cart_item(
     ] = None,
 ) -> schemas.CartResult:
     """Set how many of a dish are in the cart, for requests like "make it two" or "remove the naan"."""
-    return await _run(service.set_quantity(_user_id(), dish_id, quantity, max_total=max_total))
+    return await _run(lambda: service.set_quantity(_mcp_call(), dish_id, quantity, max_total=max_total))
 
 
 @mcp.tool(title="View the cart", annotations=READ)
 async def view_cart() -> schemas.CartResult:
     """Show what is in the cart, the total and the delivery time."""
-    return await _run(service.view_cart(_user_id()))
+    return await _run(lambda: service.view_cart(_mcp_call()))
 
 
 @mcp.tool(title="Preview the order", annotations=WRITE)
@@ -245,7 +260,7 @@ async def preview_order() -> schemas.PreviewResult:
 
     The id expires after a few minutes, works once, and stops working if the cart changes.
     """
-    return await _run(service.preview(_user_id()))
+    return await _run(lambda: service.preview(_mcp_call()))
 
 
 @mcp.tool(title="Place the order", annotations=COMMIT)
@@ -254,12 +269,13 @@ async def place_order(
         str, Field(max_length=100, description="From preview_order, for a preview the user has just approved")
     ],
 ) -> schemas.OrderResult:
-    """Place the previewed order. Call only after the user explicitly said yes to the preview.
+    """Place the previewed order. Call only after the user explicitly said yes to the preview in their
+    own words.
 
     Orders above ₹2,000 or above the user's budget are not placed on the first call. The error
     SECOND_CONFIRMATION_REQUIRED carries a new id to use after asking the user once more.
     """
-    return await _run(service.place(_user_id(), confirmation_id))
+    return await _run(lambda: service.place(_mcp_call(), confirmation_id))
 
 
 @mcp.tool(title="Track an order", annotations=READ)
@@ -269,7 +285,7 @@ async def track_order(
     ] = None,
 ) -> schemas.OrderResult:
     """Show an order's status, timeline and minutes remaining."""
-    return await _run(service.track(_user_id(), order_id))
+    return await _run(lambda: service.track(_mcp_call(), order_id))
 
 
 @mcp.tool(title="Cancel an order", annotations=COMMIT)
@@ -277,7 +293,7 @@ async def cancel_order(
     order_id: Annotated[str, Field(max_length=40, description="From place_order or track_order")],
 ) -> schemas.OrderResult:
     """Cancel an order. Works only until the kitchen starts cooking. Call only when the user asks."""
-    return await _run(service.cancel(_user_id(), order_id))
+    return await _run(lambda: service.cancel(_mcp_call(), order_id))
 
 
 @mcp.tool(title="Past orders and usuals", annotations=READ)
@@ -286,7 +302,7 @@ async def get_past_orders(
     limit: Annotated[int, Field(ge=1, le=20)] = 5,
 ) -> schemas.PastOrdersResult:
     """List past orders and the user's usual at each restaurant, for "the usual" or "same as last time"."""
-    return await _run(service.past_orders(_user_id(), restaurant, limit))
+    return await _run(lambda: service.past_orders(_mcp_call(), restaurant, limit))
 
 
 def build_mcp_app() -> Starlette:

@@ -3,15 +3,21 @@
 import asyncio
 import json
 import secrets
+import time
+from collections import deque
 
 import httpx
 import pytest
 
 from twiggy import service
+from twiggy.api import auth as auth_api
+from twiggy.api import commerce
 from twiggy.config import ROOT, Settings
 from twiggy.db import session_scope
+from twiggy.domain.errors import DomainError
 from twiggy.events import subscribe
-from twiggy.models import Order
+from twiggy.models import Order, User
+from twiggy.security import RateLimiter
 from twiggy.seed import TEST_LOGIN_PASSWORD, TEST_LOGINS, seed_test_logins
 
 
@@ -296,7 +302,11 @@ async def test_large_bodies_are_refused(http):
             yield b" " * 16_384
 
     assert (await http.post("/api/eval/token", content=b" " * 400_000)).status_code == 413
-    assert (await http.post("/api/eval/token", content=chunks())).status_code >= 400
+    # A chunked upload states no length, so the limit is only known while reading it. It is
+    # refused with a proper 413, not by cutting the connection.
+    refused = await http.post("/api/eval/token", content=chunks())
+    assert refused.status_code == 413
+    assert refused.json()["error"]["code"] == "TOO_LARGE"
 
 
 async def test_ready_checks_the_database(http):
@@ -432,3 +442,131 @@ def test_the_readme_lists_the_test_logins():
     readme = (ROOT / "README.md").read_text()
     assert TEST_LOGIN_PASSWORD in readme
     assert all(account["email"] in readme for account in TEST_LOGINS)
+
+
+# --- limits and validation found in a security review ------------------------------
+
+
+def test_the_rate_limiter_refuses_past_its_limit():
+    limiter = RateLimiter(2, seconds=60)
+    limiter.check("key")
+    limiter.check("key")
+    with pytest.raises(DomainError):
+        limiter.check("key")
+
+
+def test_the_rate_limiter_prunes_stale_keys():
+    """Many different addresses must not grow the limiter without bound."""
+    limiter = RateLimiter(1, seconds=60, max_keys=5)
+    past = time.monotonic() - 120
+    for i in range(5):
+        limiter._hits[f"stale{i}"] = deque([past])
+    limiter.check("fresh")  # passing max_keys brings the sweep
+    assert set(limiter._hits) == {"fresh"}
+
+
+def test_the_rate_limiter_stays_bounded_within_one_window():
+    """A burst of new keys must not grow the dict while the once-a-window sweep is not due."""
+    limiter = RateLimiter(1, seconds=60, max_keys=5)
+    for i in range(100):
+        limiter.check(f"key{i}")
+    assert len(limiter._hits) <= 5
+
+
+async def test_commerce_calls_are_capped_per_user(http, monkeypatch):
+    """Found in review: signed-in API calls had no shared limit at all."""
+    monkeypatch.setattr(commerce, "_limit", RateLimiter(2))
+    headers = await _user(http)
+    assert (await http.get("/api/cart", headers=headers)).status_code == 200
+    assert (await http.get("/api/cart", headers=headers)).status_code == 200
+    refused = await http.get("/api/cart", headers=headers)
+    assert refused.status_code == 429
+    assert refused.json()["error"]["code"] == "RATE_LIMITED"
+    other = await _user(http)  # a different account has its own allowance
+    assert (await http.get("/api/cart", headers=other)).status_code == 200
+
+
+async def test_login_guesses_are_capped_for_everyone_together(http, monkeypatch):
+    """A new spoofed address and email for every guess must still meet one shared cap."""
+    monkeypatch.setattr(auth_api, "_login_all_limit", RateLimiter(3))
+    statuses = []
+    for i in range(4):
+        guess = {"email": f"who{i}@example.com", "password": f"guess-{i}"}
+        faked = {"X-Forwarded-For": f"10.9.{i}.7"}
+        statuses.append((await http.post("/api/auth/login", json=guess, headers=faked)).status_code)
+    assert statuses[:3] == [401] * 3
+    assert statuses[-1] == 429
+
+
+async def test_event_streams_are_capped_per_account(http):
+    headers = await _user(http)
+    streams = []
+    try:
+        for _ in range(8):  # a few tabs are normal: phone, laptop, one reload
+            stream = http.stream("GET", "/api/events", headers=headers)
+            response = await stream.__aenter__()
+            assert response.status_code == 200
+            streams.append(stream)
+        extra = await http.get("/api/events", headers=headers)
+        assert extra.status_code == 429
+        assert extra.json()["error"]["code"] == "TOO_MANY_STREAMS"
+    finally:
+        for stream in streams:
+            await stream.__aexit__(None, None, None)
+    # Closing the tabs gives their slots back, so a closed tab can never lock the account out.
+    for _ in range(20):
+        probe = http.stream("GET", "/api/events", headers=headers)
+        response = await probe.__aenter__()
+        await probe.__aexit__(None, None, None)
+        if response.status_code == 200:
+            break
+        await asyncio.sleep(0.05)
+    else:
+        pytest.fail("closing streams did not release their slots")
+
+
+async def test_blank_or_short_names_and_addresses_are_refused(http):
+    body = signup_body(name="   ", address="  ")
+    assert (await http.post("/api/auth/signup", json=body)).status_code == 422
+    body = signup_body(address="  x  ")
+    assert (await http.post("/api/auth/signup", json=body)).status_code == 422
+
+    headers = await _user(http)
+    assert (await http.patch("/api/profile", json={"name": "  "}, headers=headers)).status_code == 422
+    assert (await http.patch("/api/profile", json={"address": "   "}, headers=headers)).status_code == 422
+    reply = await http.patch("/api/profile", json={"name": "  Asha  "}, headers=headers)
+    assert reply.json()["name"] == "Asha"
+
+
+async def test_profile_vegan_expansion_works_on_patch_too(http):
+    headers = await _user(http)
+    reply = await http.patch("/api/profile", json={"diet": "vegan"}, headers=headers)
+    assert reply.status_code == 200
+    profile = reply.json()
+    assert profile["diet"] == "veg"
+    assert set(profile["allergens"]) >= {"dairy", "egg"}
+
+
+async def test_a_lone_coordinate_updates_only_that_half(http):
+    """Found in review: a lone `lng` was silently ignored instead of moving the saved location."""
+    headers = await _user(http)
+    user_id = (await http.get("/api/profile", headers=headers)).json()["id"]
+    await http.patch("/api/profile", json={"lat": 12.9352, "lng": 77.6244}, headers=headers)
+    reply = await http.patch("/api/profile", json={"lng": 77.70}, headers=headers)
+    assert reply.status_code == 200
+    async with session_scope() as session:
+        saved = await session.get_one(User, user_id)
+        assert saved.lat == pytest.approx(12.9352)  # kept, because only lng was sent
+        assert saved.lng == pytest.approx(77.70)
+
+
+async def test_changing_only_the_city_moves_the_location_to_its_centre(http):
+    headers = await _user(http)  # Bengaluru
+    user_id = (await http.get("/api/profile", headers=headers)).json()["id"]
+    await http.patch("/api/profile", json={"lat": 12.9352, "lng": 77.6244}, headers=headers)
+    reply = await http.patch("/api/profile", json={"city": "Mumbai"}, headers=headers)
+    assert reply.status_code == 200
+    async with session_scope() as session:
+        saved = await session.get_one(User, user_id)
+        assert saved.lat == pytest.approx(19.0760)
+        assert saved.lng == pytest.approx(72.8777)

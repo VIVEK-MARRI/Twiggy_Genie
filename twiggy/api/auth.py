@@ -1,5 +1,6 @@
 """Accounts, profile and access tokens."""
 
+import asyncio
 import re
 import secrets
 from datetime import datetime
@@ -33,9 +34,11 @@ from twiggy.security import (
 )
 
 router = APIRouter(prefix="/api", tags=["auth"])
-_login_limit = RateLimiter(10)
-# Per account, whatever the address: X-Forwarded-For can be faked, so an address alone is not a limit.
+# A login is limited per address, per email and for everyone together: the address in a
+# forwarded header can be made up, so only the address alone is not a limit.
+_login_ip_limit = RateLimiter(10)
 _account_limit = RateLimiter(30)
+_login_all_limit = RateLimiter(60)
 _signup_limit = RateLimiter(10)
 _eval_limit = RateLimiter(300)
 # For everyone together, because the address in a forwarded header can be made up.
@@ -72,6 +75,16 @@ DietField = Annotated[str, _domain_check(parse_diet)]
 CityField = Annotated[str, _domain_check(parse_city)]
 AllergensField = Annotated[list[str], _domain_check(_profile_allergens)]
 BudgetField = Annotated[int, Field(ge=1, le=100_000)]
+
+
+def _clean_name(value: Any) -> Any:
+    if isinstance(value, str):
+        value = value.strip()
+        if not value:
+            raise ValueError("name cannot be empty")
+    return value
+
+
 AddressField = Annotated[str, Field(min_length=3, max_length=300)]
 Latitude = Annotated[float, Field(ge=-90, le=90)]
 Longitude = Annotated[float, Field(ge=-180, le=180)]
@@ -111,6 +124,14 @@ class ProfileFields(BaseModel):
     lat: Latitude | None = None
     lng: Longitude | None = None
 
+    @field_validator("address")
+    @classmethod
+    def clean_address(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 3:
+            raise ValueError("address is too short")
+        return value
+
     @model_validator(mode="before")
     @classmethod
     def expand_vegan(cls, data: Any) -> Any:
@@ -120,7 +141,7 @@ class ProfileFields(BaseModel):
 class SignupRequest(ProfileFields):
     email: str = Field(max_length=254)
     password: SecretStr = Field(min_length=8, max_length=128)
-    name: str = Field(min_length=1, max_length=80)
+    name: Annotated[str, BeforeValidator(_clean_name), Field(min_length=1, max_length=80)]
 
     @field_validator("email")
     @classmethod
@@ -136,8 +157,13 @@ class LoginRequest(BaseModel):
     password: SecretStr = Field(max_length=128)
 
 
+_NameUpdate = Annotated[
+    str | None, BeforeValidator(_clean_name), Field(default=None, min_length=1, max_length=80)
+]
+
+
 class ProfileUpdate(BaseModel):
-    name: str | None = Field(default=None, min_length=1, max_length=80)
+    name: _NameUpdate
     city: CityField | None = None
     address: AddressField | None = None
     diet: DietField | None = None
@@ -147,6 +173,21 @@ class ProfileUpdate(BaseModel):
     )
     lat: Latitude | None = None
     lng: Longitude | None = None
+
+    @field_validator("address")
+    @classmethod
+    def clean_address(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = value.strip()
+        if len(value) < 3:
+            raise ValueError("address is too short")
+        return value
+
+    @model_validator(mode="before")
+    @classmethod
+    def expand_vegan(cls, data: Any) -> Any:
+        return _expand_vegan(data)
 
 
 class Profile(BaseModel):
@@ -275,9 +316,10 @@ async def signup(body: SignupRequest, request: Request, response: Response, sess
     _signup_limit.check(client_ip(request))
     _all_accounts_limit.check("web")
     lat, lng = resolve_location(body.city, body.lat, body.lng)
+    password_hash = await asyncio.to_thread(hash_password, body.password.get_secret_value())
     user = User(
         email=body.email,
-        password_hash=hash_password(body.password.get_secret_value()),
+        password_hash=password_hash,
         name=body.name.strip(),
         city=body.city,
         address=body.address.strip(),
@@ -302,12 +344,18 @@ async def signup(body: SignupRequest, request: Request, response: Response, sess
 @router.post("/auth/login")
 async def login(body: LoginRequest, request: Request, response: Response, session: Db) -> Profile:
     email = body.email.strip().lower()
-    _login_limit.check(f"{client_ip(request)}:{email}")
+    _login_ip_limit.check(client_ip(request))
     _account_limit.check(email)
+    _login_all_limit.check("login")
     user = await session.scalar(select(User).where(User.email == email))
-    if not verify_password(body.password.get_secret_value(), user.password_hash if user else None):
+    password = body.password.get_secret_value()
+    if user is None:
+        # The dummy hash keeps the reply time the same for unknown emails, but it now runs in a
+        # thread, so a burst of unknown emails cannot stall the event loop.
+        await asyncio.to_thread(verify_password, password, None)
         raise DomainError("BAD_LOGIN", "Email or password is wrong.", status=401)
-    assert user is not None  # noqa: S101  (verify_password is false without a user)
+    if not await asyncio.to_thread(verify_password, password, user.password_hash):
+        raise DomainError("BAD_LOGIN", "Email or password is wrong.", status=401)
     set_session_cookie(response, await issue_token(session, user, "session", "web"))
     return describe_user(user)
 
@@ -329,8 +377,15 @@ async def update_profile(body: ProfileUpdate, caller: CurrentUser, session: Db) 
     user = await session.get_one(User, caller.id)
     changes = body.model_dump(exclude_unset=True)
     lat, lng = changes.pop("lat", None), changes.pop("lng", None)
-    if "city" in changes or lat is not None:
-        user.lat, user.lng = resolve_location(changes.get("city") or user.city, lat, lng)
+    if "city" in changes and lat is None and lng is None:
+        user.lat, user.lng = resolve_location(changes["city"], None, None)  # a new city's centre
+    elif "city" in changes or lat is not None or lng is not None:
+        # A lone coordinate keeps the other one, so it is not silently dropped.
+        user.lat, user.lng = resolve_location(
+            changes.get("city") or user.city,
+            lat if lat is not None else user.lat,
+            lng if lng is not None else user.lng,
+        )
     for name, value in changes.items():
         if value is None and name != "default_budget":  # only the budget may be cleared
             continue

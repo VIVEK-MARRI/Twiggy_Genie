@@ -526,3 +526,32 @@ async def test_substitutes_keep_the_asked_spice_level(mcp_user):
 
     hot = await user.call("search_restaurants", query="paneer", cuisine="North Indian", min_spice=4)
     assert hot["alternatives"][0]["spice_level"] >= 4
+
+
+async def test_many_tool_calls_share_a_per_user_limit(mcp_user, monkeypatch):
+    """Found in review: MCP tool calls had no limit at all, unlike the chat."""
+    from twiggy import mcp_server
+    from twiggy.security import RateLimiter
+
+    monkeypatch.setattr(mcp_server, "_mcp_limit", RateLimiter(3))
+    user = await mcp_user()
+    for _ in range(3):
+        await user.call("view_cart")
+    error = await user.refused("view_cart")
+    assert error["code"] == "RATE_LIMITED"
+
+
+async def test_rest_and_mcp_calls_share_the_per_user_allowance(mcp_user, http, monkeypatch):
+    from twiggy import mcp_server
+    from twiggy.api import commerce
+    from twiggy.security import RateLimiter
+
+    shared = RateLimiter(2)
+    monkeypatch.setattr(commerce, "_limit", shared)
+    monkeypatch.setattr(mcp_server, "_mcp_limit", shared)
+    user = await mcp_user()
+    headers = {"Authorization": f"Bearer {user.token}"}
+    assert (await http.get("/api/cart", headers=headers)).status_code == 200
+    await user.call("view_cart")
+    error = await user.refused("view_cart")
+    assert error["code"] == "RATE_LIMITED"

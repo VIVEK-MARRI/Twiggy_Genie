@@ -22,4 +22,7 @@ ENV DATABASE_URL=sqlite+aiosqlite:////data/twiggy.db PORT=8000
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s CMD ["python", "-c", "import os,urllib.request as r; r.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/api/health', timeout=4)"]
 # One worker: live updates and the order simulator live in this process. See ARCHITECTURE.md.
-CMD ["sh", "-c", "exec uvicorn twiggy.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'"]
+# Trust X-Forwarded-* only from loopback and private proxy networks (Render's load balancer):
+# uvicorn takes the right-most untrusted entry, so a client cannot forge the left-most one.
+# Never trust every peer: that takes the left-most entry, which any client can set.
+CMD ["sh", "-c", "exec uvicorn twiggy.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips=${FORWARDED_ALLOW_IPS:-127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}"]

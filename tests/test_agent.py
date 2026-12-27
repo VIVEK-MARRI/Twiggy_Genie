@@ -277,6 +277,38 @@ async def test_false_claim_is_taken_back(chat: Chat, model: FakeModel) -> None:
     assert turn.one("preview")
 
 
+async def test_a_new_false_order_claim_after_a_real_order_is_caught(chat: Chat, model: FakeModel) -> None:
+    """Found in review: once a chat had one order, "your order is placed" was believed forever after."""
+    dish = await _dish(chat)
+    model.call("search_restaurants", query="dosa").call("add_to_cart", dish_id=dish["dish_id"])
+    model.say("Crisp and well rated.")
+    await chat.send("I want a dosa")
+    assert (await chat.send("yes")).one("order")
+
+    model.call("search_restaurants", query="dosa").call("add_to_cart", dish_id=dish["dish_id"])
+    model.say("Your order is placed!")  # nothing was placed in this turn
+    model.say("It is in your cart. Shall I place the order?")
+    turn = await chat.send("one more dosa")
+    assert "your order is placed" not in turn.text.lower()
+    assert turn.one("preview")
+    assert len(await chat.orders()) == 1
+
+
+async def test_tracking_an_order_does_not_cover_a_false_claim(chat: Chat, model: FakeModel) -> None:
+    """Reading an old order's id with track_order must not make a placement claim true."""
+    dish = await _dish(chat)
+    model.call("search_restaurants", query="dosa").call("add_to_cart", dish_id=dish["dish_id"])
+    model.say("Crisp and well rated.")
+    await chat.send("I want a dosa")
+    order_id = (await chat.send("yes")).one("order")["order_id"]
+
+    model.call("track_order", order_id=order_id)
+    model.say("Your order is placed!")  # tracking is not placing
+    model.say("It is on its way. Anything else?")
+    turn = await chat.send("where is my order?")
+    assert "your order is placed" not in turn.text.lower()
+
+
 async def test_a_promise_is_not_an_action(chat: Chat, model: FakeModel) -> None:
     dish = await _dish(chat)
     model.say("Finding a dosa for you.")

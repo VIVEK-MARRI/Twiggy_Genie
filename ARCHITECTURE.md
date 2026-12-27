@@ -88,7 +88,7 @@ In Genie the model never sees `place_order` or the id. Code calls it, and only w
 
 Above ₹2,000 or above the user's own budget, the first `place_order` returns `SECOND_CONFIRMATION_REQUIRED` with a second id.
 
-**What this cannot do:** the MCP server cannot see whether another assistant really asked its user. It can only force that assistant through a preview, and through a second step for big orders. The tool descriptions tell the assistant to ask. In Genie, we control both sides, so there it is guaranteed.
+**What this cannot do:** the MCP server cannot see whether another assistant really asked its user. It can only force that assistant through a preview, and through a second step for big orders. The server instructions and tool descriptions tell the assistant to ask in the user's own words. In Genie, we control both sides, so there it is guaranteed.
 
 ## Ask or act
 
@@ -190,6 +190,8 @@ Results and commands are in the [README](README.md#tests).
 - **One change at a time per user.** Cart and order calls take a lock per user, and Postgres also locks the cart row. Assistants send tool calls in parallel, so without it two first calls could collide.
 - **Menus are cached for a minute** for search only. Adding, previewing and ordering always read the database, so a stale price can be shown but never charged.
 - **One process.** Live updates, rate limits and the simulator are in memory. More than one replica would need Redis or Postgres `LISTEN/NOTIFY` behind `events.py` and a lock around the simulator.
+- **Abuse limits.** Sliding-window limits cover login (per address, per email and globally), signup and eval accounts, chat, and signed-in API and MCP calls (one shared per-user `API_RATE_PER_MINUTE`). Keys are bounded and prune expired entries, so forged addresses cannot grow memory without limit. A caller cannot dodge a per-address limit by making up `X-Forwarded-For`, because the container only believes forwarded headers from loopback and private networks. At most 8 live event streams are allowed per account, and request bodies are capped at 256 KiB in middleware. Every 10 minutes expired tokens and ended group links are removed. Limits reset on restart and are per process.
+- **Input checks.** Blank names and addresses are trimmed and refused; vegan profiles expand to vegetarian with dairy and egg avoided on every profile route; lone coordinates keep the other half and a city-only change moves to that city's centre. Guest names are restricted to letters, marks, spaces and `.'-` with instruction words denied, because the host's assistant reads them beside a confirmation id. Group cart lines are capped together at 50 portions per dish, and every guest change re-checks the dish, order limit and open restaurant.
 - **Bearer tokens instead of OAuth for MCP.** The brief asks for a token per user. Claude Code and Cursor send the token as a header. Claude Desktop needs the `mcp-remote` bridge.
 - **Stateless MCP.** Each request carries its token, so restarts do not break clients.
 - **Instruction filter by vocabulary.** It removes sentences that talk to an assistant or about orders, addresses and confirmation. New wording could slip through. The filter is therefore only the first layer: even a fooled model has no tool to change an address or skip the confirmation.

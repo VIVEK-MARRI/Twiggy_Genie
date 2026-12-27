@@ -51,7 +51,6 @@ _CLEAR = f"{_phrase(_DEFINITE)}|{_phrase(_GO)}"
 # "Ok thanks" often ends a chat, so with thanks it needs a clearer word than "ok" beside it.
 _YES = re.compile(
     rf"{_GAP}(?:(?:{_ANY}|{_phrase(_THANKS)}){_GAP})*(?:{_CLEAR}){_GAP}(?:(?:{_ANY}|{_phrase(_THANKS)}){_GAP})*"
-    rf"|{_GAP}(?:(?:{_ANY}){_GAP})*{_phrase(_FINE)}{_GAP}(?:(?:{_ANY}){_GAP})*"
 )
 _LAUGHING = re.compile(r"\bha\W+ha\b")
 _MOST_YES_WORDS = 9  # nobody needs more, and it bounds the time the pattern can take

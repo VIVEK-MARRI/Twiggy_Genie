@@ -64,6 +64,8 @@ class Settings(BaseSettings):
     llm_reasoning_effort: str = ""
     agent_max_steps: int = 8
     chat_rate_per_minute: int = 20
+    # One shared limit for the REST commerce calls and the MCP tool calls, per user.
+    api_rate_per_minute: int = 60
     llm_timeout_seconds: float = 45.0
     # For all users together. Above this Genie uses its built-in path, so nobody can burn a free quota.
     llm_calls_per_minute: int = 60

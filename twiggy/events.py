@@ -10,7 +10,30 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
+from twiggy.domain.errors import DomainError
+
 _listeners: dict[str, set[asyncio.Queue[dict[str, Any]]]] = defaultdict(set)
+
+# A user may hold a few live streams; more would pile up connections for one account.
+MAX_STREAMS = 8
+_open: dict[str, int] = defaultdict(int)
+
+
+def check_stream_limit(user_id: str) -> None:
+    count = _open[user_id]
+    if count >= MAX_STREAMS:
+        raise DomainError(
+            "TOO_MANY_STREAMS", f"At most {MAX_STREAMS} open streams for one account.", status=429
+        )
+    _open[user_id] = count + 1
+
+
+def release_stream_limit(user_id: str) -> None:
+    count = _open.get(user_id, 0) - 1
+    if count > 0:
+        _open[user_id] = count
+    else:
+        _open.pop(user_id, None)
 
 
 def publish(user_id: str, kind: str, data: dict[str, Any]) -> None:

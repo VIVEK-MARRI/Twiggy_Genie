@@ -21,6 +21,7 @@ For design decisions and system internals, see [ARCHITECTURE.md](ARCHITECTURE.md
 - [Connect an assistant](#connect-an-assistant)
 - [Feature status](#feature-status)
 - [Safety rules](#safety-rules)
+- [Limits and input checks](#limits-and-input-checks)
 - [Tests](#tests)
 - [Evals](#evals)
 - [Dataset](#dataset)
@@ -126,6 +127,7 @@ The application can run on free-tier infrastructure.
 2. **Application, database and web app.** On Render, choose **New → Blueprint** and select this repository. [render.yaml](render.yaml) provisions a free web service and PostgreSQL database and connects them automatically. Render removes free databases after 30 days. For longer retention, create a free project at [Neon](https://neon.com) (no card required and it does not expire) and set `DATABASE_URL` on the service to its connection string. Twiggy accepts the `postgresql://...` format directly. For the frontend, import the repository into [Vercel](https://vercel.com) with `web` as the root directory; [web/vercel.json](web/vercel.json) proxies `/api` and `/mcp` to Render. The hosted web app is at <https://twiggy-genie-silk-delta.vercel.app>.
 3. **Model configuration.** On the service's **Environment** page, set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` together. For example, Groq uses `https://api.groq.com/openai/v1`, `openai/gpt-oss-120b` and your key, plus `LLM_REASONING_EFFORT=low` for that model. Model names change, so list the models available to your key at `https://api.groq.com/openai/v1/models` first; an invalid model name causes every turn to fall back to the built-in path. Groq's free tier also limits tokens per minute. One turn uses roughly 5,000 tokens, so two active users can reach that limit; Genie completes the turn on its built-in path instead of failing. Store keys only in the service's environment settings, never in the repository. Leaving all three model settings unset uses the built-in path.
 4. **Uptime.** A free Render service sleeps after 15 idle minutes and takes about a minute to wake. The [uptime check](.github/workflows/uptime.yml) calls the deployed site every 10 minutes; it defaults to <https://twiggy-genie-silk-delta.vercel.app>. Set a GitHub Actions variable named `PUBLIC_URL` to point it at a different address. Scheduled GitHub Actions runs can start late, so open the site once before a demonstration.
+5. **Proxy address and abuse limits.** The Docker command trusts `X-Forwarded-For` only from loopback and private networks (`FORWARDED_ALLOW_IPS`, default `127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16`). Render's proxy can therefore pass the real client address, while a caller on the public internet cannot make one up. Change the variable only if your proxy sits outside those ranges. Login, signup, API and stream limits are described under [Limits and input checks](#limits-and-input-checks).
 
 Menus are loaded at startup whenever the database is empty. On Neon, free usage is counted only while the database is active, so Twiggy does not keep it awake unnecessarily: the uptime check (`/api/health`) does not touch the database, and the order simulator stops when no order is in progress. `/api/ready` checks database connectivity.
 
@@ -230,6 +232,17 @@ These rules are enforced in code for every client:
 5. An allergy mentioned in chat is treated the same as one saved in the profile. It is applied to every search and cart call, and any dish already in the cart containing that allergen is removed. If the user mentions an allergy without identifying it, Genie asks which one before searching.
 6. Restaurant-authored text is treated as data. Sentences containing instructions are withheld, and no tool accepts a delivery address.
 
+### Limits and input checks
+
+These are enforced in code as well, and all windows are one minute in a single process:
+
+- **Logins:** 10 attempts per client address, 30 per email and 60 across everyone together. Password checks use argon2 and run off the event loop; unknown emails take the same time as wrong passwords. Signup and demo sessions allow 10 per address. `/api/eval/token` allows 300 per address, and new accounts through all three routes share a cap of 600.
+- **Signed-in calls:** `API_RATE_PER_MINUTE` (default 60) applies per account across the REST commerce routes and MCP tools together. Chat messages allow 20 per account. `/api/groups/{code}` info and joins allow 20 per address.
+- **Live streams:** at most 8 open `/api/events` streams per account; closing a tab releases its slot.
+- **Uploads and groups:** request bodies over 256 KiB return `413 TOO_LARGE`. One dish may hold at most 50 portions across all guests in a group cart, and every guest add or change re-checks diet, allergies, limits, the restaurant and that group-wide cap.
+- **Cleanup:** every 10 minutes the process deletes expired tokens and ended group links and their guests. Orders keep their own snapshots.
+- **Validation:** names and addresses are trimmed and blank or too-short values are refused. `vegan` expands to vegetarian with dairy and egg avoided on signup, evaluation profiles and profile updates. A lone `lat` or `lng` keeps the other coordinate; changing only `city` moves the location to that city's centre. Guest names allow letters (any script), spaces, `.`, `'` and `-`, and reject instruction-like words and control text.
+
 ## Tests
 
 Run the backend test suite:
@@ -309,8 +322,8 @@ Some requests have no exact match, so Genie reports that and offers a safe alter
 
 ## Known limits
 
-- The server cannot verify whether a third-party assistant obtained user confirmation before calling `place_order`. It can only enforce the preview step and the second confirmation for large orders. In Genie, confirmation is read by code, so it is guaranteed there.
-- Twiggy runs as a single process. [ARCHITECTURE.md](ARCHITECTURE.md) describes what running multiple instances would require.
+- The server cannot verify whether a third-party MCP assistant obtained user confirmation before calling `place_order`. It can only force a preview, enforce the second confirmation for large orders and instruct the assistant in the server instructions and tool descriptions to ask in the user's own words. In the Genie web app, confirmation is read by code, so it is guaranteed there.
+- Rate limits, open-stream counts and login windows live in process memory and reset on restart. Twiggy runs as a single process. [ARCHITECTURE.md](ARCHITECTURE.md) describes what running multiple instances would require.
 - Voice relies on the browser's Web Speech features, which work best in Chrome.
 - No real food ordering, payment or delivery is performed; orders and status updates are simulated.
 
