@@ -19,7 +19,6 @@ For design decisions and system internals, see [ARCHITECTURE.md](ARCHITECTURE.md
 - [Setup](#setup)
 - [Deployment](#deployment)
 - [Connect an assistant](#connect-an-assistant)
-- [Feature status](#feature-status)
 - [Safety rules](#safety-rules)
 - [Limits and input checks](#limits-and-input-checks)
 - [Tests](#tests)
@@ -202,24 +201,6 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8000/mcp --transport 
 | `get_past_orders` | Order history and the user's usual items |
 
 Inputs and outputs are typed. A refusal sets `is_error: true` and includes `{"error": {"code": ..., "message": ...}}` in both the JSON text content and `structuredContent`, allowing an assistant to recover from the error.
-
-## Feature status
-
-| Area | Requirement | Status | Implementation |
-| --- | --- | --- | --- |
-| M1 | Sign up, log in, profile with address, diet, allergens and budget | Done | `twiggy/api/auth.py` |
-| M2 | Search filters, delivery time, menus, carts, order lifecycle, closed restaurants refused | Done | `twiggy/domain/catalog.py`, `cart.py`, `orders.py` |
-| M3 | MCP server with typed tools, a token per user and a confirmation ID for every order | Done; verified with Claude Code | `twiggy/mcp_server.py` |
-| M4 | Genie: multi-turn edits, one clarifying question, preview and "yes" before ordering | Done | `twiggy/agent/` |
-| M5 | Guardrails in code: allergens, diet, second confirmation above ₹2,000, injected text | Done | `twiggy/domain/policy.py`, `sanitize.py` |
-| M6 | Evals: 46 conversations | Completed with no model and with a local model; full run on hosted model pending | `evals/run_evals.py` |
-| G1 | Streaming replies with a tool-call trace | Done | Chat |
-| G2 | Memory of past orders ("my usual") | Done | Chat, `get_past_orders` |
-| G3 | Live order tracking in the chat | Done | Chat, server-sent events |
-| Bonus | Voice input and output | Implemented; verified with simulated speech events, real microphone test pending | Chat, in Chrome |
-| Bonus | Hinglish | Done | Chat |
-| Bonus | Group orders from a shared link | Done | "Invite friends to add dishes" |
-| Bonus | Suggestions by time and weather | Done | Empty chat |
 
 ## Safety rules
 
