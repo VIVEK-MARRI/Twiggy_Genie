@@ -37,7 +37,14 @@ export function GroupPage() {
 
   useEffect(() => {
     if (!token || ended) return;
-    const load = () => call<GroupView>("GET", `/groups/${code}/menu`, undefined, { "X-Guest-Token": token }).then(setView, fail);
+    const load = () =>
+      call<GroupView>("GET", `/groups/${code}/menu`, undefined, { "X-Guest-Token": token }).then(
+        (next) => {
+          setView(next);
+          setProblem(""); // a later poll can recover, so an old warning must not stick
+        },
+        fail,
+      );
     void load();
     const timer = setInterval(load, 5000); // to see what the others add
     return () => clearInterval(timer);
@@ -102,23 +109,23 @@ function JoinForm({ info, onJoin }: { info: GroupInfo; onJoin: (e: FormEvent<HTM
       </h1>
       <p>Add your own dishes. The menu shows only what suits both you and the host; {hostName(info)} places the order for everyone.</p>
       <form className="card" onSubmit={(e) => onJoin(e, allergens)}>
-      <div className="fields">
-        <Field label="Your name" name="name" maxLength={20} autoComplete="given-name" />
-        <label className="field">
-          <span>I eat</span>
-          <select name="diet" defaultValue="veg">
-            {DIETS.map((d) => (
-              <option key={d.value} value={d.value}>
-                {d.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <AllergenPicker value={allergens} onChange={setAllergens} />
-      <div className="actions">
-        <button className="primary">See the menu</button>
-      </div>
+        <div className="fields">
+          <Field label="Your name" name="name" maxLength={20} autoComplete="given-name" />
+          <label className="field">
+            <span>I eat</span>
+            <select name="diet" defaultValue="veg">
+              {DIETS.map((d) => (
+                <option key={d.value} value={d.value}>
+                  {d.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <AllergenPicker value={allergens} onChange={setAllergens} />
+        <div className="actions">
+          <button className="primary">See the menu</button>
+        </div>
       </form>
     </>
   );

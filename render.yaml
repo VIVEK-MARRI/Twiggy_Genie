@@ -5,7 +5,7 @@ databases:
   - name: twiggy-genie-db
     plan: free
     region: singapore
-    postgresMajorVersion: "16"
+    postgresMajorVersion: "17"
     ipAllowList: [] # only services in this workspace can reach it
 
 services:

@@ -11,6 +11,7 @@ Needs a running server. Works with a language model or without one. Writes evals
 import argparse
 import asyncio
 import json
+import math
 import re
 import statistics
 import sys
@@ -105,7 +106,9 @@ def summarise(results: list[tuple[Json, list[Turn], Verdict]]) -> Json:
         "average_tool_calls": round(statistics.mean(calls), 1),
         "average_turns": round(statistics.mean(len(t) for _, t, _ in results), 1),
         "reply_ms_p50": round(statistics.median(model_ms or turn_ms or [0])),
-        "reply_ms_p95": (model_ms or turn_ms or [0])[int(len(model_ms or turn_ms) * 0.95) - 1],
+        "reply_ms_p95": (lambda samples: sorted(samples)[math.ceil(0.95 * len(samples)) - 1])(
+            model_ms or turn_ms or [0]
+        ),
         "average_tokens_in": round(statistics.mean(sum(d["tokens_in"] for d in one) for one in usage)),
         "average_tokens_out": round(statistics.mean(sum(d["tokens_out"] for d in one) for one in usage)),
         "average_cost_usd": round(statistics.mean(cost), 5),

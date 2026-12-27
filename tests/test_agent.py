@@ -665,6 +665,57 @@ async def test_a_late_allergy_takes_the_dish_out_of_the_cart() -> None:
     assert not await chat.orders()
 
 
+async def test_an_allergy_in_the_same_message_as_the_acceptance() -> None:
+    """Found in review: "add it, I'm allergic to dairy" used to add the offered dairy dish anyway."""
+    chat = await _new_chat()
+    await chat.send("paneer butter masala")  # Genie offers a paneer dish
+    turn = await chat.send("add it, i'm allergic to dairy")
+    assert all("dairy" not in item["allergens"] for shown in turn.all("preview") for item in shown["items"])
+    async with httpx2.AsyncClient(base_url=BASE, headers=chat.headers) as http:
+        cart = (await http.get("/api/cart")).json()
+    assert cart["items"] == []  # the stale offer was never applied
+    assert not await chat.orders()
+
+
+async def test_a_new_budget_in_the_same_message_as_the_acceptation() -> None:
+    """The cap stated with the acceptance reaches the add, so the old offer cannot ignore it."""
+    chat = await _new_chat()
+    await chat.send("paneer butter masala")
+    turn = await chat.send("add it, but keep the whole order under 20 rupees")
+    assert not turn.all("preview")
+    async with httpx2.AsyncClient(base_url=BASE, headers=chat.headers) as http:
+        cart = (await http.get("/api/cart")).json()
+    assert cart["items"] == []
+
+
+async def test_an_allergy_said_in_chat_removes_guest_dishes_too() -> None:
+    """Found in review: only the host's own lines were checked when an allergy was stated in chat."""
+    chat = await _new_chat()
+    async with httpx2.AsyncClient(base_url=BASE, headers=chat.headers) as http:
+        found = (await http.get("/api/restaurants", params={"q": "paneer"})).json()
+        body = {"restaurant_id": found["restaurants"][0]["restaurant_id"]}
+        group = (await http.post("/api/groups", json=body)).json()
+    async with httpx2.AsyncClient(base_url=BASE) as guest:
+        joined = await guest.post(
+            f"/api/groups/{group['code']}/guests", json={"name": "Asha", "diet": "nonveg"}
+        )
+        token = {"X-Guest-Token": joined.json()["guest_token"]}
+        menu = (await guest.get(f"/api/groups/{group['code']}/menu", headers=token)).json()
+        dairy = next(d for d in menu["dishes"] if d["allowed"] and "dairy" in d["allergens"])
+        added = await guest.put(
+            f"/api/groups/{group['code']}/items",
+            json={"dish_id": dairy["dish_id"], "quantity": 1},
+            headers=token,
+        )
+        assert added.status_code == 200, added.text
+
+    turn = await chat.send("i'm allergic to dairy")
+    assert "out of your cart" in turn.text
+    async with httpx2.AsyncClient(base_url=BASE, headers=chat.headers) as http:
+        cart = (await http.get("/api/cart")).json()
+    assert cart["items"] == []  # the guest's line went too
+
+
 @pytest.mark.parametrize("text", ["do kar do", "i'm ok thanks", "theek hai is this the order"])
 async def test_not_quite_a_yes_orders_nothing(text: str) -> None:
     chat = await _new_chat(budget=2000)

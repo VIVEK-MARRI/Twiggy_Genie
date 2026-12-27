@@ -170,7 +170,7 @@ erDiagram
 
 **Order status** is moved by a one-second loop in the process, which sleeps when no order is on its way. Due times are computed from the order's own timestamps, so a restart catches up instead of losing orders. By default two real seconds are one simulated minute of cooking or travel.
 
-**Live updates** use server-sent events. Every change to a cart or order goes through `service.py`, which tells that user's open tabs. That is why a dish added from Claude Desktop appears in the web app.
+**Live updates** use server-sent events. Cart and order changes are published to that user's open tabs as they happen: most from `service.py`, and a guest's group-order edit from the groups route with the same event shape. That is why a dish added from Claude Desktop appears in the web app.
 
 ## How it is checked
 
@@ -183,7 +183,7 @@ Results and commands are in the [README](README.md#tests).
 
 - **Free hosting.** Render's free server sleeps after 15 idle minutes, so the next visit waits about a minute, and its free database is deleted after 30 days. `DATABASE_URL` can point to any other Postgres.
 
-- **Browser security.** Every response carries a content policy that allows only this site's own scripts, styles and fonts, plus `nosniff` and no framing. The one exception is `/api/docs`, which loads Swagger from a CDN. Cookies are HttpOnly and SameSite=Lax. Hashed asset files are cached for a year, and `index.html` never is.
+- **Browser security.** Every response carries a content policy that allows this site's own scripts, its own and inline styles, and its own and `data:` images and fonts, plus `nosniff` and no framing. The one exception is `/api/docs`, which may also load Swagger from the jsDelivr CDN. Cookies are HttpOnly and SameSite=Lax. Hashed asset files are cached for a year; `index.html` is always revalidated.
 - **Public test logins.** The README prints the password of two shared accounts so that anyone can look around. They hold nothing private and are reset at every start. `TEST_LOGINS_ENABLED=false` stops creating them.
 - **Open test tokens.** `/api/eval/token` needs no login, as the brief requires. It allows 300 calls a minute per address and 600 new accounts a minute in total. The total exists because a caller can fake the address header.
 - **Shared model quota.** Model calls are capped for all users together (`LLM_CALLS_PER_MINUTE`, `LLM_CALLS_PER_DAY`). Beyond the cap, or when every provider fails, Genie answers with its built-in path instead.

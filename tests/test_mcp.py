@@ -15,11 +15,13 @@ REQUIRED_TOOLS = {
     "search_restaurants",
     "get_menu",
     "add_to_cart",
+    "update_cart_item",
     "view_cart",
     "preview_order",
     "place_order",
     "track_order",
     "cancel_order",
+    "get_past_orders",
 }
 DISHES = json.loads((ROOT / "data" / "dishes.json").read_text())
 RESTAURANTS = {r["id"]: r for r in json.loads((ROOT / "data" / "restaurants.json").read_text())}
@@ -45,7 +47,7 @@ async def test_tools_have_typed_input_and_output_schemas(mcp_user):
     user = await mcp_user()
     async with user.client() as client:
         tools = {t.name: t for t in (await client.list_tools()).tools}
-    assert set(tools) >= REQUIRED_TOOLS
+    assert set(tools) == REQUIRED_TOOLS
     for tool in tools.values():
         assert tool.description
         assert tool.input_schema["type"] == "object"
@@ -241,7 +243,6 @@ async def test_a_huge_query_is_refused(mcp_user):
 
 
 async def test_restaurant_closing_after_preview_blocks_the_order(mcp_user):
-    user = await mcp_user()
     target = dish("Pune", name="Pani Puri")
     user = await mcp_user(city="Pune")
     await user.call("add_to_cart", dish_id=target["id"])

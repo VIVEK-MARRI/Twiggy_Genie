@@ -94,12 +94,19 @@ def _vegan_words(value: Any) -> bool:
     return isinstance(value, str) and re.sub(r"[^a-z]", "", value.lower()) in {"vegan", "plantbased"}
 
 
-def _expand_vegan(data: Any) -> Any:
-    """Turn "vegan" into the strictest supported profile: vegetarian with dairy and egg avoided."""
+def _expand_vegan(data: Any, *, mark_only: bool = False) -> Any:
+    """Turn "vegan" into the strictest supported profile: vegetarian with dairy and egg avoided.
+
+    On a profile patch, only mark the expansion: injecting `allergens` into the before-validator
+    would make Pydantic treat them as explicitly sent and replace the user's saved allergies.
+    """
     if not isinstance(data, dict) or not _vegan_words(data.get("diet")):
         return data
     data = dict(data)
     data["diet"] = "veg"
+    if mark_only:
+        data["vegan_expansion"] = True
+        return data
     existing = data.get("allergens")
     if existing is None:
         items: list[Any] = []
@@ -173,6 +180,7 @@ class ProfileUpdate(BaseModel):
     )
     lat: Latitude | None = None
     lng: Longitude | None = None
+    vegan_expansion: bool = Field(default=False, exclude=True)
 
     @field_validator("address")
     @classmethod
@@ -187,7 +195,7 @@ class ProfileUpdate(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def expand_vegan(cls, data: Any) -> Any:
-        return _expand_vegan(data)
+        return _expand_vegan(data, mark_only=True)
 
 
 class Profile(BaseModel):
@@ -375,6 +383,7 @@ async def read_profile(user: CurrentUser) -> Profile:
 @router.patch("/profile")
 async def update_profile(body: ProfileUpdate, caller: CurrentUser, session: Db) -> Profile:
     user = await session.get_one(User, caller.id)
+    vegan = body.vegan_expansion
     changes = body.model_dump(exclude_unset=True)
     lat, lng = changes.pop("lat", None), changes.pop("lng", None)
     if "city" in changes and lat is None and lng is None:
@@ -390,6 +399,8 @@ async def update_profile(body: ProfileUpdate, caller: CurrentUser, session: Db) 
         if value is None and name != "default_budget":  # only the budget may be cleared
             continue
         setattr(user, name, value)
+    if vegan:
+        user.allergens = sorted({*user.allergens, "dairy", "egg"})
     return describe_user(user)
 
 

@@ -28,7 +28,7 @@ async def _host(**profile: Any) -> httpx2.AsyncClient:
 
 
 async def _group(host: httpx2.AsyncClient, query: str = "dosa") -> Json:
-    found = (await host.get("/api/restaurants", params={"query": query})).json()
+    found = (await host.get("/api/restaurants", params={"q": query})).json()
     body = {"restaurant_id": found["restaurants"][0]["restaurant_id"]}
     response = await host.post("/api/groups", json=body)
     assert response.status_code == 201

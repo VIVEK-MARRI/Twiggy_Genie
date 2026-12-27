@@ -41,7 +41,7 @@ For design decisions and system internals, see [ARCHITECTURE.md](ARCHITECTURE.md
 
 ### Bonus features
 
-The four bonus features are marked with a yellow **Bonus** tag in the web app:
+The four bonus features are marked with a red **Bonus** tag in the web app:
 
 - **Voice input and output** — microphone input and a **Read replies aloud** option.
 - **Hinglish support** — phrasing such as *"kuch teekha 300 ke andar, bina moongfali"* is understood, including its limits.
@@ -91,7 +91,7 @@ All fields are optional, so `{}` or an empty request body is accepted. Unknown f
 
 Prerequisites: [uv](https://docs.astral.sh/uv/) and Node.js 22 or newer.
 
-1. Create your local environment file. Every setting is documented in [.env.example](.env.example); the defaults work for local development.
+1. Create your local environment file. The settings you normally need are documented in [.env.example](.env.example); the defaults work for local development.
 
    ```bash
    cp .env.example .env

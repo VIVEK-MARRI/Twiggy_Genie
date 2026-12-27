@@ -7,7 +7,6 @@
 web/dist
 *.db
 *.db-*
-twiggy_genie_v1
 tests
 .mypy_cache
 .ruff_cache

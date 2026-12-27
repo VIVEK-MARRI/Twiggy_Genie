@@ -22,6 +22,8 @@ export function useLive(onStatus: (order: Order) => void) {
     };
     const source = new EventSource("/api/events");
     source.onopen = refresh;
+    // The stream may never open (too many tabs, a proxy, signed out); the slip must still show.
+    refresh();
     source.addEventListener("cart", (event) => setCart(JSON.parse(event.data)));
     source.addEventListener("order", (event) => {
       const next: Order = JSON.parse(event.data);

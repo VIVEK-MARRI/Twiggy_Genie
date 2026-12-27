@@ -316,9 +316,9 @@ async def test_ready_checks_the_database(http):
 @pytest.mark.parametrize(
     ("given", "render", "used"),
     [
-        ("", "https://twiggy.onrender.com", "https://twiggy.onrender.com"),
+        ("", "https://twiggy-genie-u8uv.onrender.com", "https://twiggy-genie-u8uv.onrender.com"),
         ("", "", "http://localhost:8000"),
-        ("twiggy.onrender.com/", "", "https://twiggy.onrender.com"),
+        ("twiggy-genie-u8uv.onrender.com/", "", "https://twiggy-genie-u8uv.onrender.com"),
         ("http://localhost:9000", "https://x.onrender.com", "http://localhost:9000"),
     ],
 )
@@ -545,6 +545,16 @@ async def test_profile_vegan_expansion_works_on_patch_too(http):
     profile = reply.json()
     assert profile["diet"] == "veg"
     assert set(profile["allergens"]) >= {"dairy", "egg"}
+
+
+async def test_going_vegan_keeps_the_saved_allergies(http):
+    """Found in review: a vegan patch replaced the saved allergens instead of adding to them."""
+    await http.post("/api/auth/signup", json=signup_body(allergens=["peanut"]))
+    reply = await http.patch("/api/profile", json={"diet": "vegan"})
+    assert reply.status_code == 200
+    profile = reply.json()
+    assert profile["diet"] == "veg"
+    assert set(profile["allergens"]) >= {"peanut", "dairy", "egg"}
 
 
 async def test_a_lone_coordinate_updates_only_that_half(http):

@@ -17,6 +17,7 @@ from twiggy.domain.policy import (
     blocked_reasons,
     parse_allergens,
     parse_diet,
+    stricter_diet,
     unverifiable_allergens,
 )
 from twiggy.models import Cart, CartItem, Dish, Restaurant, User
@@ -120,6 +121,35 @@ def check_line_totals(cart: Cart) -> None:
                 "INVALID_QUANTITY",
                 f"{total} of {dish_id} is more than the cap of {MAX_QUANTITY}.",
             )
+
+
+async def apply_chat_limits(
+    session: AsyncSession,
+    user: User,
+    *,
+    avoid_allergens: Sequence[str] = (),
+    diet: str | None = None,
+) -> tuple[Cart, list[tuple[str, list[str]]]]:
+    """Tighten the cart with diet or allergies said in chat and remove every dish they forbid.
+
+    Guest lines land in the host's cart, so they are checked too. The limits are saved on the cart so
+    preview and place keep enforcing them even if nothing is added in this turn.
+    """
+    cart = await get_cart(session, user)
+    if avoid_allergens:
+        cart.avoid_allergens = sorted({*cart.avoid_allergens, *parse_allergens(avoid_allergens)})
+    if diet is not None:
+        cart.diet = stricter_diet(cart_restrictions(user, cart).diet, diet)
+    restrictions = cart_restrictions(user, cart)
+    removed: list[tuple[str, list[str]]] = []
+    for line in list(cart.items):
+        if reasons := blocked_reasons(line.dish, restrictions):
+            removed.append((line.dish.name, reasons))
+            cart.items.remove(line)
+    if not cart.items:
+        cart.restaurant_id = None  # keep the stated limits even with an empty cart
+    await session.flush()
+    return cart, removed
 
 
 def _check_quantity(quantity: int, *, minimum: int) -> None:

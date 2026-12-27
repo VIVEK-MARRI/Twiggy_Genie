@@ -131,6 +131,20 @@ async def clear_cart(user_id: str) -> schemas.CartResult:
     return result
 
 
+async def apply_chat_limits(
+    user_id: str, *, avoid_allergens: Sequence[str] = (), diet: str | None = None
+) -> list[tuple[str, list[str]]]:
+    """Save diet/allergies said in chat on the cart and take out every dish they forbid."""
+    async with cart_lock(user_id), session_scope() as session:
+        user = await _user(session, user_id)
+        cart, removed = await carts.apply_chat_limits(
+            session, user, avoid_allergens=avoid_allergens, diet=diet
+        )
+        result = await carts.describe_cart(session, user, cart)
+    _publish_cart(user_id, result)
+    return removed
+
+
 async def preview(user_id: str) -> schemas.PreviewResult:
     async with cart_lock(user_id), session_scope() as session:
         return await orders.preview_order(session, await _user(session, user_id))

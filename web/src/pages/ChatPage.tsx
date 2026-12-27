@@ -127,7 +127,8 @@ export function ChatPage({ profile }: { profile: Profile }) {
 
   /** On a phone the list covers the chat, so it gets out of the way once something is picked. */
   const uncoverChat = () => {
-    if (window.matchMedia(NARROW).matches) setHistoryOpen(false);
+    // toggleHistory rather than setHistoryOpen, so keyboard focus leaves the hidden sidebar too.
+    if (window.matchMedia(NARROW).matches) toggleHistory(false);
   };
 
   /** An earlier chat from the sidebar: its words come back and the next message carries on from them. */

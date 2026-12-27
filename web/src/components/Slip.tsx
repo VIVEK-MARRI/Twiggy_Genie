@@ -143,7 +143,7 @@ function OrderSlip({ order, onDone }: { order: Order; onDone: () => void }) {
       </ol>
       <ul className="lines">
         {order.items.map((i) => (
-          <li key={i.dish_id}>
+          <li key={`${i.dish_id}-${i.added_by}`}>
             <span>{i.quantity} ×</span>
             <strong>{i.name}</strong>
             <span className="price">{rupees(i.quantity * i.unit_price)}</span>

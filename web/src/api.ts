@@ -47,7 +47,7 @@ export interface Order {
   order_id: string;
   status: OrderStatus;
   restaurant_name: string;
-  items: { dish_id: string; name: string; quantity: number; unit_price: number }[];
+  items: { dish_id: string; name: string; quantity: number; unit_price: number; added_by: string }[];
   total: number;
   delivery_address: string;
   eta_minutes: number;

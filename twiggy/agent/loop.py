@@ -14,6 +14,7 @@ from typing import Any
 
 from sqlalchemy import select
 
+from twiggy import service
 from twiggy.agent.gate import (
     ChatState,
     Pending,
@@ -49,8 +50,7 @@ from twiggy.domain.language import (
     new_quantity,
     understand,
 )
-from twiggy.domain.policy import Restrictions, blocked_reasons
-from twiggy.models import ChatMessage, ChatSession, Dish
+from twiggy.models import ChatMessage, ChatSession
 
 Event = tuple[str, dict[str, Any]]
 _CART_EDITS = ("add_to_cart", "update_cart_item")
@@ -115,8 +115,15 @@ class Turn:
     """Everything that happens between one user message and the end of Genie's reply."""
 
     def __init__(
-        self, session_id: str, state: ChatState, history: list[dict[str, Any]], text: str, tools: TwiggyTools
+        self,
+        user_id: str,
+        session_id: str,
+        state: ChatState,
+        history: list[dict[str, Any]],
+        text: str,
+        tools: TwiggyTools,
     ) -> None:
+        self.user_id = user_id
         self.session_id = session_id
         self.state = state
         self.history = history
@@ -160,7 +167,10 @@ class Turn:
             yield self._say("Which food are you allergic to? I will keep it out of everything I suggest.")
             return
         self.state.limits.update(words)
-        if words.avoid_allergens:
+        if words.avoid_allergens or words.diet:
+            # A newly stated allergy or diet invalidates the old offer: its arguments predate it,
+            # so the no-model path must not apply them when the user also says "add it".
+            proposed = None
             async for event in self._drop_unsafe_dishes():
                 yield event
             if self.reply_text:  # what follows is a new paragraph
@@ -223,24 +233,14 @@ class Turn:
         return words
 
     async def _drop_unsafe_dishes(self) -> AsyncIterator[Event]:
-        """An allergy said after a dish was added: take the dish out, so a later yes cannot buy it."""
-        cart = (await self.tools.call("view_cart", {})).data
-        own = [line for line in cart["items"] if not line["added_by"]]
-        avoid = Restrictions(diet="nonveg", allergens=frozenset(self.state.limits.avoid_allergens))
-        async with session_scope() as session:
-            dishes = [await session.get_one(Dish, line["dish_id"]) for line in own]
-            unsafe = {d.id: reasons for d in dishes if (reasons := blocked_reasons(d, avoid))}
-        for line in own:
-            if line["dish_id"] not in unsafe:
-                continue
-            async for event in self._code_call(
-                "update_cart_item", {"dish_id": line["dish_id"], "quantity": 0}
-            ):
-                if not isinstance(event, ToolResult):
-                    yield event
-                elif event.ok:
-                    why = " and ".join(unsafe[line["dish_id"]])
-                    yield self._say(f"I took {line['name']} out of your cart, because it {why}.")
+        """An allergy or diet said after a dish was added: take every forbidden dish out of the cart."""
+        removed = await service.apply_chat_limits(
+            self.user_id,
+            avoid_allergens=self.state.limits.avoid_allergens,
+            diet=self.state.limits.diet,
+        )
+        for name, reasons in removed:
+            yield self._say(f"I took {name} out of your cart, because it {' and '.join(reasons)}.")
 
     async def _local_remove(self, cart: dict[str, Any]) -> AsyncIterator[Event]:
         lines = [line for line in cart["items"] if not line["added_by"]]
@@ -617,7 +617,7 @@ class Turn:
 
     async def _apply(self, proposed: ProposedEdit) -> AsyncIterator[Event]:
         """The user said yes to a cart change they were asked about: run exactly that change."""
-        arguments = dict(proposed.arguments)
+        arguments = apply_limits(proposed.tool, dict(proposed.arguments), self.state.limits)
         if proposed.new_limit:
             self.state.limits.max_total = arguments["max_total"] = proposed.new_limit
         async for event in self._code_call(proposed.tool, arguments):
@@ -834,12 +834,9 @@ async def run_turn(user_id: str, token: str, session_id: str | None, text: str) 
     session_id, state, history = await load_chat(user_id, session_id, start_turn=True)
     yield "session", {"id": session_id}
     async with connect(token) as tools:
-        turn = Turn(session_id, state, history, text, tools)
-        try:
-            async for event in turn.run():
-                yield event
-        except LLMUnavailable as error:
-            yield "error", {"message": str(error)}
+        turn = Turn(user_id, session_id, state, history, text, tools)
+        async for event in turn.run():
+            yield event
         await _save(session_id, turn.state, _complete(turn.new))
     turn.usage.latency_ms = round((time.perf_counter() - started) * 1000)
     yield "done", asdict(turn.usage)
